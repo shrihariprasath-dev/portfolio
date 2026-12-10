@@ -26,10 +26,14 @@ const experiences = [
     tags: ["AUTOSAR", "Steering ECU", "Chassis Platforms", "Technical Leadership"],
   },
   {
-    role: "Technical Lead – Automotive Embedded Software",
+    role: "Technical Specialist → Technical Lead",
     company: "ZF Technology Centre India",
     location: "Hyderabad, India",
     year: "JAN 2022 – SEP 2025",
+    progression: [
+      { title: "Technical Lead – Automotive Embedded Software", period: "Jan 2024 – Sep 2025" },
+      { title: "Technical Specialist", period: "Jan 2022 – Dec 2023" },
+    ],
     highlights: [
       "Integrated application software, AUTOSAR BSW and low-level drivers across 4 Electric Power Steering (EPS) ECU platforms: Column Drive, Belt Drive, Dual Pinion and Steer-by-Wire.",
       "Configured AUTOSAR ECU models and generated RTE, OS and NVM artifacts; updated build configurations and linker scripts; integrated secure bootloader and cybersecurity features.",
@@ -116,6 +120,17 @@ export default function Experience() {
                   </span>
                 </div>
 
+
+                {exp.progression && (
+                  <ul className="mt-4 space-y-1.5 border-l-2 border-navy-100 pl-4">
+                    {exp.progression.map((step) => (
+                      <li key={step.title} className="text-sm text-slate-600">
+                        <span className="font-semibold text-navy-800">{step.title}</span>
+                        <span className="text-slate-500"> · {step.period}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
 
                 <ul className="mt-5 space-y-2.5 text-slate-700 leading-7">
                   {exp.highlights.map((item) => (

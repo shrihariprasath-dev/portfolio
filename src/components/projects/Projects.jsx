@@ -3,10 +3,10 @@ import SectionHeading from "../common/SectionHeading";
 
 const projects = [
   {
-    title: "HKMC Steering ECU Software",
-    org: "ZF · Hyundai-Kia",
+    title: "Steering ECU Software",
+    org: "ZF",
     description:
-      "Application software development, ECU integration, baselines and release readiness for HKMC steering ECUs on AUTOSAR-based chassis platforms, through DV/PV validation to SOP.",
+      "Application software development, ECU integration, baselines and release readiness for steering ECUs on AUTOSAR-based chassis platforms, through DV/PV validation to SOP.",
     tags: ["AUTOSAR", "Steering ECU", "DV/PV", "SOP Readiness"],
     renderGraphic: () => (
       <div className="w-full h-full bg-navy-950 p-6 flex flex-col justify-center space-y-2 font-mono text-[10px] tracking-wider select-none">
@@ -23,9 +23,9 @@ const projects = [
   },
   {
     title: "EPS Integration Across Product Types",
-    org: "ZF · APAC OEMs",
+    org: "ZF",
     description:
-      "Integrated application software, AUTOSAR BSW and low-level drivers across 4 EPS ECU platforms (Column Drive, Belt Drive, Dual Pinion, Steer-by-Wire) and resolved issues for 8 APAC OEMs.",
+      "Integrated application software, AUTOSAR BSW and low-level drivers across 4 EPS ECU platforms (Column Drive, Belt Drive, Dual Pinion, Steer-by-Wire) and resolved OEM-reported software issues.",
     tags: ["EPS", "Steer-by-Wire", "RTE / OS / NVM", "Linker Scripts"],
     renderGraphic: () => (
       <div className="w-full h-full bg-navy-950 p-6 flex flex-col justify-center gap-3 font-mono text-[10px] select-none">
@@ -89,7 +89,7 @@ const projects = [
   },
   {
     title: "Platform Foundation Software & CI/CD",
-    org: "UST Global · Robert Bosch",
+    org: "UST Global",
     description:
       "Developed and integrated embedded components for automotive platform software, managed component releases and baselines, and contributed to DevOps and CI/CD to improve build reliability.",
     tags: ["Integration", "Release & Baseline", "CI/CD", "Jenkins"],

@@ -7,10 +7,9 @@ const experiences = [
     company: "ZF Overseas Inc.",
     location: "Seoul, South Korea",
     year: "OCT 2026 – Present",
-    clients: "Hyundai-Kia (HKMC)",
     highlights: [
-      "Primary software interface between the HKMC OEM and ZF global software teams across Asia Pacific; own ECU software integration, quality and release readiness.",
-      "Own ECU build, integration and baseline management across HKMC vehicle variants; integrate Secure Boot and Secure Application features to OEM cybersecurity requirements.",
+      "Primary software interface between the OEM customer and ZF global software teams across Asia Pacific; own ECU software integration, quality and release readiness.",
+      "Own ECU build, integration and baseline management across vehicle variants; integrate Secure Boot and Secure Application features to OEM cybersecurity requirements.",
       "Drive root-cause analysis of ECU and vehicle-level issues in support of design/product validation (DV/PV) and start-of-production (SOP) readiness; act as technical lead and SME for application engineers and cross-regional teams.",
     ],
     tags: ["ECU Integration", "Release Readiness", "Secure Boot", "DV/PV", "SOP"],
@@ -20,9 +19,8 @@ const experiences = [
     company: "ZF Overseas Inc.",
     location: "Seoul, South Korea",
     year: "SEP 2025 – SEP 2026",
-    clients: "Hyundai-Kia (HKMC)",
     highlights: [
-      "Led application software development and delivery for HKMC steering ECUs on AUTOSAR-based chassis platforms; coordinated feature integration and reusable design across product variants.",
+      "Led application software development and delivery for steering ECUs on AUTOSAR-based chassis platforms; coordinated feature integration and reusable design across product variants.",
       "Acted as technical interface across application, BSW, integration, validation, safety and cybersecurity teams; supported customer design reviews, debugging and release planning.",
     ],
     tags: ["AUTOSAR", "Steering ECU", "Chassis Platforms", "Technical Leadership"],
@@ -32,11 +30,10 @@ const experiences = [
     company: "ZF Technology Centre India",
     location: "Hyderabad, India",
     year: "JAN 2022 – SEP 2025",
-    clients: "8 APAC OEMs: HKMC, Geely, BYD, Changan, GWM, GAC, JAC, SAIC",
     highlights: [
       "Integrated application software, AUTOSAR BSW and low-level drivers across 4 Electric Power Steering (EPS) ECU platforms: Column Drive, Belt Drive, Dual Pinion and Steer-by-Wire.",
       "Configured AUTOSAR ECU models and generated RTE, OS and NVM artifacts; updated build configurations and linker scripts; integrated secure bootloader and cybersecurity features.",
-      "Resolved OEM-reported software issues for 8 APAC OEMs: HKMC, Geely, BYD, Changan, GWM, GAC, JAC and SAIC.",
+      "Resolved OEM-reported software issues across Asia Pacific programs.",
     ],
     tags: ["EPS", "Steer-by-Wire", "AUTOSAR BSW", "RTE / OS / NVM", "Secure Bootloader"],
   },
@@ -45,7 +42,6 @@ const experiences = [
     company: "UST Global Technologies",
     location: "Coimbatore, India",
     year: "MAR 2019 – JAN 2022",
-    clients: "Robert Bosch Engineering and Business Solutions",
     highlights: [
       "Developed and integrated embedded components for automotive platform software; managed component releases and baselines.",
       "Contributed to DevOps and CI/CD to improve build reliability; planned integration and testing with project management and engineering teams.",
@@ -83,7 +79,7 @@ export default function Experience() {
         <SectionHeading
           eyebrow="Experience"
           title="14+ years, from R&D to OEM delivery"
-          intro="Production ECU software for global OEMs, from industrial IoT products to steering ECUs for Hyundai-Kia."
+          intro="Production ECU software for global OEMs, from industrial IoT products to steering ECUs at ZF."
         />
 
         <ol className="relative border-l-2 border-navy-100 ml-2 md:ml-3">
@@ -120,14 +116,6 @@ export default function Experience() {
                   </span>
                 </div>
 
-                {exp.clients && (
-                  <p className="mt-3 text-sm text-slate-600">
-                    <span className="mr-2 text-xs font-semibold uppercase tracking-wider text-accent">
-                      {exp.clients.includes(",") ? "Clients" : "Client"}
-                    </span>
-                    {exp.clients}
-                  </p>
-                )}
 
                 <ul className="mt-5 space-y-2.5 text-slate-700 leading-7">
                   {exp.highlights.map((item) => (

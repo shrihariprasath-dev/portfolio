@@ -9,7 +9,7 @@ const focusAreas = ["AUTOSAR", "IoT", "ADAS", "SDV", "Electric Vehicles"];
 const stats = [
   { value: "14+", label: "Years experience" },
   { value: "7+", label: "Years in active safety ECUs" },
-  { value: "8", label: "APAC OEMs supported" },
+  { value: "4", label: "EPS ECU platforms" },
 ];
 
 // Only one WebGL canvas is mounted at a time: a compact board inside the text

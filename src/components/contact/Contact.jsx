@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
-import { Mail, Phone, MapPin, Send } from "lucide-react";
+import { Mail, Phone, MapPin, Send, MessageCircle } from "lucide-react";
 import SectionHeading from "../common/SectionHeading";
 
 const EMAIL = "shrihariprasath.bs@gmail.com";
@@ -15,6 +15,7 @@ const emailJsConfigured = Boolean(EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID && E
 
 const contactItems = [
   { icon: Mail, label: "Email", value: EMAIL, href: `mailto:${EMAIL}` },
+  { icon: MessageCircle, label: "WhatsApp", value: "+91 97904 11700", href: "https://wa.me/919790411700", external: true },
   { icon: Phone, label: "Phone", value: "+82 010 7214 9924", href: "tel:+821072149924" },
   { icon: MapPin, label: "Location", value: "Seoul, South Korea" },
 ];
@@ -65,7 +66,7 @@ export default function Contact() {
             intro="Open to conversations about automotive embedded software, AUTOSAR platforms, SDV and EV programs."
           />
           <div className="space-y-3">
-            {contactItems.map(({ icon: Icon, label, value, href }) => (
+            {contactItems.map(({ icon: Icon, label, value, href, external }) => (
               <div key={label} className="flex items-center gap-4 rounded-2xl border border-navy-100 p-4">
                 <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-navy-900 text-white">
                   <Icon size={18} />
@@ -73,7 +74,11 @@ export default function Contact() {
                 <div className="min-w-0">
                   <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">{label}</p>
                   {href ? (
-                    <a href={href} className="font-semibold text-navy-900 hover:text-accent break-all transition-colors">
+                    <a
+                      href={href}
+                      target={external ? "_blank" : undefined}
+                      rel={external ? "noopener noreferrer" : undefined}
+                      className="font-semibold text-navy-900 hover:text-accent break-all transition-colors">
                       {value}
                     </a>
                   ) : (

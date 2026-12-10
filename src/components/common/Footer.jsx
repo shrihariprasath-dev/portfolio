@@ -1,6 +1,7 @@
 const links = [
   { label: "GitHub", href: "https://github.com/shrihariprasath-dev" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/shrihariprasath-basuvaiyan-5792131b6/" },
+  { label: "WhatsApp", href: "https://wa.me/919790411700" },
   { label: "Email", href: "mailto:shrihariprasath.bs@gmail.com" },
 ];
 

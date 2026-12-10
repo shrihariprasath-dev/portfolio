@@ -41,8 +41,8 @@ export default function About() {
           >
             <p>
               I am a <strong className="text-navy-900">Software Engineer Expert at ZF</strong> in
-              Seoul, South Korea, supporting Hyundai-Kia (HKMC). I am the primary software
-              interface between HKMC and ZF&apos;s global software teams across Asia Pacific,
+              Seoul, South Korea. I am the primary software interface between the OEM customer
+              and ZF&apos;s global software teams across Asia Pacific,
               owning ECU software integration, quality and release readiness.
             </p>
             <p>

@@ -1,63 +1,133 @@
 import { motion } from "framer-motion";
+import SectionHeading from "../common/SectionHeading";
 
 const projects = [
   {
-    title: "AUTOSAR ECU Architecture",
-    description: "Designed scalable AUTOSAR ECU software architecture for modern automotive systems.",
-    tags: ["Classic AUTOSAR", "BSW", "RTE", "Layered Arch"],
+    title: "HKMC Steering ECU Software",
+    org: "ZF · Hyundai-Kia",
+    description:
+      "Application software development, ECU integration, baselines and release readiness for HKMC steering ECUs on AUTOSAR-based chassis platforms, through DV/PV validation to SOP.",
+    tags: ["AUTOSAR", "Steering ECU", "DV/PV", "SOP Readiness"],
     renderGraphic: () => (
-      <div className="w-full h-full bg-slate-950 p-6 flex flex-col justify-center space-y-2 font-mono text-[10px] tracking-wider select-none">
-        <div className="w-full py-2 bg-cyan-500/20 border border-cyan-400/40 text-cyan-400 text-center rounded font-bold">APPLICATION LAYER</div>
-        <div className="w-full py-1 bg-blue-500/10 border border-blue-500/30 text-blue-400 text-center rounded italic">RTE (Run-Time Environment)</div>
-        <div className="grid grid-cols-3 gap-1.5 text-center text-slate-400">
-          <div className="py-2.5 bg-slate-900 border border-slate-800 rounded">Services</div>
-          <div className="py-2.5 bg-slate-900 border border-slate-800 rounded">ECU Abstr.</div>
-          <div className="py-2.5 bg-slate-900 border border-slate-800 rounded">MCAL</div>
+      <div className="w-full h-full bg-navy-950 p-6 flex flex-col justify-center space-y-2 font-mono text-[10px] tracking-wider select-none">
+        <div className="w-full py-2 bg-white/10 border border-white/40 text-white text-center rounded font-bold">APPLICATION LAYER</div>
+        <div className="w-full py-1 bg-accent/15 border border-accent/40 text-accent-light text-center rounded italic">RTE (Run-Time Environment)</div>
+        <div className="grid grid-cols-3 gap-1.5 text-center text-navy-200">
+          <div className="py-2.5 bg-navy-900 border border-navy-700 rounded">Services</div>
+          <div className="py-2.5 bg-navy-900 border border-navy-700 rounded">ECU Abstr.</div>
+          <div className="py-2.5 bg-navy-900 border border-navy-700 rounded">MCAL</div>
         </div>
-        <div className="w-full py-1.5 bg-slate-800/50 border border-slate-700 text-slate-500 text-center rounded text-[9px]">MICROCONTROLLER HARDWARE</div>
+        <div className="w-full py-1.5 bg-navy-800/60 border border-navy-600 text-navy-300 text-center rounded text-[9px]">MICROCONTROLLER HARDWARE</div>
       </div>
     ),
   },
   {
-    title: "CAN FD Communication Stack",
-    description: "Implemented high-performance CAN/CAN FD communication modules and diagnostics.",
-    tags: ["CAN FD", "ISO 11898", "CAPL", "UDS Diagnostics"],
+    title: "EPS Integration Across Product Types",
+    org: "ZF · APAC OEMs",
+    description:
+      "Integrated application software, AUTOSAR BSW and low-level drivers across 4 EPS ECU platforms (Column Drive, Belt Drive, Dual Pinion, Steer-by-Wire) and resolved issues for 8 APAC OEMs.",
+    tags: ["EPS", "Steer-by-Wire", "RTE / OS / NVM", "Linker Scripts"],
     renderGraphic: () => (
-      <div className="w-full h-full bg-slate-950 relative flex items-center justify-center p-4 font-mono text-[10px] select-none">
-        <div className="absolute w-4/5 h-[2px] bg-slate-800 top-[42%]" />
-        <div className="absolute w-4/5 h-[2px] bg-slate-800 top-[58%]" />
-        <div className="z-10 flex justify-between items-center w-full px-4">
-          <div className="p-2 bg-slate-900 border border-cyan-500/40 rounded text-cyan-400 text-center">
-            <p className="font-bold">ECU 1</p>
-            <span className="text-[8px] text-slate-500">Tx/Rx</span>
-          </div>
-          <div className="flex flex-col items-center space-y-3 px-2 flex-1">
-            <svg viewBox="0 0 100 30" className="w-full stroke-cyan-500 fill-none stroke-2 opacity-80">
-              <path d="M 0 15 L 20 15 L 20 5 L 40 5 L 40 25 L 60 25 L 60 15 L 100 15" />
-            </svg>
-            <span className="text-[9px] text-slate-400 bg-slate-900/80 px-1.5 py-0.5 rounded border border-slate-800">5 Mbps FD</span>
-          </div>
-          <div className="p-2 bg-slate-900 border border-blue-500/40 rounded text-blue-400 text-center">
-            <p className="font-bold">ECU 2</p>
-            <span className="text-[8px] text-slate-500">Tx/Rx</span>
-          </div>
+      <div className="w-full h-full bg-navy-950 p-6 flex flex-col justify-center gap-3 font-mono text-[10px] select-none">
+        <div className="w-full py-2 bg-white/10 border border-white/40 text-white text-center rounded font-bold tracking-wider">
+          EPS SOFTWARE PLATFORM
+        </div>
+        <div className="grid grid-cols-2 gap-2 text-center">
+          {["Column Drive", "Belt Drive", "Dual Pinion", "Steer-by-Wire"].map((v) => (
+            <div key={v} className="py-2.5 bg-navy-900 border border-navy-700 text-navy-100 rounded">
+              {v}
+            </div>
+          ))}
+        </div>
+        <div className="w-full py-1.5 bg-navy-800/60 border border-navy-600 text-navy-300 text-center rounded text-[9px]">
+          SWC · BSW · LOW-LEVEL DRIVERS
         </div>
       </div>
     ),
   },
   {
-    title: "Automotive Cybersecurity",
-    description: "Developed embedded cybersecurity mechanisms for secure ECU communication.",
-    tags: ["ISO 21434", "SecOC", "Crypto Stack", "SHE/HSE"],
+    title: "Secure Boot & Secure Application",
+    org: "ZF",
+    description:
+      "Integrated the secure bootloader, Secure Boot and Secure Application features into ECU software to OEM cybersecurity requirements, in line with ISO/SAE 21434.",
+    tags: ["Secure Boot", "ISO/SAE 21434", "Bootloader", "ECU Security"],
     renderGraphic: () => (
-      <div className="w-full h-full bg-slate-950 flex flex-col items-center justify-center space-y-3 p-4 font-mono text-[10px] select-none">
-        <div className="flex items-center space-x-4">
-          <div className="p-2 bg-slate-900 border border-slate-800 text-slate-400 rounded">Plain PDU</div>
-          <div className="text-cyan-400 font-bold animate-pulse">➔ [SecOC] ➔</div>
-          <div className="p-2 bg-cyan-950/40 border border-cyan-500/30 text-cyan-400 rounded flex items-center gap-1">🔒 Secured</div>
+      <div className="w-full h-full bg-navy-950 flex flex-col items-center justify-center space-y-3 p-4 font-mono text-[10px] select-none">
+        <div className="flex items-center gap-2">
+          <div className="p-2 bg-navy-900 border border-navy-700 text-navy-200 rounded">Bootloader</div>
+          <div className="text-white font-bold animate-pulse">➔ verify ➔</div>
+          <div className="p-2 bg-white/10 border border-white/30 text-white rounded flex items-center gap-1">🔒 Application</div>
         </div>
-        <div className="w-4/5 bg-slate-900 border border-slate-800 rounded p-1.5 text-center text-[9px] text-slate-400 flex items-center justify-center gap-2">
-          <span className="text-blue-400">MAC Verification:</span> <span className="text-emerald-400 font-bold">PASSED [OK]</span>
+        <div className="w-4/5 bg-navy-900 border border-navy-700 rounded p-1.5 text-center text-[9px] text-navy-200 flex items-center justify-center gap-2">
+          <span className="text-accent-light">ISO/SAE 21434</span> <span className="text-white font-bold">Cybersecurity</span>
+        </div>
+      </div>
+    ),
+  },
+  {
+    title: "Active Chassis Systems",
+    org: "Automotive ECU",
+    description:
+      "7+ years of hands-on platform-level software for deterministic, standards-compliant real-time ECUs in Electric Power Steering, Electric Power Brake and Vehicle Motion Control.",
+    tags: ["EPS", "Electric Power Brake", "Vehicle Motion Control"],
+    renderGraphic: () => (
+      <div className="w-full h-full bg-navy-950 p-6 flex items-center justify-center font-mono text-[10px] select-none">
+        <div className="grid grid-cols-3 gap-2 w-full text-center">
+          {[
+            ["STEER", "EPS"],
+            ["BRAKE", "EPB"],
+            ["MOTION", "VMC"],
+          ].map(([label, short]) => (
+            <div key={label} className="py-5 bg-navy-900 border border-white/30 rounded">
+              <p className="text-white font-bold text-sm">{short}</p>
+              <p className="text-navy-300 text-[9px] mt-1 tracking-wider">{label}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    ),
+  },
+  {
+    title: "Platform Foundation Software & CI/CD",
+    org: "UST Global · Robert Bosch",
+    description:
+      "Developed and integrated embedded components for automotive platform software, managed component releases and baselines, and contributed to DevOps and CI/CD to improve build reliability.",
+    tags: ["Integration", "Release & Baseline", "CI/CD", "Jenkins"],
+    renderGraphic: () => (
+      <div className="w-full h-full bg-navy-950 p-6 flex items-center justify-center font-mono text-[10px] select-none">
+        <div className="flex items-center justify-between w-full">
+          {["Build", "Test", "Integrate", "Release"].map((stage, i, arr) => (
+            <div key={stage} className="flex items-center">
+              <div className="px-2 py-2 bg-navy-900 border border-white/30 text-white rounded">{stage}</div>
+              {i < arr.length - 1 && <span className="text-navy-400 px-1">➔</span>}
+            </div>
+          ))}
+        </div>
+      </div>
+    ),
+  },
+  {
+    title: "Industrial Power Electronics & IoT",
+    org: "SS Systems",
+    description:
+      "Designed embedded software and hardware modules for industrial power electronics and IoT (MQTT) products, from requirements and architecture through bench testing, test jigs and delivery.",
+    tags: ["Embedded C", "MQTT", "Autodesk EAGLE", "HW/SW Design"],
+    renderGraphic: () => (
+      <div className="w-full h-full bg-navy-950 relative flex items-center justify-center p-4 font-mono text-[10px] select-none">
+        <div className="absolute w-3/5 h-[2px] bg-navy-800 top-1/2" />
+        <div className="z-10 flex justify-between items-center w-full px-6">
+          <div className="p-2 bg-navy-900 border border-white/40 rounded text-white text-center">
+            <p className="font-bold">MCU</p>
+            <span className="text-[8px] text-navy-300">Control</span>
+          </div>
+          <div className="p-2 bg-navy-900 border border-navy-600 rounded text-navy-100 text-center">
+            <p className="font-bold">Power</p>
+            <span className="text-[8px] text-navy-300">Stage</span>
+          </div>
+          <div className="p-2 bg-navy-900 border border-accent/50 rounded text-accent-light text-center">
+            <p className="font-bold">Cloud</p>
+            <span className="text-[8px] text-navy-300">IoT</span>
+          </div>
         </div>
       </div>
     ),
@@ -66,49 +136,51 @@ const projects = [
 
 export default function Projects() {
   return (
-    <section id="projects" className="py-24 px-6 md:px-20 max-w-7xl mx-auto bg-slate-950">
-      <div className="flex flex-col items-start mb-16">
-        <h2 className="text-4xl md:text-5xl font-black bg-gradient-to-r from-cyan-400 to-blue-500 text-transparent bg-clip-text">
-          Projects
-        </h2>
-        <div className="h-1 w-20 bg-cyan-500 rounded mt-4" />
-      </div>
+    <section id="projects" className="relative bg-gradient-to-b from-navy-900 to-navy-950 py-24 md:py-32 overflow-hidden">
+      <div className="absolute inset-0 bg-grid opacity-50" />
+      <div className="relative max-w-7xl mx-auto px-6 md:px-10">
+        <SectionHeading
+          dark
+          eyebrow="Key programs"
+          title="Selected work"
+          intro="The programs and platforms behind the roles, drawn from my CV."
+        />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {projects.map((project, index) => (
-          <motion.div
-            key={index}
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: index * 0.1 }}
-            viewport={{ once: true }}
-            whileHover={{ y: -6 }}
-            className="backdrop-blur-lg bg-slate-900/40 border border-white/10 rounded-2xl overflow-hidden hover:border-cyan-500/40 hover:shadow-[0_10px_30px_-10px_rgba(34,211,238,0.15)] transition-all duration-300 flex flex-col justify-between group"
-          >
-            <div className="h-52 border-b border-white/10 overflow-hidden relative">
-              {project.renderGraphic()}
-            </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {projects.map((project, index) => (
+            <motion.article
+              key={project.title}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: (index % 3) * 0.08 }}
+              viewport={{ once: true }}
+              className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] hover:border-white/30 hover:-translate-y-1 transition-all duration-300"
+            >
+              <div className="h-48 border-b border-white/10 overflow-hidden">{project.renderGraphic()}</div>
 
-            <div className="p-6 flex-1 flex flex-col justify-between">
-              <div>
-                <h3 className="text-xl font-bold text-slate-100 group-hover:text-cyan-400 transition-colors">
-                  {project.title}
-                </h3>
-                <p className="text-slate-400 mt-3 text-sm leading-6">
-                  {project.description}
-                </p>
+              <div className="flex flex-1 flex-col justify-between p-6">
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent-light">
+                    {project.org}
+                  </p>
+                  <h3 className="font-display mt-2 text-xl font-bold text-white">{project.title}</h3>
+                  <p className="mt-3 text-sm leading-6 text-navy-200">{project.description}</p>
+                </div>
+
+                <div className="mt-6 flex flex-wrap gap-1.5">
+                  {project.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-md bg-navy-800/80 border border-navy-700 px-2 py-0.5 text-[11px] font-medium text-navy-100"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
               </div>
-
-              <div className="flex flex-wrap gap-1.5 mt-6">
-                {project.tags.map((tag) => (
-                  <span key={tag} className="text-[10px] font-mono text-slate-400 bg-slate-800/50 px-2 py-0.5 rounded border border-slate-800">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-        ))}
+            </motion.article>
+          ))}
+        </div>
       </div>
     </section>
   );

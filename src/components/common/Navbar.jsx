@@ -1,79 +1,99 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Menu, X } from "lucide-react";
 
 const links = [
-  "About",
-  "Skills",
-  "Experience",
-  "Projects",
-  "Contact",
+  { label: "About", href: "#about" },
+  { label: "Skills", href: "#skills" },
+  { label: "Experience", href: "#experience" },
+  { label: "Programs", href: "#projects" },
+  { label: "Education", href: "#education" },
+  { label: "Contact", href: "#contact" },
 ];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
     <motion.nav
       initial={{ y: -80 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.6 }}
-      className="fixed top-0 left-0 w-full z-50 backdrop-blur-xl bg-slate-950/70 border-b border-white/10"
+      className={`fixed top-0 left-0 w-full z-50 transition-colors duration-300 ${
+        scrolled || open
+          ? "bg-navy-950/90 backdrop-blur-xl border-b border-white/10 shadow-lg shadow-navy-950/30"
+          : "bg-transparent border-b border-transparent"
+      }`}
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-20 py-4 flex items-center justify-between">
-        
-        {/* LOGO */}
-        <div>
-          <h1 className="text-2xl md:text-3xl font-black bg-gradient-to-r from-cyan-400 to-blue-500 text-transparent bg-clip-text">
-            SHRIHARIPRASATH
-          </h1>
+      <div className="max-w-7xl mx-auto px-6 md:px-10 py-4 flex items-center justify-between">
+        <a href="#top" className="flex items-center gap-3">
+          <span className="font-display grid place-items-center h-10 w-10 rounded-xl bg-white text-navy-900 font-extrabold text-sm">
+            SB
+          </span>
+          <span className="leading-tight">
+            <span className="font-display block text-base md:text-lg font-bold text-white tracking-wide">
+              Shrihariprasath
+            </span>
+            <span className="block text-[10px] md:text-[11px] text-navy-200 tracking-[0.2em] uppercase">
+              Software Engineer Expert
+            </span>
+          </span>
+        </a>
 
-          <p className="text-[10px] md:text-xs text-slate-400 tracking-[4px] uppercase">
-            TECHNICAL LEAD
-          </p>
-        </div>
-
-        {/* DESKTOP MENU */}
-        <div className="hidden md:flex gap-8">
+        <div className="hidden lg:flex items-center gap-8">
           {links.map((link) => (
             <a
-              key={link}
-              href={`#${link.toLowerCase()}`}
-              className="text-white hover:text-cyan-400 transition"
+              key={link.href}
+              href={link.href}
+              className="text-sm font-medium text-navy-100 hover:text-white transition-colors"
             >
-              {link}
+              {link.label}
             </a>
           ))}
+          <a
+            href="#contact"
+            className="text-sm font-semibold px-4 py-2 rounded-lg bg-white text-navy-900 hover:bg-navy-100 transition-colors"
+          >
+            Let&apos;s talk
+          </a>
         </div>
 
-        {/* MOBILE BUTTON */}
         <button
+          type="button"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
           onClick={() => setOpen(!open)}
-          className="md:hidden flex flex-col gap-1"
+          className="lg:hidden p-2 rounded-lg text-white hover:bg-white/10"
         >
-          <span className="w-6 h-[2px] bg-white"></span>
-          <span className="w-6 h-[2px] bg-white"></span>
-          <span className="w-6 h-[2px] bg-white"></span>
+          {open ? <X size={22} /> : <Menu size={22} />}
         </button>
       </div>
 
-      {/* MOBILE MENU */}
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0, y: -30 }}
+            initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -30 }}
-            className="md:hidden bg-slate-950/95 backdrop-blur-xl border-t border-white/10"
+            exit={{ opacity: 0, y: -20 }}
+            className="lg:hidden border-t border-white/10"
           >
-            <div className="flex flex-col px-6 py-6 gap-6">
+            <div className="flex flex-col px-6 py-6 gap-5">
               {links.map((link) => (
                 <a
-                  key={link}
-                  href={`#${link.toLowerCase()}`}
+                  key={link.href}
+                  href={link.href}
                   onClick={() => setOpen(false)}
-                  className="text-white text-lg hover:text-cyan-400 transition"
+                  className="text-white text-lg font-medium hover:text-accent-light transition-colors"
                 >
-                  {link}
+                  {link.label}
                 </a>
               ))}
             </div>

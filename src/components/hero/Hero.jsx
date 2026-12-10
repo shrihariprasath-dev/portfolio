@@ -1,77 +1,110 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+import { Download, ArrowRight, MapPin } from "lucide-react";
 import HeroCanvas from "./HeroCanvas";
-import myResume from "../../assets/Shrihariprasath_CV_2026.pdf"
+import myResume from "../../assets/Shrihariprasath_Basuvaiyan_CV_2026.pdf";
+
+const focusAreas = ["AUTOSAR", "IoT", "ADAS", "SDV", "Electric Vehicles"];
+
+const stats = [
+  { value: "14+", label: "Years experience" },
+  { value: "7+", label: "Years in active safety ECUs" },
+  { value: "8", label: "APAC OEMs supported" },
+];
 
 export default function Hero() {
   const containerRef = useRef(null);
-  
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start start", "end start"]
+    offset: ["start start", "end start"],
   });
-
-  // Text moves slightly slower down, canvas drops faster and fades out
-  const textY = useTransform(scrollYProgress, [0, 1], ["0%", "35%"]);
-  const canvasY = useTransform(scrollYProgress, [0, 1], ["0%", "55%"]);
+  const textY = useTransform(scrollYProgress, [0, 1], ["0%", "25%"]);
   const canvasOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
 
   return (
-    <section 
+    <section
+      id="top"
       ref={containerRef}
-      className="relative min-h-screen bg-transparent flex flex-col md:flex-row items-center justify-between px-6 md:px-20 overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-cyan-950 text-white py-20 md:py-0"
+      className="relative min-h-screen overflow-hidden bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-white"
     >
-      
-      {/* LEFT CONTENT */}
-      <motion.div
-        style={{ y: textY }}
-        initial={{ opacity: 0, y: 60 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-        className="z-10 max-w-2xl text-left"
-      >
-        <div className="mb-6 inline-block px-4 py-2 rounded-full border border-cyan-400 text-cyan-400 text-sm backdrop-blur-md font-mono">
-           Automotive Embedded Systems Expert
-        </div>
+      <div className="absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_75%)]" />
+      <div className="absolute -top-40 -right-40 h-[520px] w-[520px] rounded-full bg-accent/20 blur-[140px]" />
 
-        <h1 className="text-4xl md:text-7xl font-black leading-tight tracking-tight">
-          Shrihariprasath <span className="text-cyan-400">Basuvaiyan</span>
-        </h1>
+      <div className="relative max-w-7xl mx-auto px-6 md:px-10 pt-32 pb-20 md:pt-40 grid lg:grid-cols-[1.25fr_1fr] gap-12 items-center min-h-screen">
+        <motion.div
+          style={{ y: textY }}
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+        >
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-1.5 text-xs md:text-sm text-navy-100 backdrop-blur">
+            <span className="h-2 w-2 rounded-full bg-emerald-400" />
+            Software Engineer Expert at ZF
+            <span className="text-navy-300">·</span>
+            <MapPin size={14} className="text-navy-300" /> Seoul
+          </div>
 
-        <p className="mt-6 text-lg md:text-xl text-slate-300 leading-relaxed max-w-xl">
-          Embedded Software Technical Lead architecting safety-critical systems. 
-          Specializing in <span className="text-cyan-400 font-medium">AUTOSAR ECU Architecture</span>, 
-          high-throughput <span className="text-cyan-400 font-medium">CAN/CAN FD</span> networks, 
-          and hardened <span className="text-cyan-400 font-medium">Automotive Cybersecurity</span> solutions.
-        </p>
+          <h1 className="font-display mt-6 text-4xl sm:text-5xl md:text-7xl font-extrabold leading-[1.05] tracking-tight">
+            Shrihariprasath
+            <span className="block text-navy-200">Basuvaiyan</span>
+          </h1>
 
-        <div className="flex flex-col sm:flex-row gap-4 mt-8 w-full sm:w-auto">
-          <a
-            href={myResume}
-            download="Shrihariprasath_Basuvaiyan_Resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-6 py-3 bg-cyan-500 rounded-xl hover:bg-cyan-400 transition font-medium text-center shadow-[0_4px_20px_rgba(34,211,238,0.25)]"
-          >
-            Download Resume
-          </a>
+          <p className="mt-4 text-sm md:text-base font-semibold uppercase tracking-[0.18em] text-accent-light">
+            Embedded Software Engineer
+          </p>
 
-          <a
-            href="#contact"
-            className="px-6 py-3 border border-cyan-400 rounded-xl hover:bg-cyan-400/10 transition font-medium text-center"
-          >
-            Contact Me
-          </a>
-        </div>
-      </motion.div>
+          <p className="mt-6 max-w-xl text-base md:text-lg leading-relaxed text-navy-100">
+            14+ years building safety-critical automotive ECU software, specialising
+            in <strong className="text-white font-semibold">AUTOSAR BSW &amp; MCAL</strong>,{" "}
+            <strong className="text-white font-semibold">Secure Boot</strong> and platform
+            software for steering, brake and vehicle motion control systems.
+          </p>
 
-      {/* RIGHT 3D CANVAS */}
-      <motion.div 
-        style={{ y: canvasY, opacity: canvasOpacity }}
-        className="w-full md:w-[450px] h-[320px] md:h-[450px] flex justify-center items-center mt-12 md:mt-0"
-      >
-        <HeroCanvas />
-      </motion.div>
+          <div className="mt-6 flex flex-wrap gap-2">
+            {focusAreas.map((area) => (
+              <span
+                key={area}
+                className="rounded-md border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-navy-100"
+              >
+                {area}
+              </span>
+            ))}
+          </div>
+
+          <div className="mt-9 flex flex-col sm:flex-row gap-3">
+            <a
+              href={myResume}
+              download="Shrihariprasath_Basuvaiyan_CV_2026.pdf"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 font-semibold text-navy-900 shadow-lg shadow-navy-950/40 hover:bg-navy-100 transition-colors"
+            >
+              <Download size={18} /> Download CV
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/30 px-6 py-3 font-semibold text-white hover:bg-white/10 transition-colors"
+            >
+              Get in touch <ArrowRight size={18} />
+            </a>
+          </div>
+
+          <dl className="mt-12 grid grid-cols-3 gap-4 max-w-lg border-t border-white/10 pt-8">
+            {stats.map((s) => (
+              <div key={s.label}>
+                <dt className="sr-only">{s.label}</dt>
+                <dd className="font-display text-3xl md:text-4xl font-extrabold text-white">{s.value}</dd>
+                <p className="mt-1 text-xs md:text-sm text-navy-200 leading-snug">{s.label}</p>
+              </div>
+            ))}
+          </dl>
+        </motion.div>
+
+        <motion.div
+          style={{ opacity: canvasOpacity }}
+          className="hidden md:flex h-[420px] lg:h-[480px] w-full items-center justify-center"
+        >
+          <HeroCanvas />
+        </motion.div>
+      </div>
     </section>
   );
 }

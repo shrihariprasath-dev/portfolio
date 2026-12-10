@@ -6,23 +6,24 @@ import Experience from "../components/experience/Experience";
 import Projects from "../components/projects/Projects";
 import Contact from "../components/contact/Contact";
 import Education from "../components/education/Education";
-import Achievements from "../components/achivements/Achievements";
 import Interests from "../components/interests/Interests";
 import Footer from "../components/common/Footer";
 
+// Sections alternate between dark blue and white bands.
 export default function Home() {
   return (
-   <div className="bg-slate-950 text-white min-h-screen">
+    <div className="min-h-screen">
       <Navbar />
-      <Hero />
-      <About />
-      <Skills />
-      <Experience />
-      <Education />
-      <Achievements />
-      <Projects />
-      <Interests /> {/* Placed seamlessly into section hierarchy */}
-      <Contact />
+      <main>
+        <Hero />
+        <About />
+        <Skills />
+        <Experience />
+        <Projects />
+        <Education />
+        <Interests />
+        <Contact />
+      </main>
       <Footer />
     </div>
   );

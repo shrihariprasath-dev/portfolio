@@ -1,6 +1,6 @@
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Line } from "@react-three/drei";
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 
 // A slowly floating circuit board: a QFP microcontroller in the middle,
@@ -229,23 +229,47 @@ function MountingHole({ position }) {
   );
 }
 
-function CircuitBoard() {
+function CircuitBoard({ scale }) {
   const group = useRef();
   const traces = TRACES;
   const hx = BOARD_W / 2 - 0.22;
   const hz = BOARD_D / 2 - 0.22;
 
-  useFrame(({ clock }) => {
+  // Cursor (or touch) position across the whole window, -1..1 on each axis.
+  const pointer = useRef({ x: 0, y: 0 });
+  const tilt = useRef({ x: 0, y: 0 });
+  useEffect(() => {
+    const onMove = (e) => {
+      pointer.current.x = (e.clientX / window.innerWidth) * 2 - 1;
+      pointer.current.y = (e.clientY / window.innerHeight) * 2 - 1;
+    };
+    const onLeave = () => {
+      pointer.current.x = 0;
+      pointer.current.y = 0;
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    document.addEventListener("pointerleave", onLeave);
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      document.removeEventListener("pointerleave", onLeave);
+    };
+  }, []);
+
+  useFrame(({ clock }, delta) => {
     const t = clock.getElapsedTime();
     if (!group.current) return;
-    group.current.rotation.x = 0.85 + Math.sin(t * 0.5) * 0.06;
-    group.current.rotation.y = Math.sin(t * 0.25) * 0.35;
-    group.current.rotation.z = Math.sin(t * 0.3) * 0.04;
+    // Ease toward the cursor so the board follows smoothly.
+    const k = 1 - Math.exp(-delta * 4);
+    tilt.current.x += (pointer.current.y * 0.35 - tilt.current.x) * k;
+    tilt.current.y += (pointer.current.x * 0.6 - tilt.current.y) * k;
+    group.current.rotation.x = 0.85 + tilt.current.x + Math.sin(t * 0.5) * 0.04;
+    group.current.rotation.y = tilt.current.y + Math.sin(t * 0.25) * 0.12;
+    group.current.rotation.z = Math.sin(t * 0.3) * 0.03;
     group.current.position.y = Math.sin(t * 0.8) * 0.08;
   });
 
   return (
-    <group ref={group} scale={0.72}>
+    <group ref={group} scale={scale}>
       {/* board and its glowing outline */}
       <mesh>
         <boxGeometry args={[BOARD_W, BOARD_T, BOARD_D]} />
@@ -314,14 +338,14 @@ function Particles() {
   );
 }
 
-export default function HeroCanvas() {
+export default function HeroCanvas({ compact = false }) {
   return (
     <div className="w-full h-full">
-      <Canvas camera={{ position: [0, 0.4, 6], fov: 45 }} dpr={[1, 2]}>
+      <Canvas camera={{ position: [0, 0.4, 6], fov: 45 }} dpr={compact ? [1, 1.5] : [1, 2]}>
         <ambientLight intensity={0.7} />
         <directionalLight position={[4, 6, 5]} intensity={1.6} />
         <pointLight position={[-4, 2, 3]} intensity={12} color="#4f8cff" />
-        <CircuitBoard />
+        <CircuitBoard scale={compact ? 0.95 : 0.72} />
         <Particles />
       </Canvas>
     </div>

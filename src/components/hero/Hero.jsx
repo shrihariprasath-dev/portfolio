@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useSyncExternalStore } from "react";
 import { Download, ArrowRight, MapPin } from "lucide-react";
 import HeroCanvas from "./HeroCanvas";
 import myResume from "../../assets/Shrihariprasath_Basuvaiyan_CV_2026.pdf";
@@ -12,7 +12,19 @@ const stats = [
   { value: "8", label: "APAC OEMs supported" },
 ];
 
+// Only one WebGL canvas is mounted at a time: a compact board inside the text
+// column on phones, the full-size board in its own column from md up.
+const MD_QUERY = "(min-width: 768px)";
+function subscribeMd(cb) {
+  const mql = window.matchMedia(MD_QUERY);
+  mql.addEventListener("change", cb);
+  return () => mql.removeEventListener("change", cb);
+}
+const useIsMdUp = () =>
+  useSyncExternalStore(subscribeMd, () => window.matchMedia(MD_QUERY).matches, () => true);
+
 export default function Hero() {
+  const isMdUp = useIsMdUp();
   const containerRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -71,6 +83,12 @@ export default function Hero() {
             ))}
           </div>
 
+          {!isMdUp && (
+            <div className="mt-6 -mx-6 h-[260px]" aria-hidden="true">
+              <HeroCanvas compact />
+            </div>
+          )}
+
           <div className="mt-9 flex flex-col sm:flex-row gap-3">
             <a
               href={myResume}
@@ -98,12 +116,15 @@ export default function Hero() {
           </dl>
         </motion.div>
 
-        <motion.div
-          style={{ opacity: canvasOpacity }}
-          className="hidden md:flex h-[420px] lg:h-[480px] w-full items-center justify-center"
-        >
-          <HeroCanvas />
-        </motion.div>
+        {isMdUp && (
+          <motion.div
+            style={{ opacity: canvasOpacity }}
+            className="flex h-[420px] lg:h-[480px] w-full items-center justify-center"
+            aria-hidden="true"
+          >
+            <HeroCanvas />
+          </motion.div>
+        )}
       </div>
     </section>
   );

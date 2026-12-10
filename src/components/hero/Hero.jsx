@@ -42,7 +42,7 @@ export default function Hero() {
       <div className="absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_75%)]" />
       <div className="absolute -top-40 -right-40 h-[520px] w-[520px] rounded-full bg-accent/20 blur-[140px]" />
 
-      <div className="relative max-w-7xl mx-auto px-6 md:px-10 pt-32 pb-20 md:pt-40 grid lg:grid-cols-[1.25fr_1fr] gap-12 items-center min-h-screen">
+      <div className="relative max-w-7xl mx-auto px-6 md:px-10 pt-32 pb-20 md:pt-40 grid lg:grid-cols-[1fr_1.1fr] gap-8 items-center min-h-screen">
         <motion.div
           style={{ y: textY }}
           initial={{ opacity: 0, y: 40 }}
@@ -84,7 +84,7 @@ export default function Hero() {
           </div>
 
           {!isMdUp && (
-            <div className="mt-6 -mx-6 h-[260px]" aria-hidden="true">
+            <div className="mt-8 -mx-6 h-[380px]" aria-hidden="true">
               <HeroCanvas compact />
             </div>
           )}
@@ -119,7 +119,7 @@ export default function Hero() {
         {isMdUp && (
           <motion.div
             style={{ opacity: canvasOpacity }}
-            className="flex h-[420px] lg:h-[480px] w-full items-center justify-center"
+            className="flex h-[440px] lg:h-[540px] w-full items-center justify-center"
             aria-hidden="true"
           >
             <HeroCanvas />

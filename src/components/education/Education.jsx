@@ -1,59 +1,85 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import { motion } from "framer-motion";
+import { GraduationCap, Trophy, Award, Star } from "lucide-react";
+import SectionHeading from "../common/SectionHeading";
+
+const educationData = [
+  {
+    period: "Oct 2025 – Nov 2026",
+    degree: "PG Diploma in Electric Vehicles (PGDEV)",
+    institution: "Centre for Automotive Research and Tribology (CART), IIT Delhi",
+  },
+  {
+    period: "Jan 2016 – Mar 2021",
+    degree: "M.S. by Research, Information & Communication Engineering",
+    institution: "Anna University, Chennai",
+  },
+  {
+    period: "2010 – 2013",
+    degree: "B.E., Electrical, Electronics & Communications Engineering",
+    institution: "KPR Institute of Engineering & Technology, Coimbatore",
+  },
+];
+
+const awardsData = [
+  { icon: Trophy, title: "ZF Star Awards", detail: "Q3 2023 and Q4 2024", issuer: "ZF" },
+  { icon: Award, title: "ZF Excellence Awards", detail: "Q4 2022, Q1 2023 and Q3 2024", issuer: "ZF" },
+  { icon: Star, title: "UST Global Star Award", detail: "2021", issuer: "UST Global" },
+];
 
 export default function Education() {
-  const educationData = [
-    {
-      period: "OCT 2025 — OCT 2026",
-      degree: "PG Diploma in Electric Vehicle Technology",
-      institution: "Centre for Automotive Research and Tribology, IIT Delhi"
-    },
-    {
-      period: "JAN 2016 — MAR 2021",
-      degree: "M.S (By Research) - Information & Communication Engineering",
-      institution: "Centre for Research, Anna University, Chennai"
-    },
-    {
-      period: "JUN 2010 — APR 2013",
-      degree: "B.E (Electronics and Communication Engineering)",
-      institution: "KPR Institute of Engineering & Technology, Coimbatore"
-    }
-  ];
-
   return (
-    <section id="education" className="py-20 px-4 max-w-6xl mx-auto w-full">
-      {/* Header Match */}
-      <div className="mb-16">
-        <h2 className="text-4xl md:text-5xl font-bold text-cyan-400 tracking-tight">
-          Education
-        </h2>
-      </div>
+    <section id="education" className="relative bg-navy-50 text-navy-900 py-24 md:py-32">
+      <div className="absolute inset-0 bg-grid-light" />
+      <div className="relative max-w-7xl mx-auto px-6 md:px-10 grid lg:grid-cols-2 gap-16">
+        <div>
+          <SectionHeading eyebrow="Education" title="Academic background" />
+          <div className="space-y-4">
+            {educationData.map((edu, idx) => (
+              <motion.div
+                key={edu.degree}
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45, delay: idx * 0.08 }}
+                className="flex gap-4 rounded-2xl border border-navy-100 bg-white p-5 md:p-6 shadow-sm"
+              >
+                <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-navy-900 text-white">
+                  <GraduationCap size={20} />
+                </div>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-accent">{edu.period}</p>
+                  <h3 className="mt-1 font-display text-lg font-bold text-navy-900">{edu.degree}</h3>
+                  <p className="mt-1 text-sm text-slate-600">{edu.institution}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
 
-      {/* Timeline Wrapper Grid */}
-      <div className="relative border-l-2 border-slate-900 ml-2 md:ml-4 pl-6 md:pl-10 space-y-12">
-        {educationData.map((edu, idx) => (
-          <motion.div 
-            key={idx}
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: idx * 0.1 }}
-            className="relative group"
-          >
-            {/* Timeline node bullet */}
-            <div className="absolute -left-[31px] md:-left-[47px] top-1.5 h-4 w-4 rounded-full bg-slate-950 border-2 border-slate-800 group-hover:border-cyan-400 group-hover:bg-cyan-950 transition-colors duration-300" />
-            
-            <span className="text-xs font-mono font-bold tracking-wider text-cyan-500/90 uppercase block mb-1">
-              {edu.period}
-            </span>
-            <h3 className="text-xl font-bold text-slate-100 group-hover:text-cyan-400/90 transition-colors duration-200">
-              {edu.degree}
-            </h3>
-            <p className="text-sm md:text-base text-slate-400 mt-1 font-medium">
-              {edu.institution}
-            </p>
-          </motion.div>
-        ))}
+        <div id="recognition">
+          <SectionHeading eyebrow="Recognition" title="Awards" />
+          <div className="space-y-4">
+            {awardsData.map(({ icon: Icon, title, detail, issuer }, idx) => (
+              <motion.div
+                key={title}
+                initial={{ opacity: 0, x: 20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45, delay: idx * 0.08 }}
+                className="flex gap-4 rounded-2xl bg-navy-900 p-5 md:p-6 text-white shadow-lg shadow-navy-900/10"
+              >
+                <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-navy-900">
+                  <Icon size={20} />
+                </div>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-accent-light">{issuer}</p>
+                  <h3 className="mt-1 font-display text-lg font-bold">{title}</h3>
+                  <p className="mt-1 text-sm text-navy-200">{detail}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -1,109 +1,124 @@
-import React, { useRef, useState } from 'react';
-import { motion } from 'framer-motion';
-import emailjs from '@emailjs/browser';
+import { useRef, useState } from "react";
+import { motion } from "framer-motion";
+import emailjs from "@emailjs/browser";
+import { Mail, Phone, MapPin, Send } from "lucide-react";
+import SectionHeading from "../common/SectionHeading";
+
+const EMAIL = "shrihariprasath.bs@gmail.com";
+
+// EmailJS keys come from Vite env vars (see .env.example). When they are not
+// set, the form falls back to opening the visitor's mail client.
+const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+const emailJsConfigured = Boolean(EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID && EMAILJS_PUBLIC_KEY);
+
+const contactItems = [
+  { icon: Mail, label: "Email", value: EMAIL, href: `mailto:${EMAIL}` },
+  { icon: Phone, label: "Phone", value: "+82 010 7214 9924", href: "tel:+821072149924" },
+  { icon: MapPin, label: "Location", value: "Seoul, South Korea" },
+];
+
+const inputClass =
+  "w-full rounded-xl border border-navy-100 bg-navy-50/50 px-4 py-3 text-sm text-navy-900 placeholder:text-slate-400 focus:outline-none focus:border-accent focus:ring-4 focus:ring-accent/15 transition";
 
 export default function Contact() {
-  const formRef = useRef();
-  const [formStatus, setFormStatus] = useState({ loading: false, success: null, error: null });
+  const formRef = useRef(null);
+  const [status, setStatus] = useState({ loading: false, success: null, error: null });
 
   const sendEmail = (e) => {
     e.preventDefault();
-    setFormStatus({ loading: true, success: null, error: null });
+    const form = formRef.current;
 
-    // FIXING THE INITIALIZATION CONFIGURATION ERROR
-    emailjs.sendForm(
-      'service_9akc11a',          // Service ID from image_d9864f.jpg
-      'YOUR_TEMPLATE_ID',         // Replace with your EmailJS Template ID
-      formRef.current,
-      'YOUR_PUBLIC_KEY'           // Go to Account -> Public Key in EmailJS to copy this
-    )
-    .then(() => {
-      setFormStatus({ loading: false, success: "Message sent successfully!", error: null });
-      formRef.current.reset();
-    })
-    .catch((err) => {
-      setFormStatus({ loading: false, success: null, error: "Failed to send message. Please check config keys." });
-      console.error(err);
-    });
+    if (!emailJsConfigured) {
+      const data = new FormData(form);
+      const subject = encodeURIComponent(`Portfolio enquiry from ${data.get("user_name")}`);
+      const body = encodeURIComponent(`${data.get("message")}\n\n${data.get("user_name")} <${data.get("user_email")}>`);
+      window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+      return;
+    }
+
+    setStatus({ loading: true, success: null, error: null });
+    emailjs
+      .sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, form, { publicKey: EMAILJS_PUBLIC_KEY })
+      .then(() => {
+        setStatus({ loading: false, success: "Thanks, your message has been sent.", error: null });
+        form.reset();
+      })
+      .catch((err) => {
+        console.error(err);
+        setStatus({
+          loading: false,
+          success: null,
+          error: `Sorry, the message could not be sent. Please email ${EMAIL} directly.`,
+        });
+      });
   };
 
   return (
-    <motion.section 
-      id="contact" 
-      className="py-20 px-4 max-w-6xl mx-auto w-full"
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6 }}
-    >
-      {/* HEADER MATCH SIGNATURE */}
-      <div className="mb-12">
-        <h2 className="text-4xl md:text-5xl font-bold text-cyan-400 tracking-tight">
-          Contact
-        </h2>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
-        {/* Left Side: Contact Information Cards */}
-        <div className="space-y-4">
-          <p className="text-slate-400 text-base max-w-md mb-6">
-            Have a technical program, design challenge, or system deployment architecture to discuss? Reach out directly.
-          </p>
-          
-          <div className="p-5 rounded-xl bg-slate-900/20 border border-slate-900 flex items-center gap-4">
-            <span className="text-xl">📧</span>
-            <div>
-              <p className="text-xs font-mono text-cyan-400 uppercase">Email Address</p>
-              <a href="mailto:shrihariprasath.bs@gmail.com" className="text-sm md:text-base font-bold text-slate-200 hover:text-cyan-400 transition-colors">
-                shrihariprasath.bs@gmail.com
-              </a>
-            </div>
-          </div>
-
-          <div className="p-5 rounded-xl bg-slate-900/20 border border-slate-900 flex items-center gap-4">
-            <span className="text-xl">📱</span>
-            <div>
-              <p className="text-xs font-mono text-cyan-400 uppercase">Phone Number</p>
-              <a href="tel:+8201072149924" className="text-sm md:text-base font-bold text-slate-200 hover:text-cyan-400 transition-colors">
-                +82 010 7214 9924
-              </a>
-            </div>
-          </div>
-
-          <div className="p-5 rounded-xl bg-slate-900/20 border border-slate-900 flex items-center gap-4">
-            <span className="text-xl">📍</span>
-            <div>
-              <p className="text-xs font-mono text-cyan-400 uppercase">Current Location</p>
-              <p className="text-sm md:text-base font-bold text-slate-200">
-                Seoul, South Korea
-              </p>
-            </div>
+    <section id="contact" className="bg-white text-navy-900 py-24 md:py-32">
+      <div className="max-w-7xl mx-auto px-6 md:px-10 grid lg:grid-cols-2 gap-14">
+        <div>
+          <SectionHeading
+            eyebrow="Contact"
+            title="Let's build reliable vehicle software"
+            intro="Open to conversations about automotive embedded software, AUTOSAR platforms, SDV and EV programs."
+          />
+          <div className="space-y-3">
+            {contactItems.map(({ icon: Icon, label, value, href }) => (
+              <div key={label} className="flex items-center gap-4 rounded-2xl border border-navy-100 p-4">
+                <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-navy-900 text-white">
+                  <Icon size={18} />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">{label}</p>
+                  {href ? (
+                    <a href={href} className="font-semibold text-navy-900 hover:text-accent break-all transition-colors">
+                      {value}
+                    </a>
+                  ) : (
+                    <p className="font-semibold text-navy-900">{value}</p>
+                  )}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
 
-        {/* Right Side: Clean Form Card Container */}
-        <form ref={formRef} onSubmit={sendEmail} className="space-y-4 bg-slate-900/10 p-6 md:p-8 rounded-2xl border border-slate-900/80 backdrop-blur-sm">
+        <motion.form
+          ref={formRef}
+          onSubmit={sendEmail}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="self-start space-y-5 rounded-3xl bg-white p-6 md:p-8 border border-navy-100 shadow-2xl shadow-navy-900/10"
+        >
           <div>
-            <label className="block text-xs font-mono text-slate-400 uppercase mb-2">Name</label>
-            <input type="text" name="user_name" required className="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-sm text-slate-200 focus:outline-none focus:border-cyan-500/50 transition-colors" />
+            <label htmlFor="user_name" className="mb-2 block text-sm font-semibold text-navy-800">Name</label>
+            <input id="user_name" type="text" name="user_name" required placeholder="Your name" className={inputClass} />
           </div>
           <div>
-            <label className="block text-xs font-mono text-slate-400 uppercase mb-2">Email</label>
-            <input type="email" name="user_email" required className="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-sm text-slate-200 focus:outline-none focus:border-cyan-500/50 transition-colors" />
+            <label htmlFor="user_email" className="mb-2 block text-sm font-semibold text-navy-800">Email</label>
+            <input id="user_email" type="email" name="user_email" required placeholder="you@company.com" className={inputClass} />
           </div>
           <div>
-            <label className="block text-xs font-mono text-slate-400 uppercase mb-2">Message</label>
-            <textarea name="message" rows="4" required className="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-sm text-slate-200 focus:outline-none focus:border-cyan-500/50 transition-colors resize-none" />
+            <label htmlFor="message" className="mb-2 block text-sm font-semibold text-navy-800">Message</label>
+            <textarea id="message" name="message" rows="5" required placeholder="How can I help?" className={`${inputClass} resize-none`} />
           </div>
 
-          <button type="submit" disabled={formStatus.loading} className="w-full py-3 bg-cyan-950/40 border border-cyan-800/60 hover:bg-cyan-500 hover:text-slate-950 rounded-lg text-sm font-bold text-cyan-400 transition-all duration-300 uppercase tracking-wider disabled:opacity-50">
-            {formStatus.loading ? "Sending Module..." : "Transmit Message"}
+          <button
+            type="submit"
+            disabled={status.loading}
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-navy-900 py-3.5 font-semibold text-white hover:bg-navy-700 transition-colors disabled:opacity-60"
+          >
+            <Send size={16} /> {status.loading ? "Sending..." : "Send message"}
           </button>
 
-          {formStatus.success && <p className="text-xs text-green-400 font-medium mt-2">{formStatus.success}</p>}
-          {formStatus.error && <p className="text-xs text-red-400 font-medium mt-2">{formStatus.error}</p>}
-        </form>
+          {status.success && <p className="text-sm font-medium text-emerald-600">{status.success}</p>}
+          {status.error && <p className="text-sm font-medium text-red-600">{status.error}</p>}
+        </motion.form>
       </div>
-    </motion.section>
+    </section>
   );
 }

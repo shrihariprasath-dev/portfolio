@@ -1,110 +1,151 @@
 import { motion } from "framer-motion";
+import SectionHeading from "../common/SectionHeading";
+import {
+  Code2,
+  Cpu,
+  Network,
+  Layers,
+  Wrench,
+  GitBranch,
+  ShieldCheck,
+  Car,
+} from "lucide-react";
 
-// Categorized and structured skill data looks much more professional
-const skillCategories = [
+// Skill groups follow the "Technical Skills" section of the CV.
+const skillGroups = [
   {
-    category: "Core Languages",
-    skills: [
-      { name: "Embedded C", level: "Expert", value: 95, details: ["MISRA C", "Bare-metal", "RTOS"] },
-      { name: "C++", level: "Advanced", value: 90, details: ["OOP", "C++11/14", "Memory Mgmt"] },
-      { name: "Python", level: "Intermediate", value: 80, details: ["Automation", "Scripting", "Testing"] },
+    title: "Languages",
+    icon: Code2,
+    items: ["C", "C++", "Embedded C", "Python", "RTOS"],
+  },
+  {
+    title: "Automotive Domains",
+    icon: Car,
+    items: ["EPS", "EPB", "VMC", "Steering ECU", "Chassis Systems"],
+  },
+  {
+    title: "AUTOSAR & Platform",
+    icon: Layers,
+    items: [
+      "AUTOSAR Classic",
+      "AUTOSAR Adaptive",
+      "BSW / MCAL",
+      "RTE",
+      "OS",
+      "NVM",
+      "SDV Middleware",
     ],
   },
   {
-    category: "Automotive & Standards",
-    skills: [
-      { name: "AUTOSAR", level: "Expert", value: 95, details: ["Classic", "Bsw", "Rte Configuration"] },
-      { name: "CAN / CAN FD", level: "Advanced", value: 92, details: ["Vector tools", "CAPL", "J1939"] },
-      { name: "Cybersecurity", level: "Advanced", value: 85, details: ["ISO 21434", "SecOC", "Crypto"] },
+    title: "Security & Boot",
+    icon: ShieldCheck,
+    items: ["Bootloader", "Secure Boot", "OTA (incl. A/B swap)", "ISO/SAE 21434"],
+  },
+  {
+    title: "Protocols",
+    icon: Network,
+    items: ["CAN", "CAN FD", "FlexRay", "I2C", "SPI", "UART", "MQTT"],
+  },
+  {
+    title: "Microcontrollers",
+    icon: Cpu,
+    items: ["Renesas RH850", "Infineon AURIX TC2xx / TC3xx", "STM32", "PIC"],
+  },
+  {
+    title: "Tools",
+    icon: Wrench,
+    items: [
+      "Vector DaVinci Configurator",
+      "CANoe",
+      "CANalyzer",
+      "CANape",
+      "Lauterbach Trace32",
+      "UDE",
+      "IBM Rhapsody",
+      "GHS",
+      "TASKING",
+      "Autodesk EAGLE",
+    ],
+  },
+  {
+    title: "Lifecycle & Process",
+    icon: GitBranch,
+    items: [
+      "Git",
+      "Bitbucket",
+      "Jenkins",
+      "Azure DevOps",
+      "Jira",
+      "IBM DOORS",
+      "ClearCase",
+      "PTC Integrity",
+      "Agile / SAFe",
+      "V-Model",
+      "ASPICE",
+      "ISO 26262",
     ],
   },
 ];
 
-// Container variants for clean, staggered entry animations
 const containerVariants = {
   hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.15 },
-  },
+  visible: { opacity: 1, transition: { staggerChildren: 0.06 } },
 };
 
 const cardVariants = {
   hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.45, ease: "easeOut" } },
 };
 
-function SkillCard({ skill }) {
+function SkillCard({ group }) {
+  const Icon = group.icon;
   return (
     <motion.div
       variants={cardVariants}
-      whileHover={{ y: -4, transition: { duration: 0.2 } }}
-      className="bg-slate-900/60 border border-slate-800 backdrop-blur-sm rounded-xl p-6 hover:border-cyan-500/40 transition-colors duration-300 flex flex-col justify-between"
+      className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 hover:bg-white/[0.07] hover:border-white/25 transition-colors"
     >
-      <div>
-        <div className="flex justify-between items-start mb-2">
-          <h3 className="text-xl font-semibold text-slate-100">{skill.name}</h3>
-          <span className="text-xs font-mono px-2 py-1 bg-cyan-950/50 text-cyan-400 rounded border border-cyan-800/30">
-            {skill.level}
-          </span>
+      <div className="flex items-center gap-3 mb-5">
+        <div className="grid h-10 w-10 place-items-center rounded-xl bg-white text-navy-900">
+          <Icon size={18} />
         </div>
-
-        {/* Sub-skills / Tags add great technical depth for recruiters */}
-        <div className="flex flex-wrap gap-1.5 mt-3 mb-6">
-          {skill.details.map((detail) => (
-            <span key={detail} className="text-xs text-slate-400 bg-slate-800/50 px-2 py-0.5 rounded">
-              {detail}
-            </span>
-          ))}
-        </div>
+        <h3 className="font-display text-lg font-bold text-white">{group.title}</h3>
       </div>
-
-      {/* Modern, sleek linear loading/progress bar */}
-      <div className="space-y-2">
-        <div className="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
-          <motion.div
-            className="h-full bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full"
-            initial={{ width: 0 }}
-            whileInView={{ width: `${skill.value}%` }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.2, ease: "easeInOut" }}
-          />
-        </div>
-      </div>
+      <ul className="flex flex-wrap gap-2">
+        {group.items.map((item) => (
+          <li
+            key={item}
+            className="rounded-md bg-navy-800/80 border border-navy-700 px-2.5 py-1 text-xs font-medium text-navy-100"
+          >
+            {item}
+          </li>
+        ))}
+      </ul>
     </motion.div>
   );
 }
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-24 px-6 md:px-20 max-w-7xl mx-auto dark">
-      <div className="flex flex-col items-start mb-16">
-        <h2 className="text-4xl font-bold tracking-tight text-white mb-4">
-          Technical <span className="text-cyan-400">Expertise</span>
-        </h2>
-        <div className="h-1 w-20 bg-cyan-500 rounded" />
-      </div>
-
-      <div className="space-y-14">
-        {skillCategories.map((cat) => (
-          <div key={cat.category}>
-            <h3 className="text-xs font-mono uppercase tracking-widest text-slate-400 mb-6 block border-b border-slate-800 pb-2">
-               {cat.category}
-            </h3>
-            
-            <motion.div 
-              variants={containerVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-100px" }}
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-            >
-              {cat.skills.map((skill) => (
-                <SkillCard key={skill.name} skill={skill} />
-              ))}
-            </motion.div>
-          </div>
-        ))}
+    <section id="skills" className="relative bg-navy-950 py-24 md:py-32 overflow-hidden">
+      <div className="absolute inset-0 bg-grid opacity-60" />
+      <div className="relative max-w-7xl mx-auto px-6 md:px-10">
+        <SectionHeading
+          dark
+          eyebrow="Skills"
+          title="Technical expertise"
+          intro="From MCAL configuration to secure boot and OTA, across the tools and processes used to ship production ECUs."
+        />
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5"
+        >
+          {skillGroups.map((group) => (
+            <SkillCard key={group.title} group={group} />
+          ))}
+        </motion.div>
       </div>
     </section>
   );

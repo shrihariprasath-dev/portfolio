@@ -5,7 +5,7 @@ const experiences = [
   {
     role: "Software Engineer Expert",
     company: "ZF Overseas Inc.",
-    location: "Seoul, South Korea",
+    location: "Seoul, South Korea (onsite)",
     year: "OCT 2026 – Present",
     highlights: [
       "Primary software interface between the OEM customer and ZF global software teams across Asia Pacific; own ECU software integration, quality and release readiness.",
@@ -17,7 +17,7 @@ const experiences = [
   {
     role: "Software Technical Lead",
     company: "ZF Overseas Inc.",
-    location: "Seoul, South Korea",
+    location: "Seoul, South Korea (onsite)",
     year: "SEP 2025 – SEP 2026",
     highlights: [
       "Led application software development and delivery for steering ECUs on AUTOSAR-based chassis platforms; coordinated feature integration and reusable design across product variants.",

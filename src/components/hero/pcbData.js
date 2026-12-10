@@ -50,7 +50,7 @@ export const CAREER = [
     label: "2025–2026 · ZF KOREA",
     info: {
       title: "Software Technical Lead",
-      org: "ZF Overseas Inc. · Seoul",
+      org: "ZF Overseas Inc. · Seoul (onsite)",
       period: "Sep 2025 – Sep 2026",
       detail: "Steering ECU application software on AUTOSAR chassis platforms; technical interface across BSW, safety and cybersecurity teams.",
     },
@@ -64,7 +64,7 @@ export const CAREER = [
     main: true,
     info: {
       title: "Software Engineer Expert",
-      org: "ZF Overseas Inc. · Seoul",
+      org: "ZF Overseas Inc. · Seoul (onsite)",
       period: "Oct 2026 – Present",
       detail: "OEM software interface for Asia Pacific: ECU integration, Secure Boot, DV/PV and SOP readiness.",
     },

@@ -12,11 +12,12 @@ import {
 } from "lucide-react";
 
 // Skill groups follow the "Technical Skills" section of the CV.
+// RTOS sits with AUTOSAR & Platform (beside OS): it is an operating system, not a language.
 const skillGroups = [
   {
     title: "Languages",
     icon: Code2,
-    items: ["C", "C++", "Embedded C", "Python", "RTOS"],
+    items: ["C", "C++", "Embedded C", "Python"],
   },
   {
     title: "Automotive Domains",
@@ -32,6 +33,7 @@ const skillGroups = [
       "BSW / MCAL",
       "RTE",
       "OS",
+      "RTOS",
       "NVM",
       "SDV Middleware",
     ],

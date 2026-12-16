@@ -22,7 +22,12 @@ const skillGroups = [
   {
     title: "Automotive Domains",
     icon: Car,
-    items: ["EPS", "EPB", "VMC", "Steering ECU", "Chassis Systems"],
+    items: [
+      "Electric Power Steering (EPS)",
+      "Electric Power Brake (EPB)",
+      "Vehicle Motion Control (VMC)",
+      "Chassis Systems",
+    ],
   },
   {
     title: "AUTOSAR & Platform",

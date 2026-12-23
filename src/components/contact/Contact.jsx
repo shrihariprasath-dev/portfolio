@@ -1,17 +1,14 @@
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
-import emailjs from "@emailjs/browser";
 import { Mail, Phone, MapPin, Send, MessageCircle } from "lucide-react";
 import SectionHeading from "../common/SectionHeading";
 
 const EMAIL = "shrihariprasath.bs@gmail.com";
 
-// EmailJS keys come from Vite env vars (see .env.example). When they are not
-// set, the form falls back to opening the visitor's mail client.
-const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
-const emailJsConfigured = Boolean(EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID && EMAILJS_PUBLIC_KEY);
+// FormSubmit forwards each submission to EMAIL, with no keys or account. It only
+// delivers after the owner clicks the activation link that FormSubmit emails on
+// the first submission from the site.
+const FORM_ENDPOINT = `https://formsubmit.co/ajax/${EMAIL}`;
 
 const contactItems = [
   { icon: Mail, label: "Email", value: EMAIL, href: `mailto:${EMAIL}` },
@@ -27,33 +24,42 @@ export default function Contact() {
   const formRef = useRef(null);
   const [status, setStatus] = useState({ loading: false, success: null, error: null });
 
-  const sendEmail = (e) => {
+  const sendEmail = async (e) => {
     e.preventDefault();
     const form = formRef.current;
-
-    if (!emailJsConfigured) {
-      const data = new FormData(form);
-      const subject = encodeURIComponent(`Portfolio enquiry from ${data.get("user_name")}`);
-      const body = encodeURIComponent(`${data.get("message")}\n\n${data.get("user_name")} <${data.get("user_email")}>`);
-      window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
-      return;
-    }
+    const data = new FormData(form);
 
     setStatus({ loading: true, success: null, error: null });
-    emailjs
-      .sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, form, { publicKey: EMAILJS_PUBLIC_KEY })
-      .then(() => {
-        setStatus({ loading: false, success: "Thanks, your message has been sent.", error: null });
-        form.reset();
-      })
-      .catch((err) => {
-        console.error(err);
-        setStatus({
-          loading: false,
-          success: null,
-          error: `Sorry, the message could not be sent. Please email ${EMAIL} directly.`,
-        });
+    try {
+      const response = await fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: data.get("user_name"),
+          email: data.get("user_email"),
+          message: data.get("message"),
+          _replyto: data.get("user_email"),
+          _subject: `Portfolio enquiry from ${data.get("user_name")}`,
+          _template: "table",
+          _honey: data.get("_honey"),
+        }),
       });
+      const result = await response.json();
+      // FormSubmit reports failures (such as a form that isn't activated yet)
+      // in the body, with success as the string "true" or "false".
+      if (!response.ok || String(result.success) !== "true") {
+        throw new Error(result.message || `FormSubmit returned ${response.status}`);
+      }
+      setStatus({ loading: false, success: "Thanks, your message has been sent.", error: null });
+      form.reset();
+    } catch (err) {
+      console.error(err);
+      setStatus({
+        loading: false,
+        success: null,
+        error: `Sorry, the message could not be sent. Please email ${EMAIL} directly.`,
+      });
+    }
   };
 
   return (
@@ -112,6 +118,9 @@ export default function Contact() {
             <textarea id="message" name="message" rows="5" required placeholder="How can I help?" className={`${inputClass} resize-none`} />
           </div>
 
+          {/* Honeypot: hidden from people, filled in by spam bots. */}
+          <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+
           <button
             type="submit"
             disabled={status.loading}
@@ -120,8 +129,8 @@ export default function Contact() {
             <Send size={16} /> {status.loading ? "Sending..." : "Send message"}
           </button>
 
-          {status.success && <p className="text-sm font-medium text-emerald-600">{status.success}</p>}
-          {status.error && <p className="text-sm font-medium text-red-600">{status.error}</p>}
+          {status.success && <p role="status" className="text-sm font-medium text-emerald-600">{status.success}</p>}
+          {status.error && <p role="alert" className="text-sm font-medium text-red-600">{status.error}</p>}
         </motion.form>
       </div>
     </section>

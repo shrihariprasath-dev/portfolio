@@ -8,7 +8,7 @@ node_modules/
 /dist
 /build
 
-# Local environment variables (CRITICAL FOR EMAILJS SAFETY)
+# Local environment variables
 .env
 .env.local
 .env.development.local

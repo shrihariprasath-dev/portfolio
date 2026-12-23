@@ -23,5 +23,8 @@ top of its component in `src/components/`.
 
 ## Contact form
 
-Copy `.env.example` to `.env` and fill in the EmailJS keys to send messages
-through EmailJS. Without them, the form opens the visitor's mail client.
+The form sends messages to `EMAIL` in `src/components/contact/Contact.jsx`
+through [FormSubmit](https://formsubmit.co), with no keys or account. The first
+submission from the live site makes FormSubmit email that address an activation
+link; messages are delivered only after it is clicked. Changing the address
+means activating again.

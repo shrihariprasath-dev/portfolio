@@ -13,7 +13,7 @@ export const CAREER = [
       title: "Engineer Design → Senior Engineer, Embedded System Design (R&D)",
       org: "SS Systems · Coimbatore",
       period: "Jun 2013 – Mar 2019",
-      detail: "Analog circuit and PCB design (Autodesk EAGLE), embedded software for power electronics and IoT (MQTT) products.",
+      detail: "Smart solar UPS, MPPT charger and online UPS products; IoT monitoring and control for UPS fleets (MQTT).",
     },
   },
   {
@@ -26,7 +26,7 @@ export const CAREER = [
       title: "Embedded Software Lead",
       org: "UST Global Technologies · Coimbatore",
       period: "Mar 2019 – Jan 2022",
-      detail: "Automotive platform software components, releases and baselines, DevOps and CI/CD.",
+      detail: "EPS platform software components, releases and baselines; automated CI/CD pipeline with Bitbucket and Jenkins.",
     },
   },
   {
@@ -36,9 +36,9 @@ export const CAREER = [
     marking: ["ZF TCI", "TECH LEAD"],
     label: "2022–2025 · ZF INDIA",
     info: {
-      title: "Technical Lead – Automotive Embedded Software",
+      title: "Technical Specialist → Technical Lead, Automotive Embedded Software",
       org: "ZF Technology Centre India · Hyderabad",
-      period: "Jan 2022 – Sep 2025",
+      period: "Jan 2022 – Sep 2025 · Tech Lead from Jan 2024",
       detail: "Integration across 4 EPS ECU platforms incl. Steer-by-Wire: AUTOSAR BSW, RTE/OS/NVM, secure bootloader.",
     },
   },
@@ -50,7 +50,7 @@ export const CAREER = [
     label: "2025–2026 · ZF KOREA",
     info: {
       title: "Software Technical Lead",
-      org: "ZF Overseas Inc. · Seoul",
+      org: "ZF Overseas Inc. · Seoul (onsite)",
       period: "Sep 2025 – Sep 2026",
       detail: "Steering ECU application software on AUTOSAR chassis platforms; technical interface across BSW, safety and cybersecurity teams.",
     },
@@ -64,7 +64,7 @@ export const CAREER = [
     main: true,
     info: {
       title: "Software Engineer Expert",
-      org: "ZF Overseas Inc. · Seoul",
+      org: "ZF Overseas Inc. · Seoul (onsite)",
       period: "Oct 2026 – Present",
       detail: "OEM software interface for Asia Pacific: ECU integration, Secure Boot, DV/PV and SOP readiness.",
     },

@@ -1,8 +1,10 @@
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef, useSyncExternalStore } from "react";
-import { Download, ArrowRight, MapPin } from "lucide-react";
-import HeroCanvas from "./HeroCanvas";
+import { lazy, Suspense, useRef, useSyncExternalStore } from "react";
+import { Download, MapPin, SlidersHorizontal } from "lucide-react";
 import myResume from "../../assets/Shrihariprasath_Basuvaiyan_CV_2026.pdf";
+
+// three.js is most of the bundle, so the text shows first and the board follows.
+const HeroCanvas = lazy(() => import("./HeroCanvas"));
 
 const focusAreas = ["AUTOSAR", "IoT", "ADAS", "SDV", "Electric Vehicles"];
 
@@ -85,7 +87,9 @@ export default function Hero() {
 
           {!isMdUp && (
             <div className="mt-8 -mx-6 h-[380px]" aria-hidden="true">
-              <HeroCanvas compact />
+              <Suspense fallback={null}>
+                <HeroCanvas compact />
+              </Suspense>
             </div>
           )}
 
@@ -98,10 +102,10 @@ export default function Hero() {
               <Download size={18} /> Download CV
             </a>
             <a
-              href="#contact"
+              href="#lab"
               className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/30 px-6 py-3 font-semibold text-white hover:bg-white/10 transition-colors"
             >
-              Get in touch <ArrowRight size={18} />
+              <SlidersHorizontal size={18} /> View demonstrations
             </a>
           </div>
 
@@ -122,7 +126,9 @@ export default function Hero() {
             className="flex h-[440px] lg:h-[540px] w-full items-center justify-center"
             aria-hidden="true"
           >
-            <HeroCanvas />
+            <Suspense fallback={null}>
+              <HeroCanvas />
+            </Suspense>
           </motion.div>
         )}
       </div>

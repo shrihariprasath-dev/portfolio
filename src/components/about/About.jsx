@@ -20,8 +20,8 @@ const highlights = [
   },
   {
     icon: GraduationCap,
-    title: "EV technology",
-    text: "PG Diploma in Electric Vehicles from CART, IIT Delhi.",
+    title: "EV & machine learning",
+    text: "PG Diploma in Electric Vehicles from CART, IIT Delhi, with project work in machine learning.",
   },
 ];
 
@@ -41,7 +41,8 @@ export default function About() {
           >
             <p>
               I am a <strong className="text-navy-900">Software Engineer Expert at ZF</strong> in
-              Seoul, South Korea. I am the primary software interface between the OEM customer
+              Seoul, South Korea, where I have been onsite with ZF Overseas since September 2025.
+              I am the primary software interface between the OEM customer
               and ZF&apos;s global software teams across Asia Pacific,
               owning ECU software integration, quality and release readiness.
             </p>
@@ -55,6 +56,11 @@ export default function About() {
               I specialise in platform-level software for deterministic, standards-compliant
               real-time ECUs, with strong command of AUTOSAR Basic Software configuration,
               including MCAL, complex drivers and service layers.
+            </p>
+            <p>
+              My career began in power electronics and embedded systems at SS Systems, where I
+              worked on smart solar UPS, MPPT charger and online UPS products and developed an IoT
+              system to monitor and control UPS fleets.
             </p>
             <p>
               I am keenly interested in where IoT, software-defined vehicles and smart-grid

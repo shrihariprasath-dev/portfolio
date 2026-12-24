@@ -1,4 +1,6 @@
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { Plus } from "lucide-react";
+import Section from "../common/Section";
 import SectionHeading from "../common/SectionHeading";
 
 const experiences = [
@@ -6,32 +8,36 @@ const experiences = [
     role: "Software Engineer Expert",
     company: "ZF Overseas Inc.",
     location: "Seoul, South Korea (onsite)",
-    year: "OCT 2026 – Present",
+    start: "2026",
+    period: "Oct 2026 – present",
+    summary: "The software interface between the OEM customer and ZF global teams.",
     highlights: [
       "Primary software interface between the OEM customer and ZF global software teams across Asia Pacific; own ECU software integration, quality and release readiness.",
       "Own ECU build, integration and baseline management across vehicle variants; integrate Secure Boot and Secure Application features to OEM cybersecurity requirements.",
       "Drive root-cause analysis of ECU and vehicle-level issues in support of design/product validation (DV/PV) and start-of-production (SOP) readiness; act as technical lead and SME for application engineers and cross-regional teams.",
       "Work within the application system engineering team in Korea on Column Drive, Belt Drive and software-defined vehicle (SDV) systems.",
     ],
-    tags: ["ECU Integration", "Release Readiness", "Secure Boot", "DV/PV", "SOP", "SDV"],
   },
   {
     role: "Software Technical Lead",
     company: "ZF Overseas Inc.",
     location: "Seoul, South Korea (onsite)",
-    year: "SEP 2025 – SEP 2026",
+    start: "2025",
+    period: "Sep 2025 – Sep 2026",
+    summary: "Application software delivery for steering ECUs.",
     highlights: [
       "Led application software development and delivery for steering ECUs on AUTOSAR-based chassis platforms; coordinated feature integration and reusable design across product variants.",
       "Acted as technical interface across application, BSW, integration, validation, safety and cybersecurity teams; supported customer design reviews, debugging and release planning.",
       "Ensured compliance with Automotive SPICE, ISO 26262 and ISO/SAE 21434 throughout the development life cycle.",
     ],
-    tags: ["AUTOSAR", "Steering ECU", "Chassis Platforms", "Technical Leadership"],
   },
   {
     role: "Technical Specialist → Technical Lead",
     company: "ZF Technology Centre India",
     location: "Hyderabad, India",
-    year: "JAN 2022 – SEP 2025",
+    start: "2022",
+    period: "Jan 2022 – Sep 2025",
+    summary: "Software integration across four EPS platforms.",
     progression: [
       { title: "Technical Lead – Automotive Embedded Software", period: "Jan 2024 – Sep 2025" },
       { title: "Technical Specialist", period: "Jan 2022 – Dec 2023" },
@@ -42,25 +48,27 @@ const experiences = [
       "Supported EPS programs for leading global OEMs and resolved OEM-reported software issues.",
       "Coordinated the team's project activities and provided technical support for debugging.",
     ],
-    tags: ["EPS", "Steer-by-Wire", "AUTOSAR BSW", "RTE / OS / NVM", "Secure Bootloader"],
   },
   {
     role: "Embedded Software Lead",
     company: "UST Global Technologies",
     location: "Coimbatore, India",
-    year: "MAR 2019 – JAN 2022",
+    start: "2019",
+    period: "Mar 2019 – Jan 2022",
+    summary: "EPS platform components and an automated CI/CD pipeline.",
     highlights: [
       "Developed and integrated platform software components (SWCs) for Electric Power Steering as a member of the platform team; managed component releases and baselines.",
       "Developed a fully automated CI/CD pipeline (2020 – 2021) with Bitbucket and Jenkins, including build configuration and nightly builds.",
       "Planned software integration and testing with project management and engineering teams.",
     ],
-    tags: ["EPS Platform", "SWC Development", "Release & Baseline", "Jenkins", "CI/CD"],
   },
   {
     role: "Engineer Design → Senior Engineer (R&D)",
     company: "SS Systems",
     location: "Coimbatore, India",
-    year: "JUN 2013 – MAR 2019",
+    start: "2013",
+    period: "Jun 2013 – Mar 2019",
+    summary: "Solar UPS, MPPT chargers and online UPS with IoT monitoring.",
     progression: [
       { title: "Senior Engineer – Embedded System Design (R&D)", period: "Jan 2016 – Mar 2019" },
       { title: "Engineer Design (R&D)", period: "Jun 2013 – Dec 2015" },
@@ -71,90 +79,84 @@ const experiences = [
       "Designed analog circuits and hardware modules (Autodesk EAGLE), built test setups and jigs, ran bench and unit testing, and produced verification reports.",
       "Research Scholar at Anna University, Chennai (hybrid, alongside SS Systems), Jan 2016 – Feb 2019.",
     ],
-    tags: ["Smart Solar UPS", "MPPT Charger", "Online UPS", "IoT / MQTT", "Autodesk EAGLE"],
   },
 ];
 
 export default function Experience() {
+  const [openStart, setOpenStart] = useState(experiences[0].start);
+
   return (
-    <section id="experience" className="relative bg-white text-navy-900 py-24 md:py-32">
-      <div className="max-w-6xl mx-auto px-6 md:px-10">
-        <SectionHeading
-          eyebrow="Experience"
-          title="13+ years, from R&D to OEM delivery"
-          intro="Production ECU software for global OEMs, from power electronics and IoT products to steering ECUs at ZF."
-        />
+    <Section id="experience" tone="white">
+      <SectionHeading
+        title="From R&D bench to OEM delivery"
+        intro="Five positions since 2013, each closer to the vehicle. Select one to read the detail."
+      />
 
-        <ol className="relative border-l-2 border-navy-100 ml-2 md:ml-3">
-          {experiences.map((exp, i) => (
-            <motion.li
-              key={exp.year}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.5 }}
-              className="relative pl-8 md:pl-12 pb-12 last:pb-0"
-            >
+      <ol className="relative">
+        {/* The trace that joins the positions */}
+        <span className="absolute bottom-10 left-[9px] top-10 w-[3px] rounded bg-navy-100 md:left-[11px]" aria-hidden="true" />
+        {experiences.map((exp) => {
+          const open = exp.start === openStart;
+          return (
+            <li key={exp.start} className="relative pl-10 md:pl-16">
               <span
-                className={`absolute -left-[9px] top-2 h-4 w-4 rounded-full border-4 border-white ${
-                  i === 0 ? "bg-accent ring-4 ring-accent/20" : "bg-navy-900"
+                className={`absolute left-0 top-9 h-[21px] w-[21px] rounded-full border-4 transition-colors md:top-12 md:h-[25px] md:w-[25px] ${
+                  open ? "border-accent bg-white shadow-[0_0_0_6px_rgba(79,140,255,0.18)]" : "border-navy-200 bg-white"
                 }`}
+                aria-hidden="true"
               />
-
-              <div className="rounded-2xl border border-navy-100 bg-white p-6 md:p-8 shadow-sm hover:shadow-xl hover:shadow-navy-900/5 hover:border-navy-200 transition-all">
-                <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-2">
-                  <div>
-                    <h3 className="font-display text-xl md:text-2xl font-bold text-navy-900">{exp.role}</h3>
-                    <p className="mt-1 font-medium text-navy-700">
-                      {exp.company}
-                      <span className="text-slate-500 font-normal"> · {exp.location}</span>
-                    </p>
-                  </div>
+              <h3>
+                <button
+                  type="button"
+                  aria-expanded={open}
+                  aria-controls={`role-${exp.start}`}
+                  onClick={() => setOpenStart(open ? null : exp.start)}
+                  className="group grid w-full grid-cols-[1fr_auto] items-start gap-x-6 border-b border-navy-100 py-7 text-left md:grid-cols-[10rem_1fr_auto] md:py-9"
+                >
                   <span
-                    className={`shrink-0 self-start rounded-full px-3 py-1 text-xs font-semibold tracking-wide ${
-                      i === 0 ? "bg-navy-900 text-white" : "bg-navy-50 text-navy-700"
+                    className={`font-display col-span-2 text-4xl font-extrabold leading-none transition-colors md:col-span-1 md:text-5xl ${
+                      open ? "text-accent" : "text-navy-200 group-hover:text-navy-400"
                     }`}
                   >
-                    {exp.year}
+                    {exp.start}
                   </span>
-                </div>
-
-
-                {exp.progression && (
-                  <ul className="mt-4 space-y-1.5 border-l-2 border-navy-100 pl-4">
+                  <span className="mt-3 md:mt-0">
+                    <span className="font-display block text-xl font-bold leading-tight text-navy-900 md:text-3xl">{exp.role}</span>
+                    <span className="mt-1.5 block font-medium text-navy-700">
+                      {exp.company}, {exp.location}
+                    </span>
+                    <span className="mt-1 block text-slate-600">{exp.summary}</span>
+                  </span>
+                  <Plus
+                    size={26}
+                    className={`mt-3 text-navy-700 transition-transform duration-300 md:mt-1 ${open ? "rotate-45" : ""}`}
+                    aria-hidden="true"
+                  />
+                </button>
+              </h3>
+              <div id={`role-${exp.start}`} hidden={!open} className="pb-10 pt-6 md:pl-[11.5rem] md:pr-12">
+                {exp.progression ? (
+                  <ul className="mb-5 space-y-1 text-navy-900">
                     {exp.progression.map((step) => (
-                      <li key={step.title} className="text-sm text-slate-600">
-                        <span className="font-semibold text-navy-800">{step.title}</span>
-                        <span className="text-slate-500"> · {step.period}</span>
+                      <li key={step.title}>
+                        <span className="font-semibold">{step.title}</span>
+                        <span className="block text-slate-600 md:inline"> {step.period}</span>
                       </li>
                     ))}
                   </ul>
+                ) : (
+                  <p className="mb-5 font-semibold text-navy-900">{exp.period}</p>
                 )}
-
-                <ul className="mt-5 space-y-2.5 text-slate-700 leading-7">
+                <ul className="max-w-3xl list-disc space-y-3 pl-5 leading-7 text-slate-700 marker:text-accent">
                   {exp.highlights.map((item) => (
-                    <li key={item} className="flex gap-3">
-                      <span className="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-navy-700" />
-                      <span>{item}</span>
-                    </li>
+                    <li key={item}>{item}</li>
                   ))}
                 </ul>
-
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {exp.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-md bg-navy-50 border border-navy-100 px-2.5 py-1 text-xs font-medium text-navy-700"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
               </div>
-            </motion.li>
-          ))}
-        </ol>
-      </div>
-    </section>
+            </li>
+          );
+        })}
+      </ol>
+    </Section>
   );
 }

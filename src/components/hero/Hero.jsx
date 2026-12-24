@@ -1,136 +1,130 @@
-import { motion, useScroll, useTransform } from "framer-motion";
-import { lazy, Suspense, useRef, useSyncExternalStore } from "react";
-import { Download, MapPin, SlidersHorizontal } from "lucide-react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { useInView, useReducedMotion } from "framer-motion";
+import { ArrowDown, Download } from "lucide-react";
+import { STOPS } from "./stops";
 import myResume from "../../assets/Shrihariprasath_Basuvaiyan_CV_2026.pdf";
 
 // three.js is most of the bundle, so the text shows first and the board follows.
 const HeroCanvas = lazy(() => import("./HeroCanvas"));
 
-const focusAreas = ["AUTOSAR", "IoT", "ADAS", "SDV", "Electric Vehicles"];
-
-const stats = [
-  { value: "13+", label: "Years experience" },
-  { value: "7+", label: "Years in active safety ECUs" },
-  { value: "4", label: "EPS ECU platforms" },
-];
-
-// Only one WebGL canvas is mounted at a time: a compact board inside the text
-// column on phones, the full-size board in its own column from md up.
-const MD_QUERY = "(min-width: 768px)";
-function subscribeMd(cb) {
-  const mql = window.matchMedia(MD_QUERY);
-  mql.addEventListener("change", cb);
-  return () => mql.removeEventListener("change", cb);
-}
-const useIsMdUp = () =>
-  useSyncExternalStore(subscribeMd, () => window.matchMedia(MD_QUERY).matches, () => true);
+const STOP_MS = 4200;
 
 export default function Hero() {
-  const isMdUp = useIsMdUp();
-  const containerRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end start"],
-  });
-  const textY = useTransform(scrollYProgress, [0, 1], ["0%", "25%"]);
-  const canvasOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
+  const reducedMotion = useReducedMotion();
+  const [stop, setStop] = useState(0);
+  const [inspected, setInspected] = useState(null); // details of the hovered board part
+  const [touring, setTouring] = useState(!reducedMotion);
+  const ref = useRef(null);
+  const listRef = useRef(null);
+  const running = useInView(ref, { amount: 0.3 }) && touring;
+
+  useEffect(() => {
+    if (!running) return undefined;
+    const timer = setInterval(() => setStop((s) => (s + 1) % STOPS.length), STOP_MS);
+    return () => clearInterval(timer);
+  }, [running]);
+
+  // On phones the list scrolls sideways; keep the current stop in view.
+  useEffect(() => {
+    const list = listRef.current;
+    const item = list?.children[stop];
+    if (item) list.scrollTo({ left: item.offsetLeft - 24, behavior: reducedMotion ? "auto" : "smooth" });
+  }, [stop, reducedMotion]);
+
+  const { part, text, demo, action = "See it working" } = STOPS[stop];
 
   return (
     <section
       id="top"
-      ref={containerRef}
-      className="relative min-h-screen overflow-hidden bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-white"
+      ref={ref}
+      className="relative flex min-h-svh flex-col overflow-hidden bg-navy-950 pb-16 pt-24 text-white md:pb-24 md:pt-32"
     >
-      <div className="absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_75%)]" />
-      <div className="absolute -top-40 -right-40 h-[520px] w-[520px] rounded-full bg-accent/20 blur-[140px]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_72%_42%,#1d4596_0%,#0d2350_42%,transparent_78%)]" />
 
-      <div className="relative max-w-7xl mx-auto px-6 md:px-10 pt-32 pb-20 md:pt-40 grid lg:grid-cols-[1fr_1.1fr] gap-8 items-center min-h-screen">
-        <motion.div
-          style={{ y: textY }}
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-1.5 text-xs md:text-sm text-navy-100 backdrop-blur">
-            <span className="h-2 w-2 rounded-full bg-emerald-400" />
-            Software Engineer Expert at ZF
-            <span className="text-navy-300">·</span>
-            <MapPin size={14} className="text-navy-300" /> Seoul
-          </div>
-
-          <h1 className="font-display mt-6 text-4xl sm:text-5xl md:text-7xl font-extrabold leading-[1.05] tracking-tight">
+      <div className="pointer-events-none relative z-10 mx-auto w-full max-w-7xl px-6 md:flex md:flex-1 md:flex-col md:justify-center md:px-10">
+        <div className="hero-rise md:max-w-[46%]">
+          <h1 className="font-display text-[clamp(2rem,9.4vw,3rem)] font-extrabold leading-[0.98] md:text-[3.2rem] lg:text-[4rem] xl:text-[4.4rem]">
             Shrihariprasath
-            <span className="block text-navy-200">Basuvaiyan</span>
+            <span className="block text-accent-light">Basuvaiyan</span>
           </h1>
-
-          <p className="mt-4 text-sm md:text-base font-semibold uppercase tracking-[0.18em] text-accent-light">
-            Embedded Software Engineer
+          <p className="mt-4 text-balance text-xl font-medium leading-snug text-white md:mt-6 md:max-w-lg md:text-2xl xl:text-3xl">
+            From the power stage to the steering wheel, and on to{" "}
+            <span className="whitespace-nowrap">Edge AI-enabled</span> EV systems.
           </p>
-
-          <p className="mt-6 max-w-xl text-base md:text-lg leading-relaxed text-navy-100">
-            13+ years building safety-critical automotive ECU software, specialising
-            in <strong className="text-white font-semibold">AUTOSAR BSW &amp; MCAL</strong>,{" "}
-            <strong className="text-white font-semibold">Secure Boot</strong> and platform
-            software for steering, brake and vehicle motion control systems.
+          <p className="mt-4 hidden max-w-md text-lg leading-relaxed text-navy-100 md:block">
+            Software Engineer Expert at ZF in Seoul, with 13+ years in embedded systems, from solar power electronics to
+            safety-critical vehicle software.
           </p>
+        </div>
+      </div>
 
-          <div className="mt-6 flex flex-wrap gap-2">
-            {focusAreas.map((area) => (
-              <span
-                key={area}
-                className="rounded-md border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-navy-100"
-              >
-                {area}
+      <div className="relative h-[17rem] w-full shrink-0 sm:h-[24rem] md:absolute md:inset-0 md:h-full" aria-hidden="true">
+        <Suspense fallback={null}>
+          <HeroCanvas focus={part} onInspect={setInspected} />
+        </Suspense>
+      </div>
+
+      {/* Keep the text readable where the board runs behind it */}
+      <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-[58%] bg-gradient-to-r from-navy-950 from-55% to-transparent md:block" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-80 bg-gradient-to-t from-navy-950 from-55% to-transparent md:block" />
+
+      <div className="relative z-10 mx-auto w-full max-w-7xl md:px-10">
+        <div
+          ref={listRef}
+          role="group"
+          aria-label="Areas of expertise"
+          className="relative flex gap-5 overflow-x-auto px-6 [scrollbar-width:none] md:px-0 lg:grid lg:grid-cols-8"
+        >
+          {STOPS.map(({ part: id, label }, i) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={i === stop}
+              onClick={() => {
+                setTouring(false);
+                setStop(i);
+              }}
+              className={`flex shrink-0 flex-col items-start pb-1 pt-3 text-left text-base font-semibold transition-colors ${
+                i === stop ? "text-white" : "text-navy-200 hover:text-white"
+              }`}
+            >
+              <span className="mb-3 block h-0.5 w-full min-w-20 overflow-hidden rounded bg-white/20">
+                {i === stop && <span key={`${stop}${running}`} className={`block h-full bg-accent-light ${running ? "hero-progress" : ""}`} />}
               </span>
-            ))}
-          </div>
+              {label}
+            </button>
+          ))}
+        </div>
 
-          {!isMdUp && (
-            <div className="mt-8 -mx-6 h-[380px]" aria-hidden="true">
-              <Suspense fallback={null}>
-                <HeroCanvas compact />
-              </Suspense>
-            </div>
-          )}
-
-          <div className="mt-9 flex flex-col sm:flex-row gap-3">
+        <div className="mt-3 px-6 md:mt-5 md:flex md:items-center md:justify-between md:gap-10 md:px-0">
+          <p className="min-h-12 text-base leading-6 text-navy-100 md:min-h-0 md:text-lg">
+            {inspected ? (
+              [inspected.title, inspected.org, inspected.period].filter(Boolean).join(", ")
+            ) : (
+              <>
+                {text}{" "}
+                <a href={demo} className="whitespace-nowrap font-semibold text-white underline decoration-accent decoration-2 underline-offset-4">
+                  {action}
+                </a>
+              </>
+            )}
+          </p>
+          <div className="mt-5 flex shrink-0 gap-3 md:mt-0">
+            <a
+              href="#lab"
+              className="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white px-6 py-3.5 font-semibold text-navy-900 transition-colors hover:bg-navy-100"
+            >
+              Explore my work <ArrowDown size={18} />
+            </a>
             <a
               href={myResume}
               download="Shrihariprasath_Basuvaiyan_CV_2026.pdf"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 font-semibold text-navy-900 shadow-lg shadow-navy-950/40 hover:bg-navy-100 transition-colors"
+              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/40 px-6 py-3.5 font-semibold text-white transition-colors hover:bg-white/10"
             >
-              <Download size={18} /> Download CV
-            </a>
-            <a
-              href="#lab"
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/30 px-6 py-3 font-semibold text-white hover:bg-white/10 transition-colors"
-            >
-              <SlidersHorizontal size={18} /> View demonstrations
+              <Download size={18} /> CV
             </a>
           </div>
-
-          <dl className="mt-12 grid grid-cols-3 gap-4 max-w-lg border-t border-white/10 pt-8">
-            {stats.map((s) => (
-              <div key={s.label}>
-                <dt className="sr-only">{s.label}</dt>
-                <dd className="font-display text-3xl md:text-4xl font-extrabold text-white">{s.value}</dd>
-                <p className="mt-1 text-xs md:text-sm text-navy-200 leading-snug">{s.label}</p>
-              </div>
-            ))}
-          </dl>
-        </motion.div>
-
-        {isMdUp && (
-          <motion.div
-            style={{ opacity: canvasOpacity }}
-            className="flex h-[440px] lg:h-[540px] w-full items-center justify-center"
-            aria-hidden="true"
-          >
-            <Suspense fallback={null}>
-              <HeroCanvas />
-            </Suspense>
-          </motion.div>
-        )}
+        </div>
       </div>
     </section>
   );

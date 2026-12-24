@@ -3,13 +3,12 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 
 const links = [
-  { label: "About", href: "#about" },
   { label: "Lab", href: "#lab" },
-  { label: "Skills", href: "#skills" },
+  { label: "About", href: "#about" },
+  { label: "Work", href: "#projects" },
   { label: "Experience", href: "#experience" },
-  { label: "Programs", href: "#projects" },
+  { label: "Skills", href: "#skills" },
   { label: "Education", href: "#education" },
-  { label: "Contact", href: "#contact" },
 ];
 
 export default function Navbar() {
@@ -40,10 +39,10 @@ export default function Navbar() {
             SB
           </span>
           <span className="leading-tight">
-            <span className="font-display block text-base md:text-lg font-bold text-white tracking-wide">
+            <span className="font-display block text-base md:text-lg font-bold text-white">
               Shrihariprasath
             </span>
-            <span className="block text-[10px] md:text-[11px] text-navy-200 tracking-[0.2em] uppercase">
+            <span className="block text-sm text-navy-200">
               Software Engineer Expert
             </span>
           </span>
@@ -54,14 +53,14 @@ export default function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-navy-100 hover:text-white transition-colors"
+              className="font-medium text-navy-100 hover:text-white transition-colors"
             >
               {link.label}
             </a>
           ))}
           <a
             href="#contact"
-            className="text-sm font-semibold px-4 py-2 rounded-lg bg-white text-navy-900 hover:bg-navy-100 transition-colors"
+            className="font-semibold px-5 py-2.5 rounded-full bg-white text-navy-900 hover:bg-navy-100 transition-colors"
           >
             Get in touch
           </a>
@@ -97,6 +96,9 @@ export default function Navbar() {
                   {link.label}
                 </a>
               ))}
+              <a href="#contact" onClick={() => setOpen(false)} className="text-white text-lg font-medium hover:text-accent-light transition-colors">
+                Contact
+              </a>
             </div>
           </motion.div>
         )}

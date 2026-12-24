@@ -9,5 +9,5 @@ export const STOPS = [
   { part: "U7", label: "Secure Boot", text: "Secure Boot and Secure Application features to ISO/SAE 21434.", demo: "#lab-boot" },
   { part: "U10", label: "Vehicle networks", text: "CAN, CAN FD and FlexRay, analysed with CANoe, CANalyzer and CANape.", demo: "#lab-can" },
   { part: "U5", label: "SDV", text: "Software-defined vehicle systems, part of my current work in Korea.", demo: "#lab-sdv" },
-  { part: "E1", label: "EV design", text: "EV systems design under CART, IIT Delhi, from battery and inverter to motor and charging.", demo: "#ev", action: "Explore the car" },
+  { part: "E1", label: "EV design", text: "EV systems design as a postgraduate student under CART, IIT Delhi.", demo: "#ev", action: "Explore the car" },
 ];

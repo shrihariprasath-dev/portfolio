@@ -7,11 +7,12 @@ import {
   Layers,
   Wrench,
   GitBranch,
+  Zap,
   ShieldCheck,
   Car,
 } from "lucide-react";
 
-// Skill groups follow the "Technical Skills" section of the CV.
+// Skill groups follow the "Technical Skills" section of the CV, plus power electronics from SS Systems.
 // RTOS sits with AUTOSAR & Platform (beside OS): it is an operating system, not a language.
 const skillGroups = [
   {
@@ -59,6 +60,11 @@ const skillGroups = [
     items: ["Renesas RH850", "Infineon AURIX TC2xx / TC3xx", "STM32", "PIC"],
   },
   {
+    title: "Power Electronics & IoT",
+    icon: Zap,
+    items: ["Smart Solar UPS", "MPPT Charger", "Online UPS", "Analog Circuit Design", "IoT Fleet Monitoring"],
+  },
+  {
     title: "Tools",
     icon: Wrench,
     items: [
@@ -69,6 +75,8 @@ const skillGroups = [
       "Lauterbach Trace32",
       "UDE",
       "IBM Rhapsody",
+      "Enterprise Architect",
+      "dSPACE SystemDesk",
       "GHS",
       "TASKING",
       "Autodesk EAGLE",
@@ -85,6 +93,7 @@ const skillGroups = [
       "Jira",
       "IBM DOORS",
       "ClearCase",
+      "ClearQuest",
       "PTC Integrity",
       "Agile / SAFe",
       "V-Model",
@@ -147,7 +156,7 @@ export default function Skills() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-80px" }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
         >
           {skillGroups.map((group) => (
             <SkillCard key={group.title} group={group} />

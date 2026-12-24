@@ -58,6 +58,11 @@ export default function About() {
               including MCAL, complex drivers and service layers.
             </p>
             <p>
+              My career began in power electronics and embedded systems at SS Systems, where I
+              worked on smart solar UPS, MPPT charger and online UPS products and developed an IoT
+              system to monitor and control UPS fleets.
+            </p>
+            <p>
               I am keenly interested in where IoT, software-defined vehicles and smart-grid
               platforms meet embedded software.
             </p>

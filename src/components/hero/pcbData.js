@@ -13,7 +13,7 @@ export const CAREER = [
       title: "Engineer Design → Senior Engineer, Embedded System Design (R&D)",
       org: "SS Systems · Coimbatore",
       period: "Jun 2013 – Mar 2019",
-      detail: "Analog circuit and PCB design (Autodesk EAGLE), embedded software for power electronics and IoT (MQTT) products.",
+      detail: "Smart solar UPS, MPPT charger and online UPS products; IoT monitoring and control for UPS fleets (MQTT).",
     },
   },
   {
@@ -26,7 +26,7 @@ export const CAREER = [
       title: "Embedded Software Lead",
       org: "UST Global Technologies · Coimbatore",
       period: "Mar 2019 – Jan 2022",
-      detail: "Automotive platform software components, releases and baselines, DevOps and CI/CD.",
+      detail: "EPS platform software components, releases and baselines; automated CI/CD pipeline with Bitbucket and Jenkins.",
     },
   },
   {

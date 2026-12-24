@@ -11,8 +11,9 @@ const experiences = [
       "Primary software interface between the OEM customer and ZF global software teams across Asia Pacific; own ECU software integration, quality and release readiness.",
       "Own ECU build, integration and baseline management across vehicle variants; integrate Secure Boot and Secure Application features to OEM cybersecurity requirements.",
       "Drive root-cause analysis of ECU and vehicle-level issues in support of design/product validation (DV/PV) and start-of-production (SOP) readiness; act as technical lead and SME for application engineers and cross-regional teams.",
+      "Work within the application system engineering team in Korea on Column Drive, Belt Drive and software-defined vehicle (SDV) systems.",
     ],
-    tags: ["ECU Integration", "Release Readiness", "Secure Boot", "DV/PV", "SOP"],
+    tags: ["ECU Integration", "Release Readiness", "Secure Boot", "DV/PV", "SOP", "SDV"],
   },
   {
     role: "Software Technical Lead",
@@ -22,6 +23,7 @@ const experiences = [
     highlights: [
       "Led application software development and delivery for steering ECUs on AUTOSAR-based chassis platforms; coordinated feature integration and reusable design across product variants.",
       "Acted as technical interface across application, BSW, integration, validation, safety and cybersecurity teams; supported customer design reviews, debugging and release planning.",
+      "Ensured compliance with Automotive SPICE, ISO 26262 and ISO/SAE 21434 throughout the development life cycle.",
     ],
     tags: ["AUTOSAR", "Steering ECU", "Chassis Platforms", "Technical Leadership"],
   },
@@ -37,7 +39,8 @@ const experiences = [
     highlights: [
       "Integrated application software, AUTOSAR BSW and low-level drivers across 4 Electric Power Steering (EPS) ECU platforms: Column Drive, Belt Drive, Dual Pinion and Steer-by-Wire.",
       "Configured AUTOSAR ECU models and generated RTE, OS and NVM artifacts; updated build configurations and linker scripts; integrated secure bootloader and cybersecurity features.",
-      "Resolved OEM-reported software issues across Asia Pacific programs.",
+      "Supported EPS programs for leading global OEMs and resolved OEM-reported software issues.",
+      "Coordinated the team's project activities and provided technical support for debugging.",
     ],
     tags: ["EPS", "Steer-by-Wire", "AUTOSAR BSW", "RTE / OS / NVM", "Secure Bootloader"],
   },
@@ -47,32 +50,28 @@ const experiences = [
     location: "Coimbatore, India",
     year: "MAR 2019 – JAN 2022",
     highlights: [
-      "Developed and integrated embedded components for automotive platform software; managed component releases and baselines.",
-      "Contributed to DevOps and CI/CD to improve build reliability; planned integration and testing with project management and engineering teams.",
+      "Developed and integrated platform software components (SWCs) for Electric Power Steering as a member of the platform team; managed component releases and baselines.",
+      "Developed a fully automated CI/CD pipeline (2020 – 2021) with Bitbucket and Jenkins, including build configuration and nightly builds.",
+      "Planned software integration and testing with project management and engineering teams.",
     ],
-    tags: ["Platform Software", "Release & Baseline", "DevOps", "CI/CD"],
+    tags: ["EPS Platform", "SWC Development", "Release & Baseline", "Jenkins", "CI/CD"],
   },
   {
-    role: "Senior Engineer – Embedded System Design (R&D)",
+    role: "Engineer Design → Senior Engineer (R&D)",
     company: "SS Systems",
     location: "Coimbatore, India",
-    year: "JAN 2016 – MAR 2019",
+    year: "JUN 2013 – MAR 2019",
+    progression: [
+      { title: "Senior Engineer – Embedded System Design (R&D)", period: "Jan 2016 – Mar 2019" },
+      { title: "Engineer Design (R&D)", period: "Jun 2013 – Dec 2015" },
+    ],
     highlights: [
-      "Designed, programmed, tested and debugged embedded software for industrial power electronics and IoT products (MQTT), from requirements analysis through hardware/software architecture and delivery.",
-      "Built test setups and jigs, ran bench and unit testing, and produced verification reports.",
+      "Worked on smart solar UPS, MPPT charger and online UPS products, from requirements analysis and hardware/software architecture through to delivery.",
+      "Developed an IoT-based fleet monitoring and control system for online UPS installations.",
+      "Designed analog circuits and hardware modules (Autodesk EAGLE), built test setups and jigs, ran bench and unit testing, and produced verification reports.",
       "Research Scholar at Anna University, Chennai (hybrid, alongside SS Systems), Jan 2016 – Feb 2019.",
     ],
-    tags: ["Power Electronics", "IoT", "MQTT", "HW/SW Architecture"],
-  },
-  {
-    role: "Engineer Design (R&D)",
-    company: "SS Systems",
-    location: "Coimbatore, India",
-    year: "JUN 2013 – DEC 2015",
-    highlights: [
-      "Designed and developed software and hardware modules (analog circuit design, Autodesk EAGLE) for industrial and IoT products.",
-    ],
-    tags: ["Embedded Software", "Analog Design", "Autodesk EAGLE"],
+    tags: ["Smart Solar UPS", "MPPT Charger", "Online UPS", "IoT / MQTT", "Autodesk EAGLE"],
   },
 ];
 
@@ -83,7 +82,7 @@ export default function Experience() {
         <SectionHeading
           eyebrow="Experience"
           title="14+ years, from R&D to OEM delivery"
-          intro="Production ECU software for global OEMs, from industrial IoT products to steering ECUs at ZF."
+          intro="Production ECU software for global OEMs, from power electronics and IoT products to steering ECUs at ZF."
         />
 
         <ol className="relative border-l-2 border-navy-100 ml-2 md:ml-3">

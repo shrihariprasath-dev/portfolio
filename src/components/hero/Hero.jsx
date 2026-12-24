@@ -105,7 +105,7 @@ export default function Hero() {
               href="#lab"
               className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/30 px-6 py-3 font-semibold text-white hover:bg-white/10 transition-colors"
             >
-              <SlidersHorizontal size={18} /> Try the interactive lab
+              <SlidersHorizontal size={18} /> View demonstrations
             </a>
           </div>
 

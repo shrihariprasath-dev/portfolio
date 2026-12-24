@@ -68,8 +68,8 @@ export default function Contact() {
         <div>
           <SectionHeading
             eyebrow="Contact"
-            title="Let's build reliable vehicle software"
-            intro="Open to conversations about automotive embedded software, AUTOSAR platforms, SDV and EV programs."
+            title="Professional enquiries"
+            intro="I welcome enquiries about automotive embedded software, AUTOSAR platforms, software-defined vehicles and electric vehicle programs."
           />
           <div className="space-y-3">
             {contactItems.map(({ icon: Icon, label, value, href, external }) => (

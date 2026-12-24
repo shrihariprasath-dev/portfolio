@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
-import { Car, Radar, Globe, BatteryCharging, PlugZap, Layers } from "lucide-react";
+import { BrainCircuit, Car, Radar, ShieldCheck, Globe, BatteryCharging, PlugZap, Layers } from "lucide-react";
 
-// Focus areas named in the CV headline and summary.
+// Focus areas named in the CVs.
 const interestsData = [
   { name: "Software-Defined Vehicles", icon: Car },
   { name: "Electric Vehicle Technology", icon: BatteryCharging },
@@ -9,6 +9,8 @@ const interestsData = [
   { name: "Internet of Things", icon: Globe },
   { name: "Smart-Grid Platforms", icon: PlugZap },
   { name: "Adaptive AUTOSAR", icon: Layers },
+  { name: "Artificial Intelligence", icon: BrainCircuit },
+  { name: "Cybersecurity", icon: ShieldCheck },
 ];
 
 export default function Interests() {
@@ -19,7 +21,7 @@ export default function Interests() {
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent-light">Looking ahead</p>
           <h2 className="font-display mt-2 text-2xl md:text-3xl font-extrabold text-white">Areas of interest</h2>
         </div>
-        <div className="grid flex-1 grid-cols-2 md:grid-cols-3 gap-3">
+        <div className="grid flex-1 grid-cols-2 md:grid-cols-4 gap-3">
           {interestsData.map(({ name, icon: Icon }, idx) => (
             <motion.div
               key={name}

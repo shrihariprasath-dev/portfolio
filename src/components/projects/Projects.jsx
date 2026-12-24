@@ -29,7 +29,7 @@ const projects = [
     org: "ZF",
     description:
       "Application software development, ECU integration, baselines and release readiness for steering ECUs on AUTOSAR-based chassis platforms, through DV/PV validation to SOP.",
-    demo: { href: "#lab-autosar", label: "Trace a signal through the software" },
+    demo: { href: "#lab-autosar", label: "View the signal flow" },
     tags: ["AUTOSAR", "Steering ECU", "DV/PV", "SOP Readiness"],
     renderGraphic: () => (
       <div className="w-full h-full bg-navy-950 p-6 flex flex-col justify-center space-y-2 font-mono text-[10px] tracking-wider select-none">
@@ -49,7 +49,7 @@ const projects = [
     org: "ZF",
     description:
       "Integrated application software, AUTOSAR BSW and low-level drivers across 4 EPS ECU platforms (Column Drive, Belt Drive, Dual Pinion, Steer-by-Wire) and resolved OEM-reported software issues.",
-    demo: { href: "#lab-steering", label: "Try the four steering types" },
+    demo: { href: "#lab-steering", label: "Compare the four steering types" },
     tags: ["EPS", "Steer-by-Wire", "RTE / OS / NVM", "Linker Scripts"],
     renderGraphic: () => (
       <div className="w-full h-full bg-navy-950 p-6 flex flex-col justify-center gap-3 font-mono text-[10px] select-none">
@@ -74,7 +74,7 @@ const projects = [
     org: "ZF",
     description:
       "Integrated the secure bootloader, Secure Boot and Secure Application features into ECU software to OEM cybersecurity requirements, in line with ISO/SAE 21434.",
-    demo: { href: "#lab-boot", label: "Tamper with an ECU" },
+    demo: { href: "#lab-boot", label: "View the chain of trust" },
     tags: ["Secure Boot", "ISO/SAE 21434", "Bootloader", "ECU Security"],
     renderGraphic: () => (
       <div className="w-full h-full bg-navy-950 flex flex-col items-center justify-center space-y-3 p-4 font-mono text-[10px] select-none">
@@ -113,11 +113,12 @@ const projects = [
     ),
   },
   {
-    title: "Platform Foundation Software & CI/CD",
+    title: "EPS Platform Software & CI/CD",
     org: "UST Global",
     description:
-      "Developed and integrated embedded components for automotive platform software, managed component releases and baselines, and contributed to DevOps and CI/CD to improve build reliability.",
-    tags: ["Integration", "Release & Baseline", "CI/CD", "Jenkins"],
+      "Developed and integrated platform software components for Electric Power Steering, and built a fully automated pipeline with build configuration and nightly builds.",
+    demo: { href: "#lab-pipeline", label: "Run the pipeline" },
+    tags: ["SWC", "Release & Baseline", "Bitbucket", "Jenkins"],
     renderGraphic: () => (
       <div className="w-full h-full bg-navy-950 p-6 flex items-center justify-center font-mono text-[10px] select-none">
         <div className="flex items-center justify-between w-full">
@@ -132,11 +133,12 @@ const projects = [
     ),
   },
   {
-    title: "Industrial Power Electronics & IoT",
+    title: "Solar UPS, MPPT & Fleet Monitoring",
     org: "SS Systems",
     description:
-      "Designed embedded software and hardware modules for industrial power electronics and IoT (MQTT) products, from requirements and architecture through bench testing, test jigs and delivery.",
-    tags: ["Embedded C", "MQTT", "Autodesk EAGLE", "HW/SW Design"],
+      "Worked on smart solar UPS, MPPT charger and online UPS products, and developed an IoT-based monitoring and control system for online UPS fleets.",
+    demo: { href: "#lab-power", label: "Operate the solar UPS" },
+    tags: ["Power Electronics", "MPPT", "MQTT", "Autodesk EAGLE"],
     renderGraphic: () => (
       <div className="w-full h-full bg-navy-950 relative flex items-center justify-center p-4 font-mono text-[10px] select-none">
         <div className="absolute w-3/5 h-[2px] bg-navy-800 top-1/2" />

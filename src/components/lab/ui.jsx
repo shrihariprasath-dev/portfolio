@@ -55,9 +55,11 @@ export function Button({ children, primary = false, ...props }) {
   );
 }
 
-export function Readouts({ items }) {
+const readoutColumns = { 2: "grid-cols-2", 3: "grid-cols-3", 4: "grid-cols-2 sm:grid-cols-4" };
+
+export function Readouts({ items, columns = 4 }) {
   return (
-    <dl className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4">
+    <dl className={`grid gap-x-6 gap-y-4 ${readoutColumns[columns]}`}>
       {items.map(({ label, value }) => (
         <div key={label} className="border-l-2 border-accent/60 pl-3">
           <dt className="text-xs text-navy-200">{label}</dt>

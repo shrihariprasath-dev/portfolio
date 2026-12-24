@@ -7,6 +7,7 @@ import BootDemo from "./BootDemo";
 import CanDemo from "./CanDemo";
 import PowerDemo from "./PowerDemo";
 import PipelineDemo from "./PipelineDemo";
+import SdvDemo from "./SdvDemo";
 
 // In career order. Each demo opens from a link such as #lab-steering. `experience` must stay backed by the CV
 // or by what the site owner has confirmed.
@@ -58,6 +59,14 @@ const demos = [
     title: "CAN frame encoding and error detection",
     experience: "I work with CAN, CAN FD and FlexRay, using CANoe, CANalyzer and CANape.",
     Demo: CanDemo,
+  },
+  {
+    id: "lab-sdv",
+    label: "SDV",
+    era: "ZF, 2025 – present",
+    title: "Over-the-air update of a software-defined vehicle",
+    experience: "In Korea I work within the application system engineering team on software-defined vehicle systems. My platform skills include AUTOSAR Adaptive, SDV middleware and over-the-air updates with A/B swap.",
+    Demo: SdvDemo,
   },
 ];
 
@@ -116,7 +125,7 @@ export default function Lab() {
       <SectionHeading
         dark
         title="Operate the systems behind my career"
-        intro="Six working models on one signal path, from power electronics to vehicle networks. Choose a station and take the controls."
+        intro="Seven working models on one signal path, from power electronics to software-defined vehicles. Choose a station and take the controls."
       />
 
       <div
@@ -124,7 +133,7 @@ export default function Lab() {
         role="tablist"
         aria-label="Demonstrations"
         onKeyDown={onKeyDown}
-        className="relative -mx-6 flex overflow-x-auto px-6 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-6 md:px-0"
+        className="relative -mx-6 flex overflow-x-auto px-6 [scrollbar-width:none] md:mx-0 md:px-0 lg:grid lg:grid-cols-7"
       >
         {demos.map(({ id, label, era }, i) => {
           const active = id === activeId;
@@ -141,7 +150,7 @@ export default function Lab() {
               aria-controls="lab-panel"
               tabIndex={active ? 0 : -1}
               onClick={() => select(id)}
-              className="group relative w-44 shrink-0 scroll-mt-28 pb-6 pr-4 pt-1 text-left md:w-auto"
+              className="group relative flex w-44 flex-col items-start shrink-0 scroll-mt-28 pb-6 pr-4 pt-1 text-left lg:w-auto"
             >
               {/* The copper trace and this station's pad */}
               {i < demos.length - 1 && (

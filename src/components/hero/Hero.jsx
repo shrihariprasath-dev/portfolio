@@ -31,7 +31,7 @@ export default function Hero() {
     if (item) list.scrollTo({ left: item.offsetLeft - 24, behavior: reducedMotion ? "auto" : "smooth" });
   }, [stop, reducedMotion]);
 
-  const { part, text, demo } = STOPS[stop];
+  const { part, text, demo, action = "See it working" } = STOPS[stop];
 
   return (
     <section
@@ -47,8 +47,9 @@ export default function Hero() {
             Shrihariprasath
             <span className="block text-accent-light">Basuvaiyan</span>
           </h1>
-          <p className="mt-4 text-balance text-xl font-medium leading-snug text-white md:mt-6 md:text-3xl">
-            From the power stage to the steering wheel.
+          <p className="mt-4 text-balance text-xl font-medium leading-snug text-white md:mt-6 md:max-w-lg md:text-2xl xl:text-3xl">
+            From the power stage to the steering wheel, and on to{" "}
+            <span className="whitespace-nowrap">Edge AI-enabled</span> EV systems.
           </p>
           <p className="mt-4 hidden max-w-md text-lg leading-relaxed text-navy-100 md:block">
             Software Engineer Expert at ZF in Seoul, with 13+ years in embedded systems, from solar power electronics to
@@ -57,7 +58,7 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="relative h-[19rem] w-full shrink-0 sm:h-[24rem] md:absolute md:inset-0 md:h-full" aria-hidden="true">
+      <div className="relative h-[17rem] w-full shrink-0 sm:h-[24rem] md:absolute md:inset-0 md:h-full" aria-hidden="true">
         <Suspense fallback={null}>
           <HeroCanvas focus={part} onInspect={setInspected} />
         </Suspense>
@@ -65,14 +66,14 @@ export default function Hero() {
 
       {/* Keep the text readable where the board runs behind it */}
       <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-[58%] bg-gradient-to-r from-navy-950 from-55% to-transparent md:block" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-80 bg-gradient-to-t from-navy-950 from-45% to-transparent md:block" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-80 bg-gradient-to-t from-navy-950 from-55% to-transparent md:block" />
 
       <div className="relative z-10 mx-auto w-full max-w-7xl md:px-10">
         <div
           ref={listRef}
           role="group"
           aria-label="Areas of expertise"
-          className="relative flex gap-5 overflow-x-auto px-6 [scrollbar-width:none] md:grid md:grid-cols-6 md:px-0"
+          className="relative flex gap-5 overflow-x-auto px-6 [scrollbar-width:none] md:px-0 lg:grid lg:grid-cols-8"
         >
           {STOPS.map(({ part: id, label }, i) => (
             <button
@@ -83,7 +84,7 @@ export default function Hero() {
                 setTouring(false);
                 setStop(i);
               }}
-              className={`shrink-0 pb-1 pt-3 text-left text-base font-semibold transition-colors ${
+              className={`flex shrink-0 flex-col items-start pb-1 pt-3 text-left text-base font-semibold transition-colors ${
                 i === stop ? "text-white" : "text-navy-200 hover:text-white"
               }`}
             >
@@ -103,7 +104,7 @@ export default function Hero() {
               <>
                 {text}{" "}
                 <a href={demo} className="whitespace-nowrap font-semibold text-white underline decoration-accent decoration-2 underline-offset-4">
-                  See it working
+                  {action}
                 </a>
               </>
             )}

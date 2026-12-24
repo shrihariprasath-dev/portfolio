@@ -3,6 +3,7 @@ import Hero from "../components/hero/Hero";
 import Lab from "../components/lab/Lab";
 import About from "../components/about/About";
 import Projects from "../components/projects/Projects";
+import EvDesign from "../components/ev/EvDesign";
 import Experience from "../components/experience/Experience";
 import Skills from "../components/skills/Skills";
 import Education from "../components/education/Education";
@@ -19,6 +20,7 @@ export default function Home() {
         <Lab />
         <About />
         <Projects />
+        <EvDesign />
         <Experience />
         <Skills />
         <Education />

@@ -43,7 +43,7 @@ export default function About() {
         <p>
           My career began in power electronics and embedded systems at SS Systems. I now specialise in deterministic,
           standards-compliant real-time ECUs, with strong command of AUTOSAR Basic Software, MCAL, complex drivers and Secure Boot,
-          delivered under ISO 26262, ISO/SAE 21434 and ASPICE.
+          delivered under ISO 26262, ISO/SAE 21434 and ASPICE. I have also studied electric vehicle design in a PG Diploma at CART, IIT Delhi.
         </p>
       </div>
 

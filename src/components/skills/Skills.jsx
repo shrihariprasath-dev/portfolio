@@ -15,6 +15,7 @@ const skillGroups = [
       "Electric Power Brake (EPB)",
       "Vehicle Motion Control (VMC)",
       "Chassis Systems",
+      "Software-Defined Vehicles (SDV)",
     ],
   },
   {
@@ -45,6 +46,10 @@ const skillGroups = [
   {
     title: "Power Electronics & IoT",
     items: ["Smart Solar UPS", "MPPT Charger", "Online UPS", "Analog Circuit Design", "IoT Fleet Monitoring"],
+  },
+  {
+    title: "EV Design (PG Diploma)",
+    items: ["Batteries", "Motor Design", "Inverter Design", "Charging Infrastructure", "V2X Communication", "Energy Storage"],
   },
   {
     title: "Tools",

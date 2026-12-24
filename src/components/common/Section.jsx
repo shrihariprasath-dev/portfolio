@@ -1,6 +1,7 @@
 const tones = {
   navy: "bg-navy-900 text-white",
   deep: "bg-navy-950 text-white",
+  blue: "bg-[#2a5fd0] text-white",
   white: "bg-white text-navy-900",
   mist: "bg-navy-50 text-navy-900",
 };

@@ -7,7 +7,7 @@ const educationData = [
     period: "Oct 2025 – Dec 2026",
     degree: "PG Diploma in Electric Vehicles (PGDEV)",
     institution: "Centre for Automotive Research and Tribology (CART), IIT Delhi",
-    detail: "Project work in machine learning",
+    detail: "Two semesters of EV design, with project work in machine learning",
   },
   {
     period: "Jan 2016 – Mar 2021",

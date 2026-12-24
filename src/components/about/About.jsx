@@ -47,7 +47,7 @@ export default function About() {
               owning ECU software integration, quality and release readiness.
             </p>
             <p>
-              Over 14+ years I have worked across the full software life cycle, from concept to
+              Over 13+ years I have worked across the full software life cycle, from concept to
               validation, in safety-critical automotive environments. For 7+ years I have worked
               hands-on on active safety systems: Electric Power Steering (EPS), Electric Power
               Brake (EPB) and Vehicle Motion Control (VMC).

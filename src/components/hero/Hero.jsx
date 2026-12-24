@@ -9,7 +9,7 @@ const HeroCanvas = lazy(() => import("./HeroCanvas"));
 const focusAreas = ["AUTOSAR", "IoT", "ADAS", "SDV", "Electric Vehicles"];
 
 const stats = [
-  { value: "14+", label: "Years experience" },
+  { value: "13+", label: "Years experience" },
   { value: "7+", label: "Years in active safety ECUs" },
   { value: "4", label: "EPS ECU platforms" },
 ];
@@ -68,7 +68,7 @@ export default function Hero() {
           </p>
 
           <p className="mt-6 max-w-xl text-base md:text-lg leading-relaxed text-navy-100">
-            14+ years building safety-critical automotive ECU software, specialising
+            13+ years building safety-critical automotive ECU software, specialising
             in <strong className="text-white font-semibold">AUTOSAR BSW &amp; MCAL</strong>,{" "}
             <strong className="text-white font-semibold">Secure Boot</strong> and platform
             software for steering, brake and vehicle motion control systems.

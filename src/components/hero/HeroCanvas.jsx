@@ -625,7 +625,7 @@ function Board({ active, onHover, compact }) {
       {/* silkscreen titles */}
       <Label lines={["SB-ECU-01  CAREER CONTROLLER"]} position={[-1.95, -1.98]} width={3.0} height={0.15} align="left" />
       <Label
-        lines={["REV 2026 · 14+ YRS · EMBEDDED SYSTEMS · PCB DESIGN · AUTOSAR"]}
+        lines={["REV 2026 · 13+ YRS · EMBEDDED SYSTEMS · PCB DESIGN · AUTOSAR"]}
         position={[-1.95, -1.79]}
         width={3.1}
         height={0.085}

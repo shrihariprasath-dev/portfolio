@@ -81,7 +81,7 @@ export default function Experience() {
       <div className="max-w-6xl mx-auto px-6 md:px-10">
         <SectionHeading
           eyebrow="Experience"
-          title="14+ years, from R&D to OEM delivery"
+          title="13+ years, from R&D to OEM delivery"
           intro="Production ECU software for global OEMs, from power electronics and IoT products to steering ECUs at ZF."
         />
 

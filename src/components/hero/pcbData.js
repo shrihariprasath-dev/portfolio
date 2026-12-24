@@ -127,7 +127,7 @@ export const EDUCATION = [
     pos: [-2.7, 1.62],
     marking: ["IIT DELHI", "PGDEV"],
     label: "EV · 2025–26",
-    info: { title: "PG Diploma in Electric Vehicles", org: "CART, IIT Delhi", period: "Oct 2025 – Nov 2026" },
+    info: { title: "PG Diploma in Electric Vehicles", org: "CART, IIT Delhi", period: "Oct 2025 – Dec 2026" },
   },
   {
     id: "E2",

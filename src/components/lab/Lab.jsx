@@ -14,32 +14,36 @@ import SdvDemo from "./SdvDemo";
 const demos = [
   {
     id: "lab-power",
-    label: "Solar UPS",
-    era: "SS Systems, 2013 – 2019",
-    title: "Solar UPS, MPPT charging and fleet monitoring",
-    experience: "At SS Systems I worked on smart solar UPS, MPPT charger and online UPS products, and developed an IoT system to monitor and control online UPS fleets.",
+    label: "Hybrid power",
+    org: "SS Systems",
+    era: "2013 – 2019",
+    title: "Hybrid solar and grid power",
+    experience: "At SS Systems I worked mainly on hybrid power systems that combine solar and grid supply, on-grid and off-grid, and on industrial power systems. I also developed an IoT system to monitor and control online UPS fleets.",
     Demo: PowerDemo,
   },
   {
     id: "lab-pipeline",
-    label: "CI/CD",
-    era: "UST Global, 2019 – 2022",
-    title: "Automated build and release pipeline",
-    experience: "At UST Global I set up build configurations and nightly builds with Bitbucket and Jenkins, and developed a fully automated pipeline.",
+    label: "EPS platform",
+    org: "UST Global",
+    era: "2019 – 2022",
+    title: "Releasing EPS platform software",
+    experience: "At UST Global I worked in the platform team for Electric Power Steering, developing and integrating software components. As part of that role I supported CI/CD adoption with Bitbucket and Jenkins, which this model shows.",
     Demo: PipelineDemo,
   },
   {
     id: "lab-steering",
-    label: "Electric steering",
-    era: "ZF, 2022 – present",
+    label: "Steering",
+    org: "ZF",
+    era: "2022 – present",
     title: "Electric power steering architectures",
-    experience: "At ZF I integrated application software, AUTOSAR BSW and low-level drivers across all four of these EPS platforms.",
+    experience: "EPS is my core expertise. At ZF in Hyderabad I worked on Column Drive, Belt Drive and Steer-by-Wire, integrating application software, AUTOSAR BSW and low-level drivers, and I continue with steering in Korea.",
     Demo: SteeringDemo,
   },
   {
     id: "lab-autosar",
     label: "AUTOSAR",
-    era: "ZF, 2022 – present",
+    org: "ZF",
+    era: "2022 – present",
     title: "Signal flow through the AUTOSAR layers",
     experience: "I configure BSW and MCAL, work with complex drivers, and have generated RTE, OS and NVM artifacts for steering ECUs.",
     Demo: AutosarDemo,
@@ -47,7 +51,8 @@ const demos = [
   {
     id: "lab-boot",
     label: "Secure Boot",
-    era: "ZF, 2022 – present",
+    org: "ZF",
+    era: "2022 – present",
     title: "Secure Boot chain of trust",
     experience: "I integrate Secure Boot and Secure Application features into ECU software to OEM cybersecurity requirements.",
     Demo: BootDemo,
@@ -55,7 +60,8 @@ const demos = [
   {
     id: "lab-can",
     label: "CAN bus",
-    era: "ZF, 2022 – present",
+    org: "ZF",
+    era: "2022 – present",
     title: "CAN frame encoding and error detection",
     experience: "I work with CAN, CAN FD and FlexRay, using CANoe, CANalyzer and CANape.",
     Demo: CanDemo,
@@ -63,7 +69,8 @@ const demos = [
   {
     id: "lab-sdv",
     label: "SDV",
-    era: "ZF, 2025 – present",
+    org: "ZF",
+    era: "2025 – present",
     title: "Over-the-air update of a software-defined vehicle",
     experience: "In Korea I work within the application system engineering team on software-defined vehicle systems. My platform skills include AUTOSAR Adaptive, SDV middleware and over-the-air updates with A/B swap.",
     Demo: SdvDemo,
@@ -135,7 +142,7 @@ export default function Lab() {
         onKeyDown={onKeyDown}
         className="relative -mx-6 flex overflow-x-auto px-6 [scrollbar-width:none] md:mx-0 md:px-0 lg:grid lg:grid-cols-7"
       >
-        {demos.map(({ id, label, era }, i) => {
+        {demos.map(({ id, label, org, era }, i) => {
           const active = id === activeId;
           return (
             <button
@@ -169,7 +176,10 @@ export default function Lab() {
               <span className={`mt-4 block font-display text-lg font-bold transition-colors ${active ? "text-white" : "text-navy-200 group-hover:text-white"}`}>
                 {label}
               </span>
-              <span className="mt-0.5 block text-sm text-navy-200">{era}</span>
+              <span className="mt-1 block text-sm leading-5 text-navy-200">
+                {org}
+                <span className="block whitespace-nowrap">{era}</span>
+              </span>
             </button>
           );
         })}

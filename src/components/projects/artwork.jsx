@@ -161,3 +161,56 @@ export function SolarArt() {
     </svg>
   );
 }
+
+export function TowerArt() {
+  return (
+    <svg {...frame}>
+      <path d="M0 214L96 128L168 186L268 92L400 206V240H0Z" fill="#132a57" />
+      <path d="M0 226H400V240H0Z" fill="#06112a" />
+      {/* mobile tower on the hill */}
+      <path d="M246 116L268 22L290 116M251 94H285M256 72H280M261 50H275M251 94L280 72M285 94L256 72" stroke="#eef3fb" strokeWidth="5" />
+      <path d="M244 12a26 26 0 0 0 0 30M292 12a26 26 0 0 1 0 30M228 2a44 44 0 0 0 0 50M308 2a44 44 0 0 1 0 50" stroke="#8fb6ff" strokeWidth="4" />
+      {/* solar panel */}
+      <path d="M104 178V226" stroke="#84a3d9" strokeWidth="7" />
+      <path d="M66 126H162L142 182H46Z" fill="#2a5fd0" stroke="#eef3fb" strokeWidth="5" />
+      <path d="M98 126L78 182M130 126L110 182M56 154H152" stroke="#b3c7ea" strokeWidth="3" />
+      <path d="M104 206H268V120" stroke="#5a80c4" strokeWidth="5" />
+      <path d="M104 206H268V120" stroke="#fff" strokeWidth="5" strokeDasharray="5 11" className="lab-flow" />
+    </svg>
+  );
+}
+
+export function StabilizerArt() {
+  return (
+    <svg {...frame}>
+      {/* an uneven supply goes in, a steady one comes out */}
+      <path d="M8 120C18 40 28 40 38 120S58 156 68 120S88 14 98 120S116 176 126 120" stroke="#8fb6ff" strokeWidth="6" />
+      <path d="M274 120C284 72 294 72 304 120S324 168 334 120S354 72 364 120S384 168 394 120" stroke="#fff" strokeWidth="6" />
+      <rect x="126" y="34" width="148" height="172" rx="16" fill="#0b1c3d" stroke="#b3c7ea" strokeWidth="5" />
+      <path d="M152 106A48 48 0 0 1 248 106Z" fill="#132a57" stroke="#8fb6ff" strokeWidth="4" />
+      <path d="M200 104V72" stroke="#fff" strokeWidth="6" />
+      {[160, 200, 240].map((x) => (
+        <circle key={x} cx={x} cy="140" r="9" fill="#4f8cff" />
+      ))}
+      <path d="M156 172H244M156 186H244" stroke="#5a80c4" strokeWidth="5" />
+    </svg>
+  );
+}
+
+export function FleetArt() {
+  return (
+    <svg {...frame}>
+      {[86, 200, 314].map((x) => (
+        <g key={x}>
+          <path d={`M${x} 160V128H200V92`} stroke="#5a80c4" strokeWidth="5" />
+          <path d={`M${x} 160V128H200V92`} stroke="#fff" strokeWidth="5" strokeDasharray="5 11" className="lab-flow" />
+          <rect x={x - 34} y="152" width="68" height="76" rx="10" fill="#0b1c3d" stroke="#b3c7ea" strokeWidth="4" />
+          <rect x={x - 20} y="166" width="40" height="18" rx="4" fill="#4f8cff" />
+          <path d={`M${x - 18} 202H${x + 18}M${x - 18} 213H${x + 18}`} stroke="#5a80c4" strokeWidth="4" />
+        </g>
+      ))}
+      <path d="M150 96A30 30 0 0 1 152 38A46 46 0 0 1 238 34A32 32 0 0 1 250 96Z" fill="#eef3fb" />
+      <path d="M170 70H186L194 54L206 84L214 70H230" stroke="#2a5fd0" strokeWidth="6" />
+    </svg>
+  );
+}

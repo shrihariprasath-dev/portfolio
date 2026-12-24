@@ -140,8 +140,8 @@ export const EDUCATION = [
     id: "E3",
     pos: [-1.0, 1.62],
     marking: ["KPR IET", "B.E."],
-    label: "EECE · 2010–13",
-    info: { title: "B.E., Electrical, Electronics & Communications Eng.", org: "KPR Institute of Engineering & Technology", period: "2010 – 2013" },
+    label: "ECE · 2010–13",
+    info: { title: "B.E., Electronics & Communication Engineering", org: "KPR Institute of Engineering & Technology", period: "2010 – 2013" },
   },
 ];
 

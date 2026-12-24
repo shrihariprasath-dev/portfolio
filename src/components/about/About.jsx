@@ -38,10 +38,12 @@ export default function About() {
         <p>
           I am a <strong className="font-semibold text-navy-900">Software Engineer Expert at ZF</strong> in Seoul, where I have
           been onsite with ZF Overseas since September 2025. I am the primary software interface between the OEM customer and
-          ZF&apos;s global software teams across Asia Pacific, and I own ECU software integration, quality and release readiness.
+          ZF&apos;s global software teams across Asia Pacific. I work on chassis systems, covering brake, steering and vehicle motion
+          control, and my core expertise is Electric Power Steering: Column Drive, Belt Drive and Steer-by-Wire.
         </p>
         <p>
-          My career began in power electronics and embedded systems at SS Systems. I now specialise in deterministic,
+          My career began at SS Systems, with hybrid solar and grid power and industrial power systems, and moved into automotive with
+          the EPS platform team at UST Global. I now specialise in deterministic,
           standards-compliant real-time ECUs, with strong command of AUTOSAR Basic Software, MCAL, complex drivers and Secure Boot,
           delivered under ISO 26262, ISO/SAE 21434 and ASPICE. I have also studied electric vehicle design in a PG Diploma at CART, IIT Delhi.
         </p>

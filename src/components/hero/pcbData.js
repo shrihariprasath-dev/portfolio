@@ -13,7 +13,7 @@ export const CAREER = [
       title: "Engineer Design → Senior Engineer, Embedded System Design (R&D)",
       org: "SS Systems · Coimbatore",
       period: "Jun 2013 – Mar 2019",
-      detail: "Smart solar UPS, MPPT charger and online UPS products; IoT monitoring and control for UPS fleets (MQTT).",
+      detail: "Hybrid solar and grid power systems; industrial power systems; IoT monitoring and control for UPS fleets (MQTT).",
     },
   },
   {
@@ -26,7 +26,7 @@ export const CAREER = [
       title: "Embedded Software Lead",
       org: "UST Global Technologies · Coimbatore",
       period: "Mar 2019 – Jan 2022",
-      detail: "EPS platform software components, releases and baselines; automated CI/CD pipeline with Bitbucket and Jenkins.",
+      detail: "EPS platform team: software components, releases and baselines, with CI/CD adoption as part of the role.",
     },
   },
   {
@@ -39,7 +39,7 @@ export const CAREER = [
       title: "Technical Specialist → Technical Lead, Automotive Embedded Software",
       org: "ZF Technology Centre India · Hyderabad",
       period: "Jan 2022 – Sep 2025 · Tech Lead from Jan 2024",
-      detail: "Integration across 4 EPS ECU platforms incl. Steer-by-Wire: AUTOSAR BSW, RTE/OS/NVM, secure bootloader.",
+      detail: "Column Drive, Belt Drive and Steer-by-Wire EPS: AUTOSAR BSW, RTE/OS/NVM, secure bootloader.",
     },
   },
   {
@@ -66,7 +66,7 @@ export const CAREER = [
       title: "Software Engineer Expert",
       org: "ZF Overseas Inc. · Seoul (onsite)",
       period: "Oct 2026 – Present",
-      detail: "OEM software interface for Asia Pacific: ECU integration, Secure Boot, DV/PV and SOP readiness.",
+      detail: "Chassis software (brake, steering and VMC) and OEM software interface for Asia Pacific. Core expertise in EPS.",
     },
   },
 ];

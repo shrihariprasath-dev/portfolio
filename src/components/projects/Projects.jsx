@@ -1,7 +1,18 @@
 import { ArrowUp } from "lucide-react";
 import Section from "../common/Section";
 import SectionHeading from "../common/SectionHeading";
-import { ChassisArt, EvArt, LayersArt, LockArt, PipelineArt, SolarArt, SteeringArt } from "./artwork";
+import {
+  ChassisArt,
+  EvArt,
+  FleetArt,
+  LayersArt,
+  LockArt,
+  PipelineArt,
+  SolarArt,
+  StabilizerArt,
+  SteeringArt,
+  TowerArt,
+} from "./artwork";
 
 // `demo` links a card to the matching demo in the lab section.
 const projects = [
@@ -14,10 +25,10 @@ const projects = [
     Art: LayersArt,
   },
   {
-    title: "Four EPS platforms",
+    title: "Electric Power Steering",
     org: "ZF",
     description:
-      "Application software, AUTOSAR BSW and low-level drivers integrated for Column Drive, Belt Drive, Dual Pinion and Steer-by-Wire.",
+      "My core expertise: application software, AUTOSAR BSW and low-level drivers for Column Drive, Belt Drive and Steer-by-Wire EPS.",
     demo: { href: "#lab-steering", label: "Compare the steering types" },
     Art: SteeringArt,
   },
@@ -29,25 +40,44 @@ const projects = [
     Art: LockArt,
   },
   {
-    title: "Active chassis systems",
-    org: "Automotive ECU",
+    title: "Chassis systems",
+    org: "ZF, Korea",
     description:
-      "7+ years of platform-level software for real-time ECUs in Electric Power Steering, Electric Power Brake and Vehicle Motion Control.",
+      "Software for brake, steering and vehicle motion control, within the application system engineering team in Korea.",
     Art: ChassisArt,
   },
   {
-    title: "EPS platform software and CI/CD",
+    title: "EPS platform software",
     org: "UST Global",
-    description: "Platform software components, with a fully automated pipeline covering build configuration and nightly builds.",
+    description: "Software components developed and integrated in the EPS platform team, with CI/CD adoption as part of the role.",
     demo: { href: "#lab-pipeline", label: "Run the pipeline" },
     Art: PipelineArt,
   },
   {
-    title: "Solar UPS and fleet monitoring",
+    title: "Hybrid solar and grid power",
     org: "SS Systems",
-    description: "Smart solar UPS, MPPT charger and online UPS products, with IoT monitoring and control for online UPS fleets.",
-    demo: { href: "#lab-power", label: "Operate the solar UPS" },
+    description: "Power systems that combine solar and grid supply, on-grid and off-grid, including smart solar UPS and MPPT chargers.",
+    demo: { href: "#lab-power", label: "Operate the hybrid system" },
     Art: SolarArt,
+  },
+  {
+    title: "Solar power for remote sites",
+    org: "SS Systems",
+    description: "Solar water pumps, and solar power systems for mobile towers at hill stations.",
+    Art: TowerArt,
+  },
+  {
+    title: "Industrial power systems",
+    org: "SS Systems",
+    description: "Static stabilizers and online UPS systems that give industrial equipment a steady supply.",
+    Art: StabilizerArt,
+  },
+  {
+    title: "IoT fleet monitoring",
+    org: "SS Systems",
+    description: "Remote monitoring and control for fleets of online UPS systems.",
+    demo: { href: "#lab-power", label: "See it in the power model" },
+    Art: FleetArt,
   },
 ];
 

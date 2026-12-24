@@ -5,7 +5,7 @@ import UpsFleet from "./UpsFleet";
 import { Button, Choices, DemoLayout, Readouts, Slider } from "./ui";
 
 const views = [
-  { id: "ups", label: "Solar online UPS" },
+  { id: "ups", label: "Solar and grid" },
   { id: "fleet", label: "IoT fleet monitoring" },
 ];
 
@@ -60,7 +60,7 @@ function UpsDrawing({ ups, mains }) {
       viewBox="0 0 660 330"
       className="w-full"
       role="img"
-      aria-label="Power flow: solar through an MPPT charger and mains through a rectifier feed a DC bus, which supplies the battery and, through an inverter, the load."
+      aria-label="Power flow: solar through an MPPT charger and grid through a rectifier feed a DC bus, which supplies the battery and, through an inverter, the load."
     >
       <Flow d="M116 51H336" power={solar} />
       <Flow d="M116 181H336" power={grid} />
@@ -69,7 +69,7 @@ function UpsDrawing({ ups, mains }) {
 
       <Box x={4} y={20} name="Solar" detail={kw(solar)} off={solar < 0.03} />
       <Box x={164} y={20} w={124} name="MPPT" detail={`${ups.volts.toFixed(0)} V`} off={solar < 0.03} />
-      <Box x={4} y={150} name="Mains" detail={mains ? kw(grid) : "Failed"} off={!mains} />
+      <Box x={4} y={150} name="Grid" detail={mains ? kw(grid) : "Off-grid"} off={!mains} />
       <Box x={164} y={150} w={124} name="Rectifier" detail={mains ? "AC to DC" : "Off"} off={!mains} />
 
       <rect x="332" y="26" width="14" height="190" rx="4" className="fill-white" />
@@ -114,15 +114,15 @@ function MpptCurve({ volts, sun }) {
 }
 
 function upsStatus(ups, mains, sun) {
-  if (ups.tripped) return "The battery reached its lower limit, so the UPS disconnected the load to protect it. Restore the mains to recover.";
+  if (ups.tripped) return "The battery reached its lower limit, so the system disconnected the load to protect it. Reconnect the grid to recover.";
   if (!mains) {
     return ups.flow.battery < -0.03
-      ? "The mains has failed. The battery supplies the load through the inverter, with no switch-over gap."
-      : "The mains has failed, and solar power is carrying the load on its own.";
+      ? "Off-grid: the battery supplies the load through the inverter, with no switch-over gap."
+      : "Off-grid: solar power is carrying the load on its own.";
   }
   if (ups.limiting) return "The load and battery cannot use all the solar power, so the charger moves off the maximum power point.";
-  if (sun === 0) return "The rectifier supplies the load and charges the battery from the mains.";
-  return "Solar power is used first, and the mains covers the rest.";
+  if (sun === 0) return "The rectifier supplies the load and charges the battery from the grid.";
+  return "Solar power is used first, and the grid covers the rest.";
 }
 
 function UpsView({ viewChoice }) {
@@ -167,7 +167,7 @@ function UpsView({ viewChoice }) {
           onChange={(e) => setLoadKw(Number(e.target.value))}
         />
         <Button primary={!mains} onClick={() => setMains(!mains)}>
-          {mains ? "Fail the mains" : "Restore the mains"}
+          {mains ? "Go off-grid" : "Reconnect the grid"}
         </Button>
         <p className="min-h-24 text-sm leading-6 text-navy-100" role="status">
           {upsStatus(ups, mains, sun)}

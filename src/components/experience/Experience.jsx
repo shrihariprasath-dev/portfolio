@@ -10,12 +10,13 @@ const experiences = [
     location: "Seoul, South Korea (onsite)",
     start: "2026",
     period: "Oct 2026 – present",
-    summary: "The software interface between the OEM customer and ZF global teams.",
+    summary: "Chassis software for brake, steering and vehicle motion control, with EPS as my core expertise.",
     highlights: [
       "Primary software interface between the OEM customer and ZF global software teams across Asia Pacific; own ECU software integration, quality and release readiness.",
       "Own ECU build, integration and baseline management across vehicle variants; integrate Secure Boot and Secure Application features to OEM cybersecurity requirements.",
       "Drive root-cause analysis of ECU and vehicle-level issues in support of design/product validation (DV/PV) and start-of-production (SOP) readiness; act as technical lead and SME for application engineers and cross-regional teams.",
-      "Work within the application system engineering team in Korea on Column Drive, Belt Drive and software-defined vehicle (SDV) systems.",
+      "Work within the application system engineering team in Korea on chassis systems: brake, steering and Vehicle Motion Control (VMC), including software-defined vehicle (SDV) systems.",
+      "Bring core expertise in Electric Power Steering (EPS): Column Drive, Belt Drive and Steer-by-Wire.",
     ],
   },
   {
@@ -37,7 +38,7 @@ const experiences = [
     location: "Hyderabad, India",
     start: "2022",
     period: "Jan 2022 – Sep 2025",
-    summary: "Software integration across four EPS platforms.",
+    summary: "Column Drive, Belt Drive and Steer-by-Wire EPS software.",
     progression: [
       { title: "Technical Lead – Automotive Embedded Software", period: "Jan 2024 – Sep 2025" },
       { title: "Technical Specialist", period: "Jan 2022 – Dec 2023" },
@@ -55,11 +56,11 @@ const experiences = [
     location: "Coimbatore, India",
     start: "2019",
     period: "Mar 2019 – Jan 2022",
-    summary: "EPS platform components and an automated CI/CD pipeline.",
+    summary: "Platform team for Electric Power Steering.",
     highlights: [
-      "Developed and integrated platform software components (SWCs) for Electric Power Steering as a member of the platform team; managed component releases and baselines.",
-      "Developed a fully automated CI/CD pipeline (2020 – 2021) with Bitbucket and Jenkins, including build configuration and nightly builds.",
+      "Developed and integrated platform software components (SWCs) for Electric Power Steering as a member of the EPS platform team; managed component releases and baselines.",
       "Planned software integration and testing with project management and engineering teams.",
+      "Supported CI/CD adoption within the platform team (2020 – 2021): build configuration, nightly builds and an automated pipeline with Bitbucket and Jenkins.",
     ],
   },
   {
@@ -68,13 +69,15 @@ const experiences = [
     location: "Coimbatore, India",
     start: "2013",
     period: "Jun 2013 – Mar 2019",
-    summary: "Solar UPS, MPPT chargers and online UPS with IoT monitoring.",
+    summary: "Hybrid solar and grid power, and industrial power systems.",
     progression: [
       { title: "Senior Engineer – Embedded System Design (R&D)", period: "Jan 2016 – Mar 2019" },
       { title: "Engineer Design (R&D)", period: "Jun 2013 – Dec 2015" },
     ],
     highlights: [
-      "Worked on smart solar UPS, MPPT charger and online UPS products, from requirements analysis and hardware/software architecture through to delivery.",
+      "Worked mainly on hybrid power systems that combine solar and grid supply, both on-grid and off-grid, including smart solar UPS and MPPT chargers.",
+      "Developed industrial power systems: static stabilizers, online UPS, solar water pumps, and solar power systems for mobile towers at hill stations.",
+      "Covered the full cycle, from requirements analysis and hardware/software architecture through to delivery.",
       "Developed an IoT-based fleet monitoring and control system for online UPS installations.",
       "Designed analog circuits and hardware modules (Autodesk EAGLE), built test setups and jigs, ran bench and unit testing, and produced verification reports.",
       "Research Scholar at Anna University, Chennai (hybrid, alongside SS Systems), Jan 2016 – Feb 2019.",

@@ -45,7 +45,17 @@ const skillGroups = [
   },
   {
     title: "Power Electronics & IoT",
-    items: ["Smart Solar UPS", "MPPT Charger", "Online UPS", "Analog Circuit Design", "IoT Fleet Monitoring"],
+    items: [
+      "Hybrid Solar and Grid Systems (On-Grid / Off-Grid)",
+      "Smart Solar UPS",
+      "MPPT Charger",
+      "Online UPS",
+      "Static Stabilizer",
+      "Solar Water Pumps",
+      "Mobile Tower Power Systems",
+      "Analog Circuit Design",
+      "IoT Fleet Monitoring",
+    ],
   },
   {
     title: "EV Design (PG Diploma)",

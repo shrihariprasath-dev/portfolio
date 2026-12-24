@@ -1,6 +1,7 @@
 import Navbar from "../components/common/Navbar";
 import Hero from "../components/hero/Hero";
 import About from "../components/about/About";
+import Lab from "../components/lab/Lab";
 import Skills from "../components/skills/Skills";
 import Experience from "../components/experience/Experience";
 import Projects from "../components/projects/Projects";
@@ -17,6 +18,7 @@ export default function Home() {
       <main>
         <Hero />
         <About />
+        <Lab />
         <Skills />
         <Experience />
         <Projects />

@@ -20,8 +20,8 @@ const highlights = [
   },
   {
     icon: GraduationCap,
-    title: "EV technology",
-    text: "PG Diploma in Electric Vehicles from CART, IIT Delhi.",
+    title: "EV & machine learning",
+    text: "PG Diploma in Electric Vehicles from CART, IIT Delhi, with project work in machine learning.",
   },
 ];
 

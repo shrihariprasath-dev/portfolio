@@ -1,12 +1,35 @@
 import { motion } from "framer-motion";
+import { ArrowUp, BatteryCharging } from "lucide-react";
 import SectionHeading from "../common/SectionHeading";
 
+// `demo` links a card to the matching demo in the lab section.
 const projects = [
+  {
+    // Confidential: name the topic only. Do not add method, data or results here.
+    title: "Machine Learning for Electric Vehicles",
+    org: "PG Diploma · IIT Delhi",
+    featured: true,
+    description:
+      "I am working in machine learning with IIT Delhi for my PG diploma project, and have developed a project on range estimation for EV systems. Further details are confidential.",
+    tags: ["Machine Learning", "Electric Vehicles", "Range Estimation"],
+    renderGraphic: () => (
+      <div className="w-full h-full bg-navy-950 p-6 flex items-center justify-center gap-6 select-none">
+        <div className="grid h-20 w-20 shrink-0 place-items-center rounded-2xl border border-white/30 bg-navy-900 text-accent-light">
+          <BatteryCharging size={38} strokeWidth={1.5} />
+        </div>
+        <p className="font-display text-xl md:text-2xl font-bold leading-snug text-white">
+          EV range
+          <span className="block text-navy-200">estimation</span>
+        </p>
+      </div>
+    ),
+  },
   {
     title: "Steering ECU Software",
     org: "ZF",
     description:
       "Application software development, ECU integration, baselines and release readiness for steering ECUs on AUTOSAR-based chassis platforms, through DV/PV validation to SOP.",
+    demo: { href: "#lab-autosar", label: "Trace a signal through the software" },
     tags: ["AUTOSAR", "Steering ECU", "DV/PV", "SOP Readiness"],
     renderGraphic: () => (
       <div className="w-full h-full bg-navy-950 p-6 flex flex-col justify-center space-y-2 font-mono text-[10px] tracking-wider select-none">
@@ -26,6 +49,7 @@ const projects = [
     org: "ZF",
     description:
       "Integrated application software, AUTOSAR BSW and low-level drivers across 4 EPS ECU platforms (Column Drive, Belt Drive, Dual Pinion, Steer-by-Wire) and resolved OEM-reported software issues.",
+    demo: { href: "#lab-steering", label: "Try the four steering types" },
     tags: ["EPS", "Steer-by-Wire", "RTE / OS / NVM", "Linker Scripts"],
     renderGraphic: () => (
       <div className="w-full h-full bg-navy-950 p-6 flex flex-col justify-center gap-3 font-mono text-[10px] select-none">
@@ -50,6 +74,7 @@ const projects = [
     org: "ZF",
     description:
       "Integrated the secure bootloader, Secure Boot and Secure Application features into ECU software to OEM cybersecurity requirements, in line with ISO/SAE 21434.",
+    demo: { href: "#lab-boot", label: "Tamper with an ECU" },
     tags: ["Secure Boot", "ISO/SAE 21434", "Bootloader", "ECU Security"],
     renderGraphic: () => (
       <div className="w-full h-full bg-navy-950 flex flex-col items-center justify-center space-y-3 p-4 font-mono text-[10px] select-none">
@@ -143,7 +168,7 @@ export default function Projects() {
           dark
           eyebrow="Key programs"
           title="Selected work"
-          intro="The programs and platforms behind the roles, drawn from my CV."
+          intro="The programs, platforms and research behind the roles."
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -154,9 +179,11 @@ export default function Projects() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: (index % 3) * 0.08 }}
               viewport={{ once: true }}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] hover:border-white/30 hover:-translate-y-1 transition-all duration-300"
+              className={`group flex flex-col overflow-hidden rounded-2xl border bg-white/[0.04] hover:border-white/30 hover:-translate-y-1 transition-all duration-300 ${
+                project.featured ? "border-accent/60 md:col-span-2 lg:col-span-3 md:grid md:grid-cols-2" : "border-white/10"
+              }`}
             >
-              <div className="h-48 border-b border-white/10 overflow-hidden">{project.renderGraphic()}</div>
+              <div className={`h-48 border-b border-white/10 overflow-hidden ${project.featured ? "md:h-full md:min-h-56 md:border-b-0 md:border-r" : ""}`}>{project.renderGraphic()}</div>
 
               <div className="flex flex-1 flex-col justify-between p-6">
                 <div>
@@ -165,6 +192,14 @@ export default function Projects() {
                   </p>
                   <h3 className="font-display mt-2 text-xl font-bold text-white">{project.title}</h3>
                   <p className="mt-3 text-sm leading-6 text-navy-200">{project.description}</p>
+                  {project.demo && (
+                    <a
+                      href={project.demo.href}
+                      className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-white underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-light"
+                    >
+                      {project.demo.label} <ArrowUp size={14} />
+                    </a>
+                  )}
                 </div>
 
                 <div className="mt-6 flex flex-wrap gap-1.5">

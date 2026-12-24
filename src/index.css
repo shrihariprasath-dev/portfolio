@@ -63,3 +63,14 @@ section {
     scroll-behavior: auto;
   }
 }
+
+/* Signal dashes moving along the wires in the lab drawings */
+.lab-flow {
+  animation: lab-flow 0.9s linear infinite;
+}
+
+@keyframes lab-flow {
+  to {
+    stroke-dashoffset: -16;
+  }
+}

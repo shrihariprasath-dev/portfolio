@@ -7,6 +7,7 @@ const educationData = [
     period: "Oct 2025 – Nov 2026",
     degree: "PG Diploma in Electric Vehicles (PGDEV)",
     institution: "Centre for Automotive Research and Tribology (CART), IIT Delhi",
+    detail: "Project work in machine learning",
   },
   {
     period: "Jan 2016 – Mar 2021",
@@ -50,6 +51,7 @@ export default function Education() {
                   <p className="text-xs font-semibold uppercase tracking-wider text-accent">{edu.period}</p>
                   <h3 className="mt-1 font-display text-lg font-bold text-navy-900">{edu.degree}</h3>
                   <p className="mt-1 text-sm text-slate-600">{edu.institution}</p>
+                  {edu.detail && <p className="mt-2 text-sm font-medium text-navy-700">{edu.detail}</p>}
                 </div>
               </motion.div>
             ))}

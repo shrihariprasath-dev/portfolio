@@ -1,55 +1,54 @@
 import { useState } from "react";
 import Section from "../common/Section";
 import SectionHeading from "../common/SectionHeading";
-import EvCar from "./EvCar";
-
-// Subjects of the PG Diploma. The texts say what each subject covers in a car;
-// they are not claims of industry work, and the diploma project stays out of here.
-const subjects = [
-  { id: "vehicle", title: "Engineering of electric vehicles", text: "The complete vehicle, and how its systems work together." },
-  { id: "battery", title: "Batteries for EVs", text: "The battery pack in the floor, which stores the energy that drives the car." },
-  { id: "motor", title: "Motor design for EVs", text: "The traction motor, which turns electrical energy into motion at the wheels." },
-  { id: "inverter", title: "Power electronics and inverter design", text: "The inverter, which converts the battery's direct current into alternating current for the motor." },
-  { id: "charging", title: "Charging infrastructure design", text: "The charging station and its link to the car, including V2X communication." },
-  { id: "storage", title: "Energy storage systems", text: "Three ways to store and supply energy: battery, power capacitor and fuel cell." },
-  { id: "monitoring", title: "Automotive noise and condition monitoring", text: "Monitoring systems with applications of AI and machine learning in EVs." },
-];
+import EvDiagram from "./EvDiagram";
+import { BLOCKS, MODES, SIDE_VIEW, TOP_VIEW } from "./evSystem";
 
 export default function EvDesign() {
-  const [chosen, setChosen] = useState("vehicle");
-  const { title, text } = subjects.find((s) => s.id === chosen);
+  const [mode, setMode] = useState(MODES[0]);
+  const [picked, setPicked] = useState(null); // block chosen on the drawing
+
+  const caption = picked ? { title: BLOCKS[picked].name, text: BLOCKS[picked].text } : { title: mode.label, text: mode.text };
+  const drawing = { mode, picked, onPick: (id) => setPicked(id === picked ? null : id) };
 
   return (
     <Section id="ev" tone="blue">
       <SectionHeading
         dark
-        title="Electric vehicle design"
-        intro="I studied EV design over two semesters in my PG Diploma at CART, IIT Delhi. Choose a subject to see where it sits in the car."
+        title="EV systems design"
+        intro="I work on EV systems design under CART at IIT Delhi, a renowned Indian research centre for electric vehicle technology that supports leading EV OEMs in the country."
       />
-      <div className="grid gap-8 lg:grid-cols-[1.6fr_1fr] lg:items-center lg:gap-14">
-        <div>
-          <EvCar subject={chosen} />
-          <div className="mt-5 min-h-28 md:mt-8" aria-live="polite">
-            <p className="font-display text-xl font-bold md:text-2xl">{title}</p>
-            <p className="mt-1 text-lg leading-7 text-white">{text}</p>
-          </div>
-        </div>
-        <div role="group" aria-label="EV design subjects" className="divide-y divide-white/25 border-y border-white/25">
-          {subjects.map(({ id, title: name }) => (
-            <button
-              key={id}
-              type="button"
-              aria-pressed={id === chosen}
-              onClick={() => setChosen(id)}
-              className={`block w-full py-3.5 text-left text-lg font-semibold leading-snug transition-[background-color,color,padding] md:py-4 ${
-                id === chosen ? "bg-white px-5 text-navy-900" : "px-0 text-white hover:bg-white/10 hover:px-5"
-              }`}
-            >
-              {name}
-            </button>
-          ))}
-        </div>
+
+      <div role="group" aria-label="Operating mode" className="flex flex-wrap gap-2 md:gap-3">
+        {MODES.map((m) => (
+          <button
+            key={m.id}
+            type="button"
+            aria-pressed={m === mode}
+            onClick={() => {
+              setMode(m);
+              setPicked(null);
+            }}
+            className={`rounded-full border px-4 py-2.5 font-semibold transition-colors md:px-6 ${
+              m === mode ? "border-white bg-white text-navy-900" : "border-white/50 text-white hover:bg-white/10"
+            }`}
+          >
+            {m.label}
+          </button>
+        ))}
       </div>
+
+      <div className="mt-6 min-h-28 max-w-3xl md:min-h-20" aria-live="polite">
+        <p className="font-display text-xl font-bold md:text-2xl">{caption.title}</p>
+        <p className="mt-1 text-lg leading-7 text-white">{caption.text}</p>
+      </div>
+
+      <EvDiagram view={SIDE_VIEW} {...drawing} className="mt-6 hidden md:block" />
+      <EvDiagram view={TOP_VIEW} {...drawing} className="mx-auto mt-6 max-w-md md:hidden" />
+
+      <p className="mt-6 text-navy-100">
+        Choose a mode to see the power flow, or a block to see what it does. This is a general EV layout, not a specific vehicle.
+      </p>
     </Section>
   );
 }

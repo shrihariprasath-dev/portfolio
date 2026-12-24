@@ -45,7 +45,7 @@ export default function About() {
           My career began at SS Systems, with hybrid solar and grid power and industrial power systems, and moved into automotive with
           the EPS platform team at UST Global. I now specialise in deterministic,
           standards-compliant real-time ECUs, with strong command of AUTOSAR Basic Software, MCAL, complex drivers and Secure Boot,
-          delivered under ISO 26262, ISO/SAE 21434 and ASPICE. I have also studied electric vehicle design in a PG Diploma at CART, IIT Delhi.
+          delivered under ISO 26262, ISO/SAE 21434 and ASPICE. I also work on EV systems design under CART, IIT Delhi.
         </p>
       </div>
 

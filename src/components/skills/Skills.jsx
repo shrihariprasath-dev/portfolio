@@ -58,7 +58,7 @@ const skillGroups = [
     ],
   },
   {
-    title: "EV Design (PG Diploma)",
+    title: "EV Systems Design",
     items: ["Batteries", "Motor Design", "Inverter Design", "Charging Infrastructure", "V2X Communication", "Energy Storage"],
   },
   {

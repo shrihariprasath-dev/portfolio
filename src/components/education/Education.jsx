@@ -16,7 +16,7 @@ const educationData = [
   },
   {
     period: "2010 – 2013",
-    degree: "B.E., Electrical, Electronics & Communications Engineering",
+    degree: "B.E., Electronics & Communication Engineering",
     institution: "KPR Institute of Engineering & Technology, Coimbatore",
   },
 ];

@@ -1,5 +1,5 @@
-import { motion } from "framer-motion";
-import { GraduationCap, Trophy, Award, Star } from "lucide-react";
+import { Trophy, Award, Star } from "lucide-react";
+import Section from "../common/Section";
 import SectionHeading from "../common/SectionHeading";
 
 const educationData = [
@@ -22,67 +22,41 @@ const educationData = [
 ];
 
 const awardsData = [
-  { icon: Trophy, title: "ZF Star Awards", detail: "Q3 2023 and Q4 2024", issuer: "ZF" },
-  { icon: Award, title: "ZF Excellence Awards", detail: "Q4 2022, Q1 2023 and Q3 2024", issuer: "ZF" },
-  { icon: Star, title: "UST Global Star Award", detail: "2021", issuer: "UST Global" },
+  { icon: Trophy, title: "ZF Star Awards", detail: "Q3 2023 and Q4 2024" },
+  { icon: Award, title: "ZF Excellence Awards", detail: "Q4 2022, Q1 2023 and Q3 2024" },
+  { icon: Star, title: "UST Global Star Award", detail: "2021" },
 ];
 
 export default function Education() {
   return (
-    <section id="education" className="relative bg-navy-50 text-navy-900 py-24 md:py-32">
-      <div className="absolute inset-0 bg-grid-light" />
-      <div className="relative max-w-7xl mx-auto px-6 md:px-10 grid lg:grid-cols-2 gap-16">
-        <div>
-          <SectionHeading eyebrow="Education" title="Academic background" />
-          <div className="space-y-4">
-            {educationData.map((edu, idx) => (
-              <motion.div
-                key={edu.degree}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: idx * 0.08 }}
-                className="flex gap-4 rounded-2xl border border-navy-100 bg-white p-5 md:p-6 shadow-sm"
-              >
-                <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-navy-900 text-white">
-                  <GraduationCap size={20} />
-                </div>
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-accent">{edu.period}</p>
-                  <h3 className="mt-1 font-display text-lg font-bold text-navy-900">{edu.degree}</h3>
-                  <p className="mt-1 text-sm text-slate-600">{edu.institution}</p>
-                  {edu.detail && <p className="mt-2 text-sm font-medium text-navy-700">{edu.detail}</p>}
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
+    <Section id="education" tone="mist">
+      <SectionHeading title="Education and awards" />
+      <div className="grid gap-14 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
+        <ol className="divide-y divide-navy-200 border-y border-navy-200">
+          {educationData.map((edu) => (
+            <li key={edu.degree} className="py-7">
+              <h3 className="font-display text-2xl font-bold leading-tight text-navy-900">{edu.degree}</h3>
+              <p className="mt-2 text-lg text-slate-700">{edu.institution}</p>
+              {edu.detail && <p className="mt-1 text-slate-600">{edu.detail}</p>}
+              <p className="mt-2 font-semibold text-navy-500">{edu.period}</p>
+            </li>
+          ))}
+        </ol>
 
-        <div id="recognition">
-          <SectionHeading eyebrow="Recognition" title="Awards" />
-          <div className="space-y-4">
-            {awardsData.map(({ icon: Icon, title, detail, issuer }, idx) => (
-              <motion.div
-                key={title}
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: idx * 0.08 }}
-                className="flex gap-4 rounded-2xl bg-navy-900 p-5 md:p-6 text-white shadow-lg shadow-navy-900/10"
-              >
-                <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-navy-900">
-                  <Icon size={20} />
-                </div>
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-accent-light">{issuer}</p>
-                  <h3 className="mt-1 font-display text-lg font-bold">{title}</h3>
-                  <p className="mt-1 text-sm text-navy-200">{detail}</p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
+        <ul id="recognition" className="space-y-4">
+          {awardsData.map(({ icon: Icon, title, detail }) => (
+            <li key={title} className="flex items-center gap-5 rounded-3xl bg-navy-900 p-6 text-white">
+              <span className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-accent text-navy-950">
+                <Icon size={28} />
+              </span>
+              <span>
+                <span className="font-display block text-xl font-bold">{title}</span>
+                <span className="mt-1 block text-navy-100">{detail}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
-    </section>
+    </Section>
   );
 }

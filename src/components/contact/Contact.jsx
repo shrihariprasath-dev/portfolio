@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
-import { motion } from "framer-motion";
 import { Mail, Phone, MapPin, Send, MessageCircle } from "lucide-react";
+import Section from "../common/Section";
 import SectionHeading from "../common/SectionHeading";
 
 const EMAIL = "shrihariprasath.bs@gmail.com";
@@ -18,7 +18,7 @@ const contactItems = [
 ];
 
 const inputClass =
-  "w-full rounded-xl border border-navy-100 bg-navy-50/50 px-4 py-3 text-sm text-navy-900 placeholder:text-slate-400 focus:outline-none focus:border-accent focus:ring-4 focus:ring-accent/15 transition";
+  "w-full rounded-xl border border-navy-100 bg-navy-50/50 px-4 py-3 text-sm text-navy-900 placeholder:text-slate-500 focus:outline-none focus:border-accent focus:ring-4 focus:ring-accent/15 transition";
 
 export default function Contact() {
   const formRef = useRef(null);
@@ -63,47 +63,44 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="bg-white text-navy-900 py-24 md:py-32">
-      <div className="max-w-7xl mx-auto px-6 md:px-10 grid lg:grid-cols-2 gap-14">
+    <Section id="contact" tone="deep">
+      <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
         <div>
           <SectionHeading
-            eyebrow="Contact"
+            dark
             title="Professional enquiries"
             intro="I welcome enquiries about automotive embedded software, AUTOSAR platforms, software-defined vehicles and electric vehicle programs."
           />
-          <div className="space-y-3">
+          <dl className="divide-y divide-white/15 border-y border-white/15">
             {contactItems.map(({ icon: Icon, label, value, href, external }) => (
-              <div key={label} className="flex items-center gap-4 rounded-2xl border border-navy-100 p-4">
-                <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-navy-900 text-white">
-                  <Icon size={18} />
-                </div>
+              <div key={label} className="flex items-center gap-5 py-5">
+                <Icon size={22} className="shrink-0 text-accent-light" aria-hidden="true" />
                 <div className="min-w-0">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">{label}</p>
-                  {href ? (
-                    <a
-                      href={href}
-                      target={external ? "_blank" : undefined}
-                      rel={external ? "noopener noreferrer" : undefined}
-                      className="font-semibold text-navy-900 hover:text-accent break-all transition-colors">
-                      {value}
-                    </a>
-                  ) : (
-                    <p className="font-semibold text-navy-900">{value}</p>
-                  )}
+                  <dt className="text-sm text-navy-200">{label}</dt>
+                  <dd className="text-lg font-semibold text-white [overflow-wrap:anywhere]">
+                    {href ? (
+                      <a
+                        href={href}
+                        target={external ? "_blank" : undefined}
+                        rel={external ? "noopener noreferrer" : undefined}
+                        className="transition-colors hover:text-accent-light"
+                      >
+                        {value}
+                      </a>
+                    ) : (
+                      value
+                    )}
+                  </dd>
                 </div>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
 
-        <motion.form
+        <form
           ref={formRef}
           onSubmit={sendEmail}
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="self-start space-y-5 rounded-3xl bg-white p-6 md:p-8 border border-navy-100 shadow-2xl shadow-navy-900/10"
+          className="self-start space-y-5 rounded-3xl bg-white p-6 text-navy-900 md:p-10"
         >
           <div>
             <label htmlFor="user_name" className="mb-2 block text-sm font-semibold text-navy-800">Name</label>
@@ -129,10 +126,10 @@ export default function Contact() {
             <Send size={16} /> {status.loading ? "Sending..." : "Send message"}
           </button>
 
-          {status.success && <p role="status" className="text-sm font-medium text-emerald-600">{status.success}</p>}
+          {status.success && <p role="status" className="text-sm font-medium text-emerald-700">{status.success}</p>}
           {status.error && <p role="alert" className="text-sm font-medium text-red-600">{status.error}</p>}
-        </motion.form>
+        </form>
       </div>
-    </section>
+    </Section>
   );
 }

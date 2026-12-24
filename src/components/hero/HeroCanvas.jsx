@@ -1,5 +1,5 @@
-import { Canvas, useFrame } from "@react-three/fiber";
-import { Html, Line } from "@react-three/drei";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Line } from "@react-three/drei";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { AWARDS, CAREER, EDUCATION, MCU_FAMILIES, PERIPHERALS } from "./pcbData";
@@ -7,8 +7,8 @@ import { AWARDS, CAREER, EDUCATION, MCU_FAMILIES, PERIPHERALS } from "./pcbData"
 // A detailed, floating circuit board that tells the career story:
 // U1 -> U5 are the roles in order, wired by buses with signals flowing toward
 // the main controller (current role). Peripherals are skill areas, the bottom
-// row holds education and award LEDs. Hover (or tap) a part for details;
-// otherwise the board walks through the career chips on its own.
+// row holds education and award LEDs. The view moves to the chip named by
+// `focus`; hovering (or tapping) a part reports its details through `onInspect`.
 
 const BOARD_W = 6.8;
 const BOARD_D = 4.6;
@@ -296,10 +296,10 @@ const BOARD_BOX = new THREE.BoxGeometry(BOARD_W, BOARD_T, BOARD_D);
 
 const PARTS = (() => {
   const m = {};
-  CAREER.forEach((c) => (m[c.id] = { info: c.info, pos: c.pos, d: c.size }));
-  PERIPHERALS.forEach((p) => (m[p.id] = { info: p.info, pos: p.pos, d: p.size[1] }));
-  EDUCATION.forEach((e) => (m[e.id] = { info: e.info, pos: e.pos, d: 0.26 }));
-  AWARDS.forEach((a) => (m[a.id] = { info: a.info, pos: a.pos, d: 0.1 }));
+  CAREER.forEach((c) => (m[c.id] = { info: c.info, pos: c.pos}));
+  PERIPHERALS.forEach((p) => (m[p.id] = { info: p.info, pos: p.pos}));
+  EDUCATION.forEach((e) => (m[e.id] = { info: e.info, pos: e.pos}));
+  AWARDS.forEach((a) => (m[a.id] = { info: a.info, pos: a.pos}));
   return m;
 })();
 
@@ -375,26 +375,6 @@ function Pulses() {
       <sphereGeometry args={[0.024, 8, 8]} />
       <meshBasicMaterial color={C.pulse} toneMapped={false} />
     </instancedMesh>
-  );
-}
-
-function Tooltip({ info, position, compact }) {
-  return (
-    <Html position={position} zIndexRange={[20, 0]} style={{ pointerEvents: "none" }}>
-      <div
-        className={`rounded-lg border border-accent/40 bg-navy-950/90 text-left shadow-xl shadow-navy-950/50 backdrop-blur ${
-          compact ? "w-48 px-3 py-2" : "w-64 px-4 py-3"
-        }`}
-        style={{ transform: compact ? "translate(-50%, 6px)" : "translate(-50%, calc(-100% - 10px))" }}
-      >
-        {info.period && (
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-accent-light">{info.period}</p>
-        )}
-        <p className={`font-semibold leading-snug text-white ${compact ? "text-xs" : "text-sm"}`}>{info.title}</p>
-        {info.org && <p className="mt-0.5 text-[11px] text-navy-200">{info.org}</p>}
-        {info.detail && !compact && <p className="mt-1.5 text-[11px] leading-snug text-navy-100">{info.detail}</p>}
-      </div>
-    </Html>
   );
 }
 
@@ -491,9 +471,8 @@ function Led({ id, x, z, label, active, onHover }) {
   );
 }
 
-function Board({ active, onHover, compact }) {
+function Board({ active, onHover }) {
   const { traces, pins, goldPins, capsTan, capsDark, capEnds, vias } = LAYOUT;
-  const activePart = active ? PARTS[active] : null;
 
   return (
     <group>
@@ -662,39 +641,32 @@ function Board({ active, onHover, compact }) {
           <meshStandardMaterial color={C.pad} metalness={0.7} roughness={0.3} />
         </mesh>
       ))}
-
-      {activePart && (
-        <Tooltip
-          info={activePart.info}
-          // On phones the card sits centred under the board so it never runs off-screen.
-          position={
-            compact
-              ? [0, TOP, BOARD_D / 2 + 0.1]
-              : [activePart.pos[0], TOP + 0.2, activePart.pos[1] - activePart.d / 2]
-          }
-          compact={compact}
-        />
-      )}
     </group>
   );
 }
 
-function FloatingBoard({ scale, compact }) {
-  const baseY = compact ? 0.6 : 0.1;
+// How far the view moves towards the chosen chip, across and up: 0 keeps the board still.
+const PAN_X = 0.42;
+const PAN_Y = 0.22;
+const WIDE = 768; // from this canvas width the text sits to the left of the board
+
+function FloatingBoard({ focus, onInspect }) {
   const group = useRef();
   const [hovered, setHovered] = useState(null);
-  const [step, setStep] = useState(CAREER.length - 1);
-
-  // Walk through the career chips when nobody is hovering.
-  useEffect(() => {
-    if (hovered) return undefined;
-    const id = setInterval(() => setStep((s) => (s + 1) % CAREER.length), 3800);
-    return () => clearInterval(id);
-  }, [hovered]);
+  const inspect = (id) => {
+    setHovered(id);
+    onInspect(id ? PARTS[id].info : null);
+  };
+  const viewport = useThree((state) => state.viewport);
+  const wide = useThree((state) => state.size.width >= WIDE);
+  const scale = Math.min((viewport.width * (wide ? 0.62 : 1.02)) / BOARD_W, (viewport.height * 0.74) / BOARD_D);
+  const baseX = wide ? viewport.width * 0.25 : 0;
 
   // Cursor (or touch) position across the whole window, -1..1 on each axis.
   const pointer = useRef({ x: 0, y: 0 });
   const tilt = useRef({ x: 0, y: 0 });
+  const offset = useMemo(() => new THREE.Vector3(), []);
+  const target = useMemo(() => new THREE.Vector3(), []);
   useEffect(() => {
     const onMove = (e) => {
       pointer.current.x = (e.clientX / window.innerWidth) * 2 - 1;
@@ -716,19 +688,23 @@ function FloatingBoard({ scale, compact }) {
     const t = clock.getElapsedTime();
     if (!group.current) return;
     const k = 1 - Math.exp(-delta * 3.5);
-    tilt.current.x += (pointer.current.y * 0.2 - tilt.current.x) * k;
-    tilt.current.y += (pointer.current.x * 0.4 - tilt.current.y) * k;
-    group.current.rotation.x = 1.12 + tilt.current.x + Math.sin(t * 0.5) * 0.03;
-    group.current.rotation.y = tilt.current.y + Math.sin(t * 0.25) * 0.08;
-    group.current.rotation.z = Math.sin(t * 0.3) * 0.02;
-    group.current.position.y = baseY + Math.sin(t * 0.8) * 0.06;
-  });
+    tilt.current.x += (pointer.current.y * 0.14 - tilt.current.x) * k;
+    tilt.current.y += (pointer.current.x * 0.3 - tilt.current.y) * k;
+    group.current.rotation.x = 0.92 + tilt.current.x + Math.sin(t * 0.5) * 0.03;
+    group.current.rotation.y = -0.34 + tilt.current.y + Math.sin(t * 0.25) * 0.06;
+    group.current.rotation.z = 0.16 + Math.sin(t * 0.3) * 0.02;
 
-  const active = hovered ?? CAREER[step].id;
+    const { pos } = PARTS[focus];
+    target.set(pos[0], 0, pos[1]).applyEuler(group.current.rotation).multiplyScalar(-scale);
+    target.set(baseX + target.x * PAN_X, target.y * PAN_Y, 0);
+    offset.lerp(target, 1 - Math.exp(-delta * 2.2));
+    group.current.position.copy(offset);
+    group.current.position.y += Math.sin(t * 0.8) * 0.05;
+  });
 
   return (
     <group ref={group} scale={scale}>
-      <Board active={active} onHover={setHovered} compact={compact} />
+      <Board active={hovered ?? focus} onHover={inspect} />
     </group>
   );
 }
@@ -761,14 +737,15 @@ function Particles() {
   );
 }
 
-export default function HeroCanvas({ compact = false }) {
+export default function HeroCanvas({ focus, onInspect }) {
   return (
-    <div className="w-full h-full">
-      <Canvas style={{ overflow: "visible" }} camera={{ position: [0, 0.3, 6], fov: 45 }} dpr={compact ? [1, 1.5] : [1, 2]}>
-        <ambientLight intensity={0.75} />
-        <directionalLight position={[4, 6, 5]} intensity={1.6} />
-        <pointLight position={[-4, 2, 3]} intensity={12} color="#4f8cff" />
-        <FloatingBoard scale={compact ? 0.61 : 0.64} compact={compact} />
+    <div className="h-full w-full">
+      <Canvas style={{ overflow: "visible" }} camera={{ position: [0, 0.3, 6], fov: 45 }} dpr={[1, 2]}>
+        <ambientLight intensity={0.9} />
+        <directionalLight position={[4, 6, 5]} intensity={2.2} />
+        <pointLight position={[-4, 2, 3]} intensity={22} color="#4f8cff" />
+        <pointLight position={[3, 1, 3]} intensity={10} color="#cfe0ff" />
+        <FloatingBoard focus={focus} onInspect={onInspect} />
         <Particles />
       </Canvas>
     </div>

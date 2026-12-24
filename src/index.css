@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
 
   /* Dark blue scale */
   --color-navy-50: #eef3fb;
@@ -39,28 +39,43 @@ section {
   scroll-margin-top: 80px;
 }
 
+/* Headings use the wide cut of the same typeface */
 .font-display {
   font-family: var(--font-display);
+  font-stretch: 118%;
+  letter-spacing: -0.025em;
 }
 
-/* Subtle engineering grid used on dark sections */
-.bg-grid {
-  background-image:
-    linear-gradient(rgba(143, 182, 255, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(143, 182, 255, 0.06) 1px, transparent 1px);
-  background-size: 48px 48px;
+.road-flow {
+  animation: road-flow 0.8s linear infinite;
 }
 
-.bg-grid-light {
-  background-image:
-    linear-gradient(rgba(11, 28, 61, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(11, 28, 61, 0.05) 1px, transparent 1px);
-  background-size: 48px 48px;
+@keyframes road-flow {
+  to {
+    stroke-dashoffset: 48;
+  }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+.hero-rise {
+  animation: hero-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+/* Fills while the hero waits before moving to the next area; matches STOP_MS */
+.hero-progress {
+  transform-origin: left;
+  animation: hero-progress 4.2s linear both;
+}
+
+@keyframes hero-progress {
+  from {
+    transform: scaleX(0);
   }
 }
 
@@ -72,5 +87,18 @@ section {
 @keyframes lab-flow {
   to {
     stroke-dashoffset: -16;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-rise,
+  .hero-progress,
+  .lab-flow,
+  .road-flow {
+    animation: none;
   }
 }

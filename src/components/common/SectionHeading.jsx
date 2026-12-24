@@ -1,23 +1,15 @@
-export default function SectionHeading({ eyebrow, title, intro, dark = false }) {
+export default function SectionHeading({ title, intro, dark = false }) {
   return (
-    <div className="mb-14 max-w-3xl">
-      <p
-        className={`text-xs font-semibold uppercase tracking-[0.25em] ${
-          dark ? "text-accent-light" : "text-accent"
-        }`}
-      >
-        {eyebrow}
-      </p>
+    <div className="mb-10 max-w-4xl md:mb-16">
       <h2
-        className={`font-display mt-3 text-3xl md:text-5xl font-extrabold tracking-tight ${
+        className={`font-display text-4xl font-extrabold leading-[1.05] text-balance md:text-6xl ${
           dark ? "text-white" : "text-navy-900"
         }`}
       >
         {title}
       </h2>
-      <div className={`mt-5 h-1 w-16 rounded-full ${dark ? "bg-accent-light" : "bg-accent"}`} />
       {intro && (
-        <p className={`mt-6 text-base md:text-lg leading-relaxed ${dark ? "text-navy-200" : "text-slate-600"}`}>
+        <p className={`mt-5 max-w-2xl text-lg leading-relaxed md:text-xl ${dark ? "text-navy-100" : "text-slate-600"}`}>
           {intro}
         </p>
       )}

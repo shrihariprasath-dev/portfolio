@@ -9,26 +9,17 @@ import PowerDemo from "./PowerDemo";
 import PipelineDemo from "./PipelineDemo";
 import SdvDemo from "./SdvDemo";
 
-// In career order. Each demo opens from a link such as #lab-steering. `experience` must stay backed by the CV
+// EPS and AUTOSAR first, then SDV, with power systems last. Each demo opens from a link such as #lab-steering. `experience` must stay backed by the CV
 // or by what the site owner has confirmed.
 const demos = [
   {
-    id: "lab-power",
-    label: "Hybrid power",
-    org: "SS Systems",
-    era: "2013 – 2019",
-    title: "Hybrid solar and grid power",
-    experience: "At SS Systems I worked mainly on hybrid power systems that combine solar and grid supply, on-grid and off-grid, and on industrial power systems. I also developed an IoT system to monitor and control online UPS fleets.",
-    Demo: PowerDemo,
-  },
-  {
-    id: "lab-pipeline",
-    label: "EPS platform",
-    org: "UST Global",
-    era: "2019 – 2022",
-    title: "Releasing EPS platform software",
-    experience: "At UST Global I worked in the platform team for Electric Power Steering, developing and integrating software components. As part of that role I supported CI/CD adoption with Bitbucket and Jenkins, which this model shows.",
-    Demo: PipelineDemo,
+    id: "lab-autosar",
+    label: "AUTOSAR",
+    org: "ZF",
+    era: "2022 – present",
+    title: "Signal flow through the AUTOSAR layers",
+    experience: "I currently develop ECU software for an EPS product on Classic AUTOSAR. I configure BSW and MCAL, work with complex drivers, and have generated RTE, OS and NVM artifacts for steering ECUs.",
+    Demo: AutosarDemo,
   },
   {
     id: "lab-steering",
@@ -38,15 +29,6 @@ const demos = [
     title: "Electric power steering architectures",
     experience: "EPS is my core expertise. At ZF in Hyderabad I worked on Column Drive, Belt Drive and Steer-by-Wire, integrating application software, AUTOSAR BSW and low-level drivers, and I continue with steering in Korea.",
     Demo: SteeringDemo,
-  },
-  {
-    id: "lab-autosar",
-    label: "AUTOSAR",
-    org: "ZF",
-    era: "2022 – present",
-    title: "Signal flow through the AUTOSAR layers",
-    experience: "I configure BSW and MCAL, work with complex drivers, and have generated RTE, OS and NVM artifacts for steering ECUs.",
-    Demo: AutosarDemo,
   },
   {
     id: "lab-boot",
@@ -67,6 +49,15 @@ const demos = [
     Demo: CanDemo,
   },
   {
+    id: "lab-pipeline",
+    label: "EPS platform",
+    org: "UST Global",
+    era: "2019 – 2022",
+    title: "Releasing EPS platform software",
+    experience: "At UST Global I worked in the platform team for Electric Power Steering, developing and integrating software components. As part of that role I supported CI/CD adoption with Bitbucket and Jenkins, which this model shows.",
+    Demo: PipelineDemo,
+  },
+  {
     id: "lab-sdv",
     label: "SDV",
     org: "ZF",
@@ -74,6 +65,15 @@ const demos = [
     title: "Over-the-air update of a software-defined vehicle",
     experience: "In Korea I work within the application system engineering team on software-defined vehicle systems. My platform skills include AUTOSAR Adaptive, SDV middleware and over-the-air updates with A/B swap.",
     Demo: SdvDemo,
+  },
+  {
+    id: "lab-power",
+    label: "Hybrid power",
+    org: "SS Systems",
+    era: "2013 – 2019",
+    title: "Hybrid solar and grid power",
+    experience: "At SS Systems I worked mainly on hybrid power systems that combine solar and grid supply, on-grid and off-grid, and on industrial power systems. I also developed an IoT system to monitor and control online UPS fleets.",
+    Demo: PowerDemo,
   },
 ];
 
@@ -132,7 +132,7 @@ export default function Lab() {
       <SectionHeading
         dark
         title="Operate the systems behind my career"
-        intro="Seven working models on one signal path, from power electronics to software-defined vehicles. Choose a station and take the controls."
+        intro="Seven working models on one signal path, from EPS and AUTOSAR to software-defined vehicles and power systems. Choose a station and take the controls."
       />
 
       <div

@@ -66,7 +66,7 @@ export const CAREER = [
       title: "Software Engineer Expert",
       org: "ZF Overseas Inc. · Seoul (onsite)",
       period: "Oct 2026 – Present",
-      detail: "Chassis software (brake, steering and VMC) and OEM software interface for Asia Pacific. Core expertise in EPS.",
+      detail: "ECU software development for an EPS product on Classic AUTOSAR, and OEM software interface for Asia Pacific.",
     },
   },
 ];

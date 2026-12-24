@@ -214,3 +214,27 @@ export function FleetArt() {
     </svg>
   );
 }
+
+export function SdvArt() {
+  return (
+    <svg {...frame}>
+      <path d="M104 64H262C316 64 344 92 344 138S316 212 262 212H104C76 212 62 190 62 138S76 64 104 64Z" fill="#132a57" stroke="#8fb6ff" strokeWidth="4" />
+      {[
+        [118, 94],
+        [118, 182],
+        [280, 94],
+        [280, 182],
+      ].map(([x, y]) => (
+        <g key={`${x}${y}`}>
+          <path d={`M200 138V${y}H${x}`} stroke="#5a80c4" strokeWidth="5" />
+          <path d={`M200 138V${y}H${x}`} stroke="#fff" strokeWidth="5" strokeDasharray="5 11" className="lab-flow" />
+          <rect x={x - 17} y={y - 13} width="34" height="26" rx="6" fill="#06112a" stroke="#b3c7ea" strokeWidth="4" />
+        </g>
+      ))}
+      <rect x="168" y="112" width="64" height="52" rx="10" fill="#4f8cff" stroke="#fff" strokeWidth="4" />
+      {/* the update arriving over the air */}
+      <path d="M200 100V54" stroke="#fff" strokeWidth="4" strokeDasharray="2 9" />
+      <path d="M174 48A20 20 0 0 1 176 12A30 30 0 0 1 230 14A18 18 0 0 1 230 48Z" fill="#eef3fb" />
+    </svg>
+  );
+}

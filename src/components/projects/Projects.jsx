@@ -8,6 +8,7 @@ import {
   LayersArt,
   LockArt,
   PipelineArt,
+  SdvArt,
   SolarArt,
   StabilizerArt,
   SteeringArt,
@@ -15,12 +16,12 @@ import {
 } from "./artwork";
 
 // `demo` links a card to the matching demo in the lab section.
-const projects = [
+const automotive = [
   {
-    title: "Steering ECU software",
+    title: "EPS ECU software on Classic AUTOSAR",
     org: "ZF",
     description:
-      "Application software, ECU integration and release readiness on AUTOSAR-based chassis platforms, through DV/PV validation to SOP.",
+      "My current work: automotive ECU software development for an EPS product, with ECU integration and release readiness through DV/PV validation to SOP.",
     demo: { href: "#lab-autosar", label: "View the signal flow" },
     Art: LayersArt,
   },
@@ -54,6 +55,16 @@ const projects = [
     Art: PipelineArt,
   },
   {
+    title: "Software-defined vehicles",
+    org: "ZF, Korea",
+    description: "Work on software-defined vehicle systems within the application system engineering team in Korea.",
+    demo: { href: "#lab-sdv", label: "Send an update to the car" },
+    Art: SdvArt,
+  },
+];
+
+const power = [
+  {
     title: "Hybrid solar and grid power",
     org: "SS Systems",
     description: "Power systems that combine solar and grid supply, on-grid and off-grid, including smart solar UPS and MPPT chargers.",
@@ -81,13 +92,45 @@ const projects = [
   },
 ];
 
+// A sideways carousel on phones, a grid from md up
+function Cards({ projects, columns }) {
+  return (
+    <div
+      className={`-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-4 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:px-0 md:pb-0 ${columns}`}
+    >
+      {projects.map(({ title, org, description, demo, Art }) => (
+        <article key={title} className="flex w-[82%] shrink-0 snap-start flex-col overflow-hidden rounded-3xl bg-navy-900 md:w-auto">
+          <div className="aspect-[5/3] bg-gradient-to-br from-navy-700 to-navy-900">
+            <Art />
+          </div>
+          <div className="flex flex-1 flex-col p-6 md:p-7">
+            <p className="text-navy-200">{org}</p>
+            <h3 className="font-display mt-1 text-2xl font-bold leading-tight text-white">{title}</h3>
+            <p className="mb-5 mt-3 leading-7 text-navy-100">{description}</p>
+            {demo && (
+              <a
+                href={demo.href}
+                className="mt-auto inline-flex items-center gap-1.5 self-start font-semibold text-white underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-light"
+              >
+                {demo.label} <ArrowUp size={16} />
+              </a>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+}
+
 export default function Projects() {
   return (
     <Section id="projects" tone="deep">
-      <SectionHeading dark title="Selected work" intro="Research, vehicle programs and products from each stage of my career." />
+      <SectionHeading dark title="Selected work" intro="Vehicle programs, research and products from each stage of my career." />
+
+      <Cards projects={automotive} columns="lg:grid-cols-3" />
 
       {/* Confidential: name the topic only. Do not add method, data or results here. */}
-      <article className="grid overflow-hidden rounded-3xl bg-navy-900 md:grid-cols-[1.35fr_1fr]">
+      <article className="my-6 grid overflow-hidden rounded-3xl bg-navy-900 md:grid-cols-[1.35fr_1fr]">
         <div className="h-60 bg-gradient-to-br from-[#2a5fd0] to-navy-800 md:h-[26rem]">
           <EvArt />
         </div>
@@ -101,29 +144,7 @@ export default function Projects() {
         </div>
       </article>
 
-      {/* A sideways carousel on phones, a grid from md up */}
-      <div className="-mx-6 mt-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-4 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:px-0 lg:grid-cols-3">
-        {projects.map(({ title, org, description, demo, Art }) => (
-          <article key={title} className="flex w-[82%] shrink-0 snap-start flex-col overflow-hidden rounded-3xl bg-navy-900 md:w-auto">
-            <div className="h-52 bg-gradient-to-br from-navy-700 to-navy-900 md:h-60">
-              <Art />
-            </div>
-            <div className="flex flex-1 flex-col p-6 md:p-7">
-              <p className="text-navy-200">{org}</p>
-              <h3 className="font-display mt-1 text-2xl font-bold leading-tight text-white">{title}</h3>
-              <p className="mb-5 mt-3 leading-7 text-navy-100">{description}</p>
-              {demo && (
-                <a
-                  href={demo.href}
-                  className="mt-auto inline-flex items-center gap-1.5 self-start font-semibold text-white underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-light"
-                >
-                  {demo.label} <ArrowUp size={16} />
-                </a>
-              )}
-            </div>
-          </article>
-        ))}
-      </div>
+      <Cards projects={power} columns="lg:grid-cols-4" />
     </Section>
   );
 }

@@ -5,20 +5,6 @@ import SectionHeading from "../common/SectionHeading";
 // RTOS sits with AUTOSAR & Platform (beside OS): it is an operating system, not a language.
 const skillGroups = [
   {
-    title: "Languages",
-    items: ["C", "C++", "Embedded C", "Python"],
-  },
-  {
-    title: "Automotive Domains",
-    items: [
-      "Electric Power Steering (EPS)",
-      "Electric Power Brake (EPB)",
-      "Vehicle Motion Control (VMC)",
-      "Chassis Systems",
-      "Software-Defined Vehicles (SDV)",
-    ],
-  },
-  {
     title: "AUTOSAR & Platform",
     items: [
       "AUTOSAR Classic",
@@ -29,6 +15,16 @@ const skillGroups = [
       "RTOS",
       "NVM",
       "SDV Middleware",
+    ],
+  },
+  {
+    title: "Automotive Domains",
+    items: [
+      "Electric Power Steering (EPS)",
+      "Electric Power Brake (EPB)",
+      "Vehicle Motion Control (VMC)",
+      "Chassis Systems",
+      "Software-Defined Vehicles (SDV)",
     ],
   },
   {
@@ -44,22 +40,8 @@ const skillGroups = [
     items: ["Renesas RH850", "Infineon AURIX TC2xx / TC3xx", "STM32", "PIC"],
   },
   {
-    title: "Power Electronics & IoT",
-    items: [
-      "Hybrid Solar and Grid Systems (On-Grid / Off-Grid)",
-      "Smart Solar UPS",
-      "MPPT Charger",
-      "Online UPS",
-      "Static Stabilizer",
-      "Solar Water Pumps",
-      "Mobile Tower Power Systems",
-      "Analog Circuit Design",
-      "IoT Fleet Monitoring",
-    ],
-  },
-  {
-    title: "EV Systems Design",
-    items: ["Batteries", "Motor Design", "Inverter Design", "Charging Infrastructure", "V2X Communication", "Energy Storage"],
+    title: "Languages",
+    items: ["C", "C++", "Embedded C", "Python"],
   },
   {
     title: "Tools",
@@ -94,6 +76,24 @@ const skillGroups = [
       "V-Model",
       "ASPICE",
       "ISO 26262",
+    ],
+  },
+  {
+    title: "EV Systems Design",
+    items: ["Batteries", "Motor Design", "Inverter Design", "Charging Infrastructure", "V2X Communication", "Energy Storage"],
+  },
+  {
+    title: "Power Electronics & IoT",
+    items: [
+      "Hybrid Solar and Grid Systems (On-Grid / Off-Grid)",
+      "Smart Solar UPS",
+      "MPPT Charger",
+      "Online UPS",
+      "Static Stabilizer",
+      "Solar Water Pumps",
+      "Mobile Tower Power Systems",
+      "Analog Circuit Design",
+      "IoT Fleet Monitoring",
     ],
   },
 ];

@@ -48,12 +48,11 @@ export default function Hero() {
             <span className="block text-accent-light">Basuvaiyan</span>
           </h1>
           <p className="mt-4 text-balance text-xl font-medium leading-snug text-white md:mt-6 md:max-w-lg md:text-2xl xl:text-3xl">
-            From the steering wheel to <span className="whitespace-nowrap">Edge AI-enabled</span> EV systems, with roots in power
-            electronics.
+            Automotive ECU software for Electric Power Steering on Classic AUTOSAR.
           </p>
           <p className="mt-4 hidden max-w-md text-lg leading-relaxed text-navy-100 md:block">
-            Software Engineer Expert at ZF in Seoul, developing automotive ECU software for Electric Power Steering on Classic
-            AUTOSAR. 13+ years in embedded systems.
+            Software Engineer Expert at ZF in Seoul, with 13+ years in embedded systems. My expertise also covers
+            software-defined vehicles, Edge AI-enabled EV systems and power systems.
           </p>
         </div>
       </div>

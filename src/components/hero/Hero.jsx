@@ -111,7 +111,7 @@ export default function Hero() {
           </p>
           <div className="mt-5 flex shrink-0 gap-3 md:mt-0">
             <a
-              href="#lab"
+              href="#projects"
               className="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white px-6 py-3.5 font-semibold text-navy-900 transition-colors hover:bg-navy-100"
             >
               Explore my work <ArrowDown size={18} />

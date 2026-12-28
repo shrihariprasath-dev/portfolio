@@ -1,4 +1,5 @@
 import Section from "../common/Section";
+import Lab from "../lab/Lab";
 
 const stats = [
   { value: "13+", label: "years in embedded systems" },
@@ -29,7 +30,7 @@ export default function About() {
         {stats.map(({ value, label }) => (
           <div key={label} className="flex flex-col-reverse justify-end">
             <dt className="mt-2 max-w-40 leading-snug text-slate-600">{label}</dt>
-            <dd className="font-display text-6xl font-extrabold leading-none text-accent md:text-8xl">{value}</dd>
+            <dd className="font-display text-6xl font-extrabold leading-none text-accent md:text-7xl lg:text-8xl">{value}</dd>
           </div>
         ))}
       </dl>
@@ -55,6 +56,8 @@ export default function About() {
         <span className="font-semibold text-navy-900">Areas of interest: </span>
         {interests.join(", ")}.
       </p>
+
+      <Lab />
     </Section>
   );
 }

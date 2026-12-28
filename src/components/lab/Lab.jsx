@@ -1,6 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import Section from "../common/Section";
-import SectionHeading from "../common/SectionHeading";
 import SteeringDemo from "./SteeringDemo";
 import AutosarDemo from "./AutosarDemo";
 import BootDemo from "./BootDemo";
@@ -79,6 +77,7 @@ const demos = [
 
 const demoFromHash = () => demos.find((d) => `#${d.id}` === window.location.hash);
 
+// The interactive demos, shown inside the About section.
 export default function Lab() {
   const [activeId, setActiveId] = useState(() => (demoFromHash() ?? demos[0]).id);
   const tabRefs = useRef({});
@@ -87,7 +86,11 @@ export default function Lab() {
   useEffect(() => {
     // The tabs do not exist yet when the browser first looks for a shared link's target.
     const demo = demoFromHash();
-    if (demo) tabRefs.current[demo.id]?.scrollIntoView();
+    if (!demo) return;
+    const show = () => tabRefs.current[demo.id]?.scrollIntoView();
+    show();
+    // The About text above changes height once the web fonts arrive.
+    document.fonts?.ready.then(show);
   }, []);
 
   useEffect(() => {
@@ -128,12 +131,13 @@ export default function Lab() {
   const { title, experience, Demo } = demos.find((d) => d.id === activeId);
 
   return (
-    <Section id="lab" tone="navy">
-      <SectionHeading
-        dark
-        title="Operate the systems behind my career"
-        intro="Seven working models on one signal path, from EPS and AUTOSAR to software-defined vehicles and power systems. Choose a station and take the controls."
-      />
+    <div id="lab" className="mt-20 scroll-mt-24 md:mt-28">
+      <h3 className="font-display text-3xl font-extrabold leading-tight text-balance text-navy-900 md:text-5xl">
+        Operate the systems behind my career
+      </h3>
+      <p className="mb-10 mt-4 max-w-2xl text-lg leading-relaxed text-slate-600 md:mb-14">
+        Seven working models on one signal path, from EPS and AUTOSAR to software-defined vehicles and power systems. Choose a station and take the controls.
+      </p>
 
       <div
         ref={listRef}
@@ -162,21 +166,21 @@ export default function Lab() {
               {/* The copper trace and this station's pad */}
               {i < demos.length - 1 && (
                 <svg className="absolute left-0 top-4 h-1 w-full overflow-visible" aria-hidden="true">
-                  <line x1="0" x2="100%" y1="2" y2="2" className="stroke-navy-500" strokeWidth="3" />
-                  <line x1="0" x2="100%" y1="2" y2="2" className="lab-flow stroke-accent-light" strokeWidth="3" strokeDasharray="4 12" />
+                  <line x1="0" x2="100%" y1="2" y2="2" className="stroke-navy-200" strokeWidth="3" />
+                  <line x1="0" x2="100%" y1="2" y2="2" className="lab-flow stroke-accent" strokeWidth="3" strokeDasharray="4 12" />
                 </svg>
               )}
               <span
                 className={`relative grid h-7 w-7 place-items-center rounded-full border-[3px] transition-colors ${
                   active
-                    ? "border-white bg-accent shadow-[0_0_24px_4px_rgba(79,140,255,0.7)]"
-                    : "border-navy-300 bg-navy-900 group-hover:border-white"
+                    ? "border-navy-900 bg-accent shadow-[0_0_0_6px_rgba(79,140,255,0.2)]"
+                    : "border-navy-300 bg-white group-hover:border-navy-700"
                 }`}
               />
-              <span className={`mt-4 block font-display text-lg font-bold transition-colors ${active ? "text-white" : "text-navy-200 group-hover:text-white"}`}>
+              <span className={`mt-4 block font-display text-lg font-bold transition-colors ${active ? "text-navy-900" : "text-navy-500 group-hover:text-navy-900"}`}>
                 {label}
               </span>
-              <span className="mt-1 block text-sm leading-5 text-navy-200">
+              <span className="mt-1 block text-sm leading-5 text-slate-600">
                 {org}
                 <span className="block whitespace-nowrap">{era}</span>
               </span>
@@ -189,16 +193,16 @@ export default function Lab() {
         id="lab-panel"
         role="tabpanel"
         aria-labelledby={activeId}
-        className="rounded-3xl bg-navy-950 p-5 shadow-2xl shadow-navy-950/60 ring-1 ring-white/15 md:p-10"
+        className="-mx-3 rounded-3xl bg-navy-950 p-5 md:mx-0 md:p-10"
       >
-        <h3 className="font-display text-2xl font-bold text-white md:text-3xl">{title}</h3>
+        <h4 className="font-display text-2xl font-bold text-white md:text-3xl">{title}</h4>
         <p className="mb-8 mt-3 max-w-3xl leading-7 text-navy-100">{experience}</p>
         <Demo />
       </div>
 
-      <p className="mt-5 text-sm text-navy-200">
+      <p className="mt-5 text-sm text-slate-600">
         These are simplified teaching models with made-up values. They contain no employer or customer designs or data.
       </p>
-    </Section>
+    </div>
   );
 }

@@ -1,5 +1,6 @@
 import Section from "../common/Section";
 import Lab from "../lab/Lab";
+import { STOPS } from "../hero/stops";
 
 const stats = [
   { value: "13+", label: "years in embedded systems" },
@@ -23,7 +24,7 @@ export default function About() {
   return (
     <Section id="about" tone="white">
       <h2 className="font-display max-w-5xl text-3xl font-extrabold leading-[1.12] text-balance md:text-6xl md:leading-[1.05]">
-        I develop ECU software for electric power steering on Classic AUTOSAR.
+        ECU software for Electric Power Steering, built on AUTOSAR architecture.
       </h2>
 
       <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 md:mt-20 md:grid-cols-4">
@@ -37,22 +38,25 @@ export default function About() {
 
       <div className="mt-14 grid gap-6 text-lg leading-8 text-slate-600 md:mt-20 md:grid-cols-2 md:gap-16">
         <p>
-          I am a <strong className="font-semibold text-navy-900">Software Engineer Expert at ZF</strong> in Seoul, where I have
-          been onsite with ZF Overseas since September 2025. I currently develop automotive ECU software for an Electric Power Steering
-          (EPS) product, using Classic AUTOSAR architecture. I am also the primary software interface between the OEM customer and
-          ZF&apos;s global software teams across Asia Pacific. My core expertise is EPS (Column Drive, Belt Drive
-          and Steer-by-Wire), and my work also covers brake, vehicle motion control and software-defined vehicle
-          systems.
+          <strong className="font-semibold text-navy-900">Software Engineer Expert at ZF</strong> in Seoul, onsite with ZF Overseas
+          since September 2025. The current role covers automotive ECU software development for an Electric Power Steering (EPS)
+          product, and serves as the primary software interface between the OEM customer and ZF&apos;s global software teams across
+          Asia Pacific. Core expertise lies in EPS (Column Drive, Belt Drive and Steer-by-Wire), and extends to brake, vehicle
+          motion control and software-defined vehicle systems.
         </p>
         <p>
-          I specialise in deterministic, standards-compliant real-time ECUs, with strong command of AUTOSAR Basic Software, MCAL,
-          complex drivers and Secure Boot, delivered under ISO 26262, ISO/SAE 21434 and ASPICE. Out of my own interest, I have also
-          carried out EV systems design through a postgraduate course at CART, IIT Delhi. My automotive career began in the EPS platform
-          team at UST Global, after hybrid solar and grid power and industrial power systems at SS Systems.
+          Specialised in deterministic, standards-compliant real-time ECUs, with expertise in AUTOSAR architecture (Classic and
+          Adaptive), Basic Software, MCAL, complex drivers and Secure Boot, delivered under ISO 26262, ISO/SAE 21434 and ASPICE.
+          Earlier roles include EPS platform software with CI/CD automation at UST Global, and industrial electronics at SS Systems.
+          Electric vehicle design was pursued out of personal interest through a postgraduate course at CART, IIT Delhi.
         </p>
       </div>
 
       <p className="mt-12 border-t border-navy-100 pt-6 leading-8 text-slate-600">
+        <span className="font-semibold text-navy-900">Areas of expertise: </span>
+        {STOPS.map((s) => s.label).join(", ")}.
+      </p>
+      <p className="mt-3 leading-8 text-slate-600">
         <span className="font-semibold text-navy-900">Areas of interest: </span>
         {interests.join(", ")}.
       </p>

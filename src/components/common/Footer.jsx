@@ -14,7 +14,7 @@ export default function Footer() {
         <div className="text-center md:text-left">
           <p className="font-display text-xl font-extrabold text-white">Shrihariprasath Basuvaiyan</p>
           <p className="mt-2 text-sm text-navy-200">
-            Embedded Software Engineer · AUTOSAR · IoT · ADAS · SDV &amp; EV Technology
+            Embedded Software Engineer · AUTOSAR · CI/CD · EPS · SDVs · EV Design · Industrial Electronics
           </p>
         </div>
         <nav className="flex flex-wrap justify-center gap-6 text-sm font-medium">

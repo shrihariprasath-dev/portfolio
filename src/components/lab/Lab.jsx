@@ -7,26 +7,44 @@ import PowerDemo from "./PowerDemo";
 import PipelineDemo from "./PipelineDemo";
 import SdvDemo from "./SdvDemo";
 
-// EPS and AUTOSAR first, then SDV, with power systems last. Each demo opens from a link such as #lab-steering. `experience` must stay backed by the CV
-// or by what the site owner has confirmed.
+// Order follows the areas of expertise in hero/stops.js. Each demo opens from a link such as
+// #lab-steering. `experience` must stay backed by the CV or by what the site owner has confirmed.
 const demos = [
   {
     id: "lab-autosar",
-    label: "AUTOSAR",
+    label: "AUTOSAR architecture",
     org: "ZF",
     era: "2022 – present",
     title: "Signal flow through the AUTOSAR layers",
-    experience: "I currently develop ECU software for an EPS product on Classic AUTOSAR. I configure BSW and MCAL, work with complex drivers, and have generated RTE, OS and NVM artifacts for steering ECUs.",
+    experience: "Expertise in AUTOSAR architecture, Classic and Adaptive. Current work covers ECU software for an EPS product on Classic AUTOSAR, including BSW and MCAL configuration, complex drivers, and RTE, OS and NVM artifacts for steering ECUs. This model shows the Classic layers.",
     Demo: AutosarDemo,
   },
   {
+    id: "lab-pipeline",
+    label: "CI/CD Automation",
+    org: "UST Global",
+    era: "2019 – 2022",
+    title: "Releasing EPS platform software",
+    experience: "Development and integration of software components in the Electric Power Steering platform team at UST Global. The role included support for CI/CD adoption with Bitbucket and Jenkins, which this model shows.",
+    Demo: PipelineDemo,
+  },
+  {
     id: "lab-steering",
-    label: "Steering",
+    label: "Electric Power Steering",
     org: "ZF",
     era: "2022 – present",
     title: "Electric power steering architectures",
-    experience: "EPS is my core expertise. At ZF in Hyderabad I worked on Column Drive, Belt Drive and Steer-by-Wire, integrating application software, AUTOSAR BSW and low-level drivers, and I continue with steering in Korea.",
+    experience: "Core expertise in EPS. Integration of application software, AUTOSAR BSW and low-level drivers for Column Drive, Belt Drive and Steer-by-Wire at ZF in Hyderabad, with steering work continuing in Korea.",
     Demo: SteeringDemo,
+  },
+  {
+    id: "lab-sdv",
+    label: "SDVs",
+    org: "ZF",
+    era: "2025 – present",
+    title: "Over-the-air update of a software-defined vehicle",
+    experience: "Work on software-defined vehicle systems within the application system engineering team in Korea. Platform skills include Adaptive AUTOSAR, SDV middleware and over-the-air updates with A/B swap.",
+    Demo: SdvDemo,
   },
   {
     id: "lab-boot",
@@ -34,7 +52,7 @@ const demos = [
     org: "ZF",
     era: "2022 – present",
     title: "Secure Boot chain of trust",
-    experience: "I integrate Secure Boot and Secure Application features into ECU software to OEM cybersecurity requirements.",
+    experience: "Integration of Secure Boot and Secure Application features into ECU software to OEM cybersecurity requirements.",
     Demo: BootDemo,
   },
   {
@@ -43,34 +61,16 @@ const demos = [
     org: "ZF",
     era: "2022 – present",
     title: "CAN frame encoding and error detection",
-    experience: "I work with CAN, CAN FD and FlexRay, using CANoe, CANalyzer and CANape.",
+    experience: "Practical experience with CAN, CAN FD and FlexRay, using CANoe, CANalyzer and CANape.",
     Demo: CanDemo,
   },
   {
-    id: "lab-pipeline",
-    label: "EPS platform",
-    org: "UST Global",
-    era: "2019 – 2022",
-    title: "Releasing EPS platform software",
-    experience: "At UST Global I worked in the platform team for Electric Power Steering, developing and integrating software components. As part of that role I supported CI/CD adoption with Bitbucket and Jenkins, which this model shows.",
-    Demo: PipelineDemo,
-  },
-  {
-    id: "lab-sdv",
-    label: "SDV",
-    org: "ZF",
-    era: "2025 – present",
-    title: "Over-the-air update of a software-defined vehicle",
-    experience: "In Korea I work within the application system engineering team on software-defined vehicle systems. My platform skills include AUTOSAR Adaptive, SDV middleware and over-the-air updates with A/B swap.",
-    Demo: SdvDemo,
-  },
-  {
     id: "lab-power",
-    label: "Hybrid power",
+    label: "Industrial Electronics",
     org: "SS Systems",
     era: "2013 – 2019",
     title: "Hybrid solar and grid power",
-    experience: "At SS Systems I worked mainly on hybrid power systems that combine solar and grid supply, on-grid and off-grid, and on industrial power systems. I also developed an IoT system to monitor and control online UPS fleets.",
+    experience: "Development of hybrid power systems that combine solar and grid supply, on-grid and off-grid, and of industrial power systems at SS Systems. The work also included an IoT system to monitor and control online UPS fleets.",
     Demo: PowerDemo,
   },
 ];
@@ -133,10 +133,10 @@ export default function Lab() {
   return (
     <div id="lab" className="mt-20 scroll-mt-24 md:mt-28">
       <h3 className="font-display text-3xl font-extrabold leading-tight text-balance text-navy-900 md:text-5xl">
-        Operate the systems behind my career
+        Interactive system demonstrations
       </h3>
       <p className="mb-10 mt-4 max-w-2xl text-lg leading-relaxed text-slate-600 md:mb-14">
-        Seven working models on one signal path, from EPS and AUTOSAR to software-defined vehicles and power systems. Choose a station and take the controls.
+        Seven working models on one signal path, from AUTOSAR architecture to industrial electronics. Select a system to operate its model.
       </p>
 
       <div
@@ -177,7 +177,7 @@ export default function Lab() {
                     : "border-navy-300 bg-white group-hover:border-navy-700"
                 }`}
               />
-              <span className={`mt-4 block font-display text-lg font-bold transition-colors ${active ? "text-navy-900" : "text-navy-500 group-hover:text-navy-900"}`}>
+              <span className={`mt-4 block min-h-14 pr-2 lg:min-h-21 xl:min-h-14 font-display text-lg font-bold transition-colors ${active ? "text-navy-900" : "text-navy-500 group-hover:text-navy-900"}`}>
                 {label}
               </span>
               <span className="mt-1 block text-sm leading-5 text-slate-600">

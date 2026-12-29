@@ -15,8 +15,8 @@ export default function EvDesign() {
     <Section id="ev" tone="blue">
       <SectionHeading
         dark
-        title="EV systems design"
-        intro="EV systems design is my own interest, separate from my role at ZF. I pursued it through a postgraduate course at CART, IIT Delhi, a renowned Indian research centre for electric vehicle technology that supports leading EV OEMs in the country."
+        title="Electric vehicle design"
+        intro="This design work was pursued out of personal interest, separate from the role at ZF, through a postgraduate course at CART, IIT Delhi, a renowned Indian research centre for electric vehicle technology that supports leading EV OEMs in the country."
       />
 
       <div role="group" aria-label="Operating mode" className="flex flex-wrap gap-2 md:gap-3">

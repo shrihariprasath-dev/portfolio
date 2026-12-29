@@ -31,7 +31,7 @@ export default function Hero() {
     if (item) list.scrollTo({ left: item.offsetLeft - 24, behavior: reducedMotion ? "auto" : "smooth" });
   }, [stop, reducedMotion]);
 
-  const { part, text, demo, action = "See it working" } = STOPS[stop];
+  const { part, text, demo, action = "View the demonstration" } = STOPS[stop];
 
   return (
     <section
@@ -48,11 +48,11 @@ export default function Hero() {
             <span className="block text-accent-light">Basuvaiyan</span>
           </h1>
           <p className="mt-4 text-balance text-xl font-medium leading-snug text-white md:mt-6 md:max-w-lg md:text-2xl xl:text-3xl">
-            Automotive ECU software for Electric Power Steering on Classic AUTOSAR.
+            Automotive ECU software for Electric Power Steering, with expertise in Classic and Adaptive AUTOSAR.
           </p>
           <p className="mt-4 hidden max-w-md text-lg leading-relaxed text-navy-100 md:block">
-            Software Engineer Expert at ZF in Seoul, with 13+ years in embedded systems. My expertise also covers
-            software-defined vehicles, Edge AI-enabled EV systems and power systems.
+            Software Engineer Expert at ZF in Seoul, with 13+ years in embedded systems. Expertise extends to
+            software-defined vehicles, Edge AI-enabled EV systems and industrial electronics.
           </p>
         </div>
       </div>
@@ -72,7 +72,7 @@ export default function Hero() {
           ref={listRef}
           role="group"
           aria-label="Areas of expertise"
-          className="relative flex gap-5 overflow-x-auto px-6 [scrollbar-width:none] md:px-0 lg:grid lg:grid-cols-8"
+          className="relative flex gap-5 overflow-x-auto px-6 [scrollbar-width:none] md:px-0 lg:grid lg:grid-cols-6"
         >
           {STOPS.map(({ part: id, label }, i) => (
             <button
@@ -113,7 +113,7 @@ export default function Hero() {
               href="#projects"
               className="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white px-6 py-3.5 font-semibold text-navy-900 transition-colors hover:bg-navy-100"
             >
-              Explore my work <ArrowDown size={18} />
+              View selected work <ArrowDown size={18} />
             </a>
             <a
               href={myResume}

@@ -15,23 +15,38 @@ import {
   TowerArt,
 } from "./artwork";
 
-// `demo` links a card to the matching demo in the lab section.
+// Cards follow the order of the areas of expertise in hero/stops.js.
+// `demo` links a card to the matching demo inside the About section.
 const automotive = [
   {
-    title: "EPS ECU software on Classic AUTOSAR",
+    title: "AUTOSAR architecture for EPS ECUs",
     org: "ZF",
     description:
-      "My current work: automotive ECU software development for an EPS product, with ECU integration and release readiness through DV/PV validation to SOP.",
+      "Current work: automotive ECU software for an EPS product on Classic AUTOSAR, with ECU integration and release readiness through DV/PV validation to SOP.",
     demo: { href: "#lab-autosar", label: "View the signal flow" },
     Art: LayersArt,
   },
   {
-    title: "Electric Power Steering",
+    title: "CI/CD Automation for EPS platform software",
+    org: "UST Global",
+    description: "Software components developed and integrated in the EPS platform team, with CI/CD adoption as part of the role.",
+    demo: { href: "#lab-pipeline", label: "Run the pipeline" },
+    Art: PipelineArt,
+  },
+  {
+    title: "Electric Power Steering (CD/BD/SBW)",
     org: "ZF",
     description:
-      "My core expertise: application software, AUTOSAR BSW and low-level drivers for Column Drive, Belt Drive and Steer-by-Wire EPS.",
+      "Core expertise: application software, AUTOSAR BSW and low-level drivers for Column Drive, Belt Drive and Steer-by-Wire EPS.",
     demo: { href: "#lab-steering", label: "Compare the steering types" },
     Art: SteeringArt,
+  },
+  {
+    title: "Software-defined vehicles (SDVs)",
+    org: "ZF, Korea",
+    description: "Work on software-defined vehicle systems within the application system engineering team in Korea.",
+    demo: { href: "#lab-sdv", label: "Run an over-the-air update" },
+    Art: SdvArt,
   },
   {
     title: "Secure Boot and Secure Application",
@@ -47,47 +62,33 @@ const automotive = [
       "Software for brake, steering and vehicle motion control, within the application system engineering team in Korea.",
     Art: ChassisArt,
   },
-  {
-    title: "EPS platform software",
-    org: "UST Global",
-    description: "Software components developed and integrated in the EPS platform team, with CI/CD adoption as part of the role.",
-    demo: { href: "#lab-pipeline", label: "Run the pipeline" },
-    Art: PipelineArt,
-  },
-  {
-    title: "Software-defined vehicles",
-    org: "ZF, Korea",
-    description: "Work on software-defined vehicle systems within the application system engineering team in Korea.",
-    demo: { href: "#lab-sdv", label: "Send an update to the car" },
-    Art: SdvArt,
-  },
 ];
 
 const power = [
   {
     title: "Hybrid solar and grid power",
-    org: "SS Systems",
+    org: "Industrial Electronics, SS Systems",
     description: "Power systems that combine solar and grid supply, on-grid and off-grid, including smart solar UPS and MPPT chargers.",
     demo: { href: "#lab-power", label: "Operate the hybrid system" },
     Art: SolarArt,
   },
   {
     title: "Solar power for remote sites",
-    org: "SS Systems",
+    org: "Industrial Electronics, SS Systems",
     description: "Solar water pumps, and solar power systems for mobile towers at hill stations.",
     Art: TowerArt,
   },
   {
     title: "Industrial power systems",
-    org: "SS Systems",
+    org: "Industrial Electronics, SS Systems",
     description: "Static stabilizers and online UPS systems that give industrial equipment a steady supply.",
     Art: StabilizerArt,
   },
   {
     title: "IoT fleet monitoring",
-    org: "SS Systems",
+    org: "Industrial Electronics, SS Systems",
     description: "Remote monitoring and control for fleets of online UPS systems.",
-    demo: { href: "#lab-power", label: "See it in the power model" },
+    demo: { href: "#lab-power", label: "View the power model" },
     Art: FleetArt,
   },
 ];
@@ -125,7 +126,7 @@ function Cards({ projects, columns }) {
 export default function Projects() {
   return (
     <Section id="projects" tone="deep">
-      <SectionHeading dark title="Selected work" intro="Vehicle programs, research and products from each stage of my career." />
+      <SectionHeading dark title="Selected work" intro="Vehicle programs, research and products from each stage of a 13+ year career." />
 
       <Cards projects={automotive} columns="lg:grid-cols-3" />
 
@@ -138,8 +139,7 @@ export default function Projects() {
           <p className="text-navy-200">PG Diploma, IIT Delhi</p>
           <h3 className="font-display mt-2 text-3xl font-bold text-white md:text-4xl">Machine learning for electric vehicles</h3>
           <p className="mt-4 text-lg leading-8 text-navy-100">
-            I am working in machine learning with IIT Delhi for my PG diploma project, and have developed a project on range
-            estimation for EV systems. Further details are confidential.
+            PG diploma project in machine learning with IIT Delhi, including a project on range estimation for EV systems. Further details are confidential.
           </p>
         </div>
       </article>

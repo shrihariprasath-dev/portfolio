@@ -659,8 +659,9 @@ function FloatingBoard({ focus, onInspect }) {
   };
   const viewport = useThree((state) => state.viewport);
   const wide = useThree((state) => state.size.width >= WIDE);
-  const scale = Math.min((viewport.width * (wide ? 0.62 : 1.02)) / BOARD_W, (viewport.height * 0.74) / BOARD_D);
-  const baseX = wide ? viewport.width * 0.25 : 0;
+  const scale = Math.min((viewport.width * (wide ? 0.41 : 0.9)) / BOARD_W, (viewport.height * 0.74) / BOARD_D);
+  const baseX = wide ? viewport.width * 0.24 : 0;
+  const baseY = wide ? viewport.height * 0.075 : 0; // lifts the board clear of the expertise list
 
   // Cursor (or touch) position across the whole window, -1..1 on each axis.
   const pointer = useRef({ x: 0, y: 0 });
@@ -696,7 +697,8 @@ function FloatingBoard({ focus, onInspect }) {
 
     const { pos } = PARTS[focus];
     target.set(pos[0], 0, pos[1]).applyEuler(group.current.rotation).multiplyScalar(-scale);
-    target.set(baseX + target.x * PAN_X, target.y * PAN_Y, 0);
+    const pan = wide ? 0.1 : 0.4; // a slight pan, so the whole board stays in view
+    target.set(baseX + target.x * PAN_X * pan, baseY + target.y * PAN_Y * pan, 0);
     offset.lerp(target, 1 - Math.exp(-delta * 2.2));
     group.current.position.copy(offset);
     group.current.position.y += Math.sin(t * 0.8) * 0.05;

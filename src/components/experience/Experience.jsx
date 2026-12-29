@@ -57,7 +57,7 @@ const experiences = [
     location: "Coimbatore, India",
     start: "2019",
     period: "Mar 2019 – Jan 2022",
-    summary: "Platform team for Electric Power Steering.",
+    summary: "EPS platform software, with CI/CD automation.",
     highlights: [
       "Developed and integrated platform software components (SWCs) for Electric Power Steering as a member of the EPS platform team; managed component releases and baselines.",
       "Planned software integration and testing with project management and engineering teams.",
@@ -70,7 +70,7 @@ const experiences = [
     location: "Coimbatore, India",
     start: "2013",
     period: "Jun 2013 – Mar 2019",
-    summary: "Hybrid solar and grid power, and industrial power systems.",
+    summary: "Industrial electronics: hybrid solar and grid power, and industrial power systems.",
     progression: [
       { title: "Senior Engineer – Embedded System Design (R&D)", period: "Jan 2016 – Mar 2019" },
       { title: "Engineer Design (R&D)", period: "Jun 2013 – Dec 2015" },
@@ -92,8 +92,8 @@ export default function Experience() {
   return (
     <Section id="experience" tone="white">
       <SectionHeading
-        title="From R&D bench to OEM delivery"
-        intro="Five positions since 2013, each closer to the vehicle. Select one to read the detail."
+        title="Professional experience"
+        intro="Five positions since 2013. Select a position to view the details."
       />
 
       <ol className="relative">

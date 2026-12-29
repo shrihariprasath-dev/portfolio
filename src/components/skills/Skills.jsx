@@ -1,47 +1,61 @@
 import Section from "../common/Section";
 import SectionHeading from "../common/SectionHeading";
 
-// Skill groups follow the "Technical Skills" section of the CV, plus power electronics from SS Systems.
-// RTOS sits with AUTOSAR & Platform (beside OS): it is an operating system, not a language.
-const skillGroups = [
+// The first six groups are the owner's areas of expertise, in the owner's order (see hero/stops.js).
+// Items follow the "Technical Skills" section of the CV, plus power electronics from SS Systems.
+const expertise = [
   {
-    title: "AUTOSAR & Platform",
-    items: [
-      "AUTOSAR Classic",
-      "AUTOSAR Adaptive",
-      "BSW / MCAL",
-      "RTE",
-      "OS",
-      "RTOS",
-      "NVM",
-      "SDV Middleware",
-    ],
+    title: "AUTOSAR architecture",
+    items: ["AUTOSAR Classic", "AUTOSAR Adaptive", "BSW / MCAL", "RTE", "OS", "RTOS", "NVM"],
   },
   {
-    title: "Automotive Domains",
+    title: "CI/CD Automation",
+    items: ["Jenkins", "Bitbucket", "Git", "Azure DevOps", "Nightly Builds"],
+  },
+  {
+    title: "Electric Power Steering",
+    items: ["Column Drive (CD)", "Belt Drive (BD)", "Steer-by-Wire (SBW)"],
+  },
+  {
+    title: "SDVs",
+    items: ["Software-Defined Vehicle Systems", "SDV Middleware", "OTA (incl. A/B swap)"],
+  },
+  {
+    title: "Electric vehicle design",
+    items: ["Batteries", "Motor Design", "Inverter Design", "Charging Infrastructure", "V2X Communication", "Energy Storage"],
+  },
+  {
+    title: "Industrial Electronics",
     items: [
-      "Electric Power Steering (EPS)",
-      "Electric Power Brake (EPB)",
-      "Vehicle Motion Control (VMC)",
-      "Chassis Systems",
-      "Software-Defined Vehicles (SDV)",
+      "Hybrid Solar and Grid Systems (On-Grid / Off-Grid)",
+      "Smart Solar UPS",
+      "MPPT Charger",
+      "Online UPS",
+      "Static Stabilizer",
+      "Solar Water Pumps",
+      "Mobile Tower Power Systems",
+      "Analog Circuit Design",
+      "IoT Fleet Monitoring",
     ],
+  },
+];
+
+const supporting = [
+  {
+    title: "Chassis Systems",
+    items: ["Electric Power Brake (EPB)", "Vehicle Motion Control (VMC)"],
   },
   {
     title: "Security & Boot",
-    items: ["Bootloader", "Secure Boot", "OTA (incl. A/B swap)", "ISO/SAE 21434"],
+    items: ["Bootloader", "Secure Boot", "ISO/SAE 21434"],
   },
   {
     title: "Protocols",
     items: ["CAN", "CAN FD", "FlexRay", "I2C", "SPI", "UART", "MQTT"],
   },
   {
-    title: "Microcontrollers",
-    items: ["Renesas RH850", "Infineon AURIX TC2xx / TC3xx", "STM32", "PIC"],
-  },
-  {
-    title: "Languages",
-    items: ["C", "C++", "Embedded C", "Python"],
+    title: "Microcontrollers & Languages",
+    items: ["Renesas RH850", "Infineon AURIX TC2xx / TC3xx", "STM32", "PIC", "C", "C++", "Embedded C", "Python"],
   },
   {
     title: "Tools",
@@ -62,45 +76,11 @@ const skillGroups = [
   },
   {
     title: "Lifecycle & Process",
-    items: [
-      "Git",
-      "Bitbucket",
-      "Jenkins",
-      "Azure DevOps",
-      "Jira",
-      "IBM DOORS",
-      "ClearCase",
-      "ClearQuest",
-      "PTC Integrity",
-      "Agile / SAFe",
-      "V-Model",
-      "ASPICE",
-      "ISO 26262",
-    ],
-  },
-  {
-    title: "EV Systems Design",
-    items: ["Batteries", "Motor Design", "Inverter Design", "Charging Infrastructure", "V2X Communication", "Energy Storage"],
-  },
-  {
-    title: "Power Electronics & IoT",
-    items: [
-      "Hybrid Solar and Grid Systems (On-Grid / Off-Grid)",
-      "Smart Solar UPS",
-      "MPPT Charger",
-      "Online UPS",
-      "Static Stabilizer",
-      "Solar Water Pumps",
-      "Mobile Tower Power Systems",
-      "Analog Circuit Design",
-      "IoT Fleet Monitoring",
-    ],
+    items: ["Jira", "IBM DOORS", "ClearCase", "ClearQuest", "PTC Integrity", "Agile / SAFe", "V-Model", "ASPICE", "ISO 26262"],
   },
 ];
 
-// The groups are drawn as the pins of a chip: the first five on its left, the rest on its right.
-const LEFT_PINS = 5;
-
+// The groups are drawn as the pins of a chip: expertise on its left, supporting skills on its right.
 function Pin({ group, side }) {
   const left = side === "left";
   return (
@@ -137,16 +117,16 @@ function Chip() {
 export default function Skills() {
   return (
     <Section id="skills" tone="navy">
-      <SectionHeading dark title="Technical expertise" intro="The languages, platforms, tools and processes I use to deliver production ECUs." />
+      <SectionHeading dark title="Technical expertise" intro="Six areas of expertise, with the platforms, languages, tools and processes that support them." />
       <div className="lg:grid lg:grid-cols-[1fr_auto_1fr]">
         <ul className="divide-y divide-white/10 lg:flex lg:flex-col lg:divide-y-0">
-          {skillGroups.slice(0, LEFT_PINS).map((group) => (
+          {expertise.map((group) => (
             <Pin key={group.title} group={group} side="left" />
           ))}
         </ul>
         <Chip />
         <ul className="divide-y divide-white/10 border-t border-white/10 lg:flex lg:flex-col lg:divide-y-0 lg:border-t-0">
-          {skillGroups.slice(LEFT_PINS).map((group) => (
+          {supporting.map((group) => (
             <Pin key={group.title} group={group} side="right" />
           ))}
         </ul>

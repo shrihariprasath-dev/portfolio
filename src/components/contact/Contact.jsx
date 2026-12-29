@@ -50,7 +50,7 @@ export default function Contact() {
       if (!response.ok || String(result.success) !== "true") {
         throw new Error(result.message || `FormSubmit returned ${response.status}`);
       }
-      setStatus({ loading: false, success: "Thanks, your message has been sent.", error: null });
+      setStatus({ loading: false, success: "Thank you. Your message has been sent.", error: null });
       form.reset();
     } catch (err) {
       console.error(err);
@@ -69,7 +69,7 @@ export default function Contact() {
           <SectionHeading
             dark
             title="Professional enquiries"
-            intro="I welcome enquiries about automotive embedded software, AUTOSAR platforms, software-defined vehicles and electric vehicle programs."
+            intro="Enquiries are welcome about automotive embedded software, AUTOSAR platforms, software-defined vehicles and electric vehicle programs."
           />
           <dl className="divide-y divide-white/15 border-y border-white/15">
             {contactItems.map(({ icon: Icon, label, value, href, external }) => (
@@ -112,7 +112,7 @@ export default function Contact() {
           </div>
           <div>
             <label htmlFor="message" className="mb-2 block text-sm font-semibold text-navy-800">Message</label>
-            <textarea id="message" name="message" rows="5" required placeholder="How can I help?" className={`${inputClass} resize-none`} />
+            <textarea id="message" name="message" rows="5" required placeholder="Your message" className={`${inputClass} resize-none`} />
           </div>
 
           {/* Honeypot: hidden from people, filled in by spam bots. */}

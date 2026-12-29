@@ -1,14 +1,11 @@
-// Areas of expertise shown in the hero. `part` is the chip on the board that the
-// view moves to, and `demo` is the matching tab in the lab section. EV design has
-// its own section instead. Order set by the site owner: EPS and AUTOSAR,
-// SDV, EV design, then power systems.
+// Areas of expertise shown in the hero, with labels and order set by the site owner.
+// `part` is the chip on the board that the view moves to, and `demo` is the matching
+// demo inside the About section. EV design has its own section instead.
 export const STOPS = [
-  { part: "U6", label: "EPS on AUTOSAR", text: "My current work: automotive ECU software for an EPS product on Classic AUTOSAR.", demo: "#lab-autosar" },
-  { part: "U3", label: "Electric steering", text: "My core expertise: Column Drive, Belt Drive and Steer-by-Wire.", demo: "#lab-steering" },
-  { part: "U7", label: "Secure Boot", text: "Secure Boot and Secure Application features to ISO/SAE 21434.", demo: "#lab-boot" },
-  { part: "U10", label: "Vehicle networks", text: "CAN, CAN FD and FlexRay, analysed with CANoe, CANalyzer and CANape.", demo: "#lab-can" },
-  { part: "U2", label: "EPS platform", text: "Platform software components for Electric Power Steering, released through CI/CD.", demo: "#lab-pipeline" },
-  { part: "U5", label: "SDV", text: "Software-defined vehicle systems, within my work in Korea.", demo: "#lab-sdv" },
-  { part: "E1", label: "EV design", text: "My own interest, pursued through a postgraduate course at CART, IIT Delhi.", demo: "#ev", action: "Explore the car" },
-  { part: "U1", label: "Power systems", text: "Hybrid solar and grid systems, on-grid and off-grid, and industrial power systems.", demo: "#lab-power" },
+  { part: "U6", label: "AUTOSAR architecture", text: "Classic and Adaptive AUTOSAR. Current work: ECU software for an EPS product on the Classic platform.", demo: "#lab-autosar" },
+  { part: "U2", label: "CI/CD Automation", text: "CI/CD adoption with Bitbucket and Jenkins, within the EPS platform team at UST Global.", demo: "#lab-pipeline" },
+  { part: "U3", label: "Electric Power Steering (CD/BD/SBW)", text: "Core expertise: Column Drive, Belt Drive and Steer-by-Wire.", demo: "#lab-steering" },
+  { part: "U5", label: "SDVs", text: "Software-defined vehicle systems, within the application system engineering team in Korea.", demo: "#lab-sdv" },
+  { part: "E1", label: "Electric vehicle design", text: "Pursued out of personal interest through a postgraduate course at CART, IIT Delhi.", demo: "#ev", action: "View the system diagram" },
+  { part: "U1", label: "Industrial Electronics", text: "Industrial power systems, and hybrid solar and grid systems, on-grid and off-grid.", demo: "#lab-power" },
 ];
